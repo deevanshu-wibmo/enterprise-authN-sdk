@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  .slide-9{min-height:100vh;padding:clamp(70px,9vh,110px) 5vw;max-width:1640px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4vh,44px)}
+  .kicker{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);margin-bottom:22px}
+  h2{font-weight:900;line-height:.96;letter-spacing:-.04em;font-size:clamp(1.9rem,3.6vw,3.4rem);color:var(--ink);max-width:16ch}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .col{background:var(--bg);padding:24px 22px;display:flex;flex-direction:column;gap:14px}
+  .col .head{font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brand)}
+  .col .name{font-size:clamp(1.1rem,1.4vw,1.3rem);font-weight:900;letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+  .rows{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:.82rem;font-weight:600;color:var(--ink);line-height:1.4}
+  .row .k{color:var(--brand);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;min-width:90px}
+  .para{font-size:.82rem;font-weight:600;color:var(--muted);line-height:1.5}
+  .para b{color:var(--ink);font-weight:800}
+  .r{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .kicker.r{animation-delay:.05s}
+  h2.r{animation-delay:.1s}
+  .split.r{animation-delay:.22s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(max-width:800px){.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="slide-9">
+  <div class="kicker r">Control and security</div>
+  <h2 class="r">What the bank sets. What the bank can defend.</h2>
+  <div class="split r">
+    <div class="col">
+      <div class="head">Control</div>
+      <div class="name">Policy in the Ops Portal</div>
+      <div class="rows">
+        <div class="row"><div class="k">Blacklist</div><div>Device. IP. Card. User. Enforced on every channel.</div></div>
+        <div class="row"><div class="k">Integrity</div><div>Root, jailbreak, emulator, tamper detection.</div></div>
+        <div class="row"><div class="k">Step-up</div><div>Amount, beneficiary, device, location. Documented.</div></div>
+        <div class="row"><div class="k">BINs</div><div>Enable per card programme.</div></div>
+        <div class="row"><div class="k">De-register</div><div>Credential revoked. Wipe callback to the bank app.</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="head">Defense</div>
+      <div class="name">The dispute the bank can prove</div>
+      <div class="para">RBI requires the bank to <b>prove customer intent</b> in a disputed transaction. A passkey proves <b>device, biometric, session, amount, beneficiary, timestamp</b>. Non-repudiable.</div>
+      <div class="para">Public Key Infrastructure. <b>Post-quantum ready</b>. Key generated in the device secure enclave. The key never leaves the device.</div>
+    </div>
+  </div>
+</section>
+<script src="../assets/shared.js"></script>
+</body>
+</html>

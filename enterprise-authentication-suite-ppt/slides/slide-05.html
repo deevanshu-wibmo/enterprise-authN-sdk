@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise AuthN Suite | Architecture</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .slide-5 {
+    min-height: 100vh;
+    max-width: 1640px;
+    margin: 0 auto;
+    padding: clamp(38px, 5vh, 64px) 6vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(24px, 3vh, 34px);
+  }
+
+  /* HEADER */
+
+  .eyebrow {
+    margin: 0 0 17px;
+    color: var(--brand);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 1050px;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -.055em;
+    font-weight: 900;
+  }
+
+  h1 span {
+    color: var(--brand);
+  }
+
+  .subtitle {
+    max-width: 780px;
+    margin: 13px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  /* MAIN ARCHITECTURE GRID */
+
+  .architecture {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(220px, .78fr);
+    grid-template-areas:
+      "channels backend integrations"
+      "channels ops integrations";
+    grid-template-rows: auto auto;
+    column-gap: 24px;
+    row-gap: 18px;
+    align-items: stretch;
+  }
+
+  .lane {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lane-label {
+    margin: 0 0 13px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  /* BANK CHANNELS AND SDKS */
+
+  .channel-lane {
+    grid-area: channels;
+  }
+
+  .channel-stack,
+  .sdk-stack {
+    display: grid;
+    gap: 12px;
+  }
+
+  .component {
+    position: relative;
+    min-width: 0;
+    padding: 17px 18px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+  }
+
+  .component h3 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.25;
+  }
+
+  .component p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .component .component-type {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--brand);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .channel-stack .component {
+    min-height: 104px;
+  }
+
+  .sdk-stack .component {
+    min-height: 104px;
+    border-color: rgba(0,171,136,.45);
+    background: rgba(0,171,136,.045);
+  }
+
+  .sdk-stack .component h3 {
+    font-size: 18px;
+  }
+
+  .sdk-features {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+
+  /* VERTICAL FLOW */
+
+  .vertical-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    color: var(--brand);
+  }
+
+  .vertical-flow .line {
+    width: 1px;
+    height: 14px;
+    background: var(--brand);
+  }
+
+  .vertical-flow .arrow {
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  /* BACKEND */
+
+  .backend-lane {
+    grid-area: backend;
+  }
+
+  .backend {
+    flex: 1;
+    padding: 22px;
+    border: 1.5px solid var(--brand);
+    border-radius: 11px;
+    background: rgba(0,171,136,.075);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .backend-header {
+    padding-bottom: 17px;
+    border-bottom: 1px solid rgba(0,171,136,.3);
+  }
+
+  .backend-header .component-type {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--brand);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .backend-header h2 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 900;
+    letter-spacing: -.045em;
+    line-height: 1.15;
+  }
+
+  .backend-header p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .backend-capabilities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    margin-top: 15px;
+  }
+
+  .backend-capability {
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(0,171,136,.2);
+  }
+
+  .backend-capability strong {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .backend-capability span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* OPS PORTAL - COMPONENT 04 */
+
+  .ops-lane {
+    grid-area: ops;
+    padding-top: 15px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .ops-card {
+    padding: 17px 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(100,116,139,.055);
+  }
+
+  .ops-card .component-type {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .ops-card h2 {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+  }
+
+  .ops-card > p {
+    margin: 7px 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .ops-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+  }
+
+  .ops-item {
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* INTEGRATIONS - RIGHT COLUMN */
+
+  .integration-lane {
+    grid-area: integrations;
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+
+  .integration-group {
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .integration-group:first-of-type {
+    padding-top: 4px;
+    border-top: 0;
+  }
+
+  .integration-heading {
+    margin: 0 0 11px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .integration-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .integration-tag {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .integration-tag.optional {
+    border-style: dashed;
+    color: var(--muted);
+  }
+
+  .integration-note {
+    margin: 9px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 1050px) {
+    .architecture {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "channels backend"
+        "ops ops"
+        "integrations integrations";
+    }
+
+    .ops-lane {
+      padding: 18px 0 0;
+      border-top: 1px dashed var(--line);
+    }
+
+    .integration-lane {
+      padding: 18px 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .integration-group {
+      display: inline-block;
+      vertical-align: top;
+      width: 32%;
+      padding: 0 14px 0 0;
+      border-top: 0;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .slide-5 {
+      padding: 42px 7vw;
+      gap: 28px;
+    }
+
+    .architecture {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "channels"
+        "backend"
+        "ops"
+        "integrations";
+      row-gap: 25px;
+    }
+
+    .ops-list {
+      grid-template-columns: 1fr;
+    }
+
+    .backend-capabilities {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .integration-group {
+      display: block;
+      width: 100%;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+<main class="slide-5">
+
+  <header class="intro">
+    <p class="eyebrow">Solution Architecture</p>
+
+    <h1>
+      One Suite.
+      <span>Authentication Across Banking Channels.</span>
+    </h1>
+
+    <p class="subtitle">
+      Embedded SDKs, centralised authentication orchestration
+      and operational control.
+    </p>
+  </header>
+
+  <section class="architecture">
+
+    <!-- 01 / BANK CHANNELS + 02 / SDKS -->
+
+    <div class="lane channel-lane">
+      <p class="lane-label">01 / Bank channels</p>
+
+      <div class="channel-stack">
+        <article class="component">
+          <span class="component-type">Mobile channel</span>
+          <h3>Bank Mobile App</h3>
+          <p>Customer authentication and transaction journeys</p>
+        </article>
+
+        <article class="component">
+          <span class="component-type">Web channel</span>
+          <h3>Internet Banking</h3>
+          <p>Browser-based access and authentication journeys</p>
+        </article>
+      </div>
+
+      <div class="vertical-flow">
+        <span class="line"></span>
+        <span class="arrow">↓</span>
+      </div>
+
+      <p class="lane-label">02 / Embedded SDKs</p>
+
+      <div class="sdk-stack">
+        <article class="component">
+          <span class="component-type">Mobile SDK</span>
+          <h3>Wibmo Mobile SDK</h3>
+          <div class="sdk-features">
+            Native Push · Face ID / Fingerprint Approval · QR Scan · Network Passkeys Enrolment and Management · Device Binding · SIM Binding · Runtime SNA Support · Integrity and Security Assessments · Step-Up Authentication Support
+          </div>
+        </article>
+
+        <article class="component">
+          <span class="component-type">Web SDK</span>
+          <h3>Wibmo Web SDK</h3>
+          <div class="sdk-features">
+            QR-Based Login · FIDO2 / WebAuthn · Passkey Authentication · Session Initiation & Validation · Browser Context · Risk Signal Capture · Step-Up Triggers · Authentication Status Callbacks
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 03 / CENTRAL BACKEND -->
+
+    <div class="lane backend-lane">
+      <p class="lane-label">03 / Central orchestration</p>
+
+      <div class="backend">
+        <div class="backend-header">
+          <span class="component-type">Core platform</span>
+          <h2>Tridentity Backend</h2>
+          <p>
+            Authentication orchestration, policy execution
+            and risk evaluation.
+          </p>
+        </div>
+
+        <div class="backend-capabilities">
+
+          <div class="backend-capability">
+            <strong>Authentication Orchestration</strong>
+            <span>Coordinates authentication journeys</span>
+          </div>
+
+          <div class="backend-capability">
+            <strong>Policy Engine</strong>
+            <span>AuthN rules and step-up decisions</span>
+          </div>
+
+          <div class="backend-capability">
+            <strong>Risk Assessment</strong>
+            <span>Contextual risk evaluation</span>
+          </div>
+
+          <div class="backend-capability">
+            <strong>Session Management</strong>
+            <span>Session state and context</span>
+          </div>
+
+          <div class="backend-capability">
+            <strong>Device Registry</strong>
+            <span>Device association and status</span>
+          </div>
+
+          <div class="backend-capability">
+            <strong>Audit &amp; Reporting</strong>
+            <span>Authentication activity and records</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 / MANAGEMENT PLANE -->
+
+    <aside class="lane ops-lane">
+      <p class="lane-label">04 / Management plane</p>
+
+      <div class="ops-card">
+        <span class="component-type">Operations interface</span>
+        <h2>Wibmo Ops Portal</h2>
+
+        <p>
+          Centralised operational control and visibility for bank teams.
+        </p>
+
+        <div class="ops-list">
+          <div class="ops-item">Policy Configuration</div>
+          <div class="ops-item">Remote Risk Controls<br>(Blacklisting, UAM etc.)</div>
+          <div class="ops-item">Dashboards &amp; Audit Visibility</div>
+          <div class="ops-item">Alerts and Scheduled Reports</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- BANK AND ECOSYSTEM INTEGRATIONS -->
+
+    <aside class="lane integration-lane">
+      <p class="lane-label">05 / Bank &amp; ecosystem integrations</p>
+
+      <div class="integration-group">
+        <p class="integration-heading">Bank channels</p>
+        <div class="integration-list">
+          <span class="integration-tag">Bank Mobile App</span>
+          <span class="integration-tag">Internet Banking</span>
+          <span class="integration-tag">Corproate Banking</span>
+        </div>
+      </div>
+
+      <div class="integration-group">
+        <p class="integration-heading">Integrations supported</p>
+        <div class="integration-list">
+          <span class="integration-tag">Wibmo ACS</span>
+          <span class="integration-tag">Bank CBS / IAM</span>
+          <span class="integration-tag">3rd Party ACS</span>
+          <span class="integration-tag">Network (RuPay, VISA, Mastercard) Passkeys</span>
+          <span class="integration-tag">IBMB (NPCI) Support</span>
+        </div>
+      </div>
+
+      <div class="integration-group">
+        <p class="integration-heading">SDK Type</p>
+        <div class="integration-list">
+          <span class="integration-tag">Seamless SDK</span>
+          <span class="integration-tag">Non Seamless SDK</span>
+        </div>
+      </div>
+
+      <div class="integration-group">
+        <p class="integration-heading">Optional integration</p>
+        <div class="integration-list">
+          <span class="integration-tag optional">SNA Verification</span>
+        </div>
+        <p class="integration-note">
+          Runtime mobile-number verification when triggered by risk.
+        </p>
+      </div>
+    </aside>
+
+  </section>
+
+</main>
+
+<script src="../assets/shared.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introducing Enterprise AuthN Suite</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .slide-3 {
+    min-height: 100vh;
+    max-width: 1640px;
+    margin: 0 auto;
+    padding: clamp(42px, 6vh, 76px) 6vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(26px, 3.8vh, 42px);
+  }
+
+  /* HEADER */
+
+  .intro {
+    max-width: 1120px;
+  }
+
+  .kicker {
+    color: var(--brand);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.5rem, 5.2vw, 5rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    margin: 0;
+    max-width: 21ch;
+  }
+
+  h2 span {
+    display: block;
+    color: var(--brand);
+  }
+
+  .intro-description {
+    max-width: 77ch;
+    margin: 15px 0 0;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  /* USE CASES */
+
+  .journeys {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: clamp(30px, 4vw, 58px);
+  }
+
+  .journey {
+    min-width: 0;
+  }
+
+  .journey.non-financial {
+    padding-left: clamp(24px, 3vw, 40px);
+    border-left: 1px solid var(--line);
+  }
+
+  .journey-heading {
+    margin: 0 0 13px;
+  }
+
+  .journey-heading h3 {
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .journey-heading span {
+    display: block;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .journey-content {
+    padding-top: 14px;
+    border-top: 2px solid var(--line);
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  .journey-content strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .journey-note {
+    margin: 15px 0 0;
+    padding-left: 13px;
+    border-left: 2px solid var(--brand);
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .journey-note strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* CAPABILITIES */
+
+  .capabilities {
+    padding-top: 19px;
+    border-top: 2px solid var(--line);
+  }
+
+  .capability-heading {
+    color: var(--ink);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.25;
+    margin: 0 0 18px;
+  }
+
+  .capability-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(22px, 3vw, 44px);
+  }
+
+  .capability-group {
+    min-width: 0;
+  }
+
+  .capability-group h4 {
+    color: var(--brand);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin: 0 0 9px;
+  }
+
+  .capability-group p {
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* INTEGRATIONS */
+
+  .integrations {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px 0;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+  }
+
+  .integration-label {
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    margin-right: 20px;
+  }
+
+  .integration-content {
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  /* ANIMATION */
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .intro,
+  .journeys,
+  .capabilities,
+  .integrations {
+    animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .journeys { animation-delay: .08s; }
+  .capabilities { animation-delay: .16s; }
+  .integrations { animation-delay: .24s; }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 850px) {
+    .journeys {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .journey.non-financial {
+      padding: 23px 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .capability-list {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 22px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .slide-3 {
+      padding: 42px 7vw;
+      gap: 29px;
+    }
+
+    .capability-list {
+      grid-template-columns: 1fr;
+      row-gap: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro,
+    .journeys,
+    .capabilities,
+    .integrations {
+      animation: none;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<main class="slide-3">
+
+  <header class="intro">
+    <div class="kicker">Unified Authentication Layer</div>
+
+    <h2>
+      Introducing
+      <span>Enterprise AuthN Suite</span>
+    </h2>
+
+    <p class="intro-description">
+      Wibmo Enterprise Authentication Suite caters to financial/non-financial financial transactions,
+      digital banking access and sensitive customer actions.
+    </p>
+  </header>
+
+  <section class="journeys">
+
+    <div class="journey financial">
+      <div class="journey-heading">
+        <h3>Financial Use Cases</h3>
+        <span>Payments and approvals</span>
+      </div>
+
+      <div class="journey-content">
+        <strong>Card 3DS / ACS</strong>,
+        <strong>Network Passkeys</strong> (Visa, Mastercard, RuPay),
+        <strong>Payment &amp; Transfer Approval</strong>,
+        <strong>Recurring Payments</strong>,
+        <strong>Maker-Checker Approval</strong>,
+        <strong>Transaction Step-Up</strong>,
+        <strong>Contextual Card Services</strong>
+      </div>
+    </div>
+
+    <div class="journey non-financial">
+      <div class="journey-heading">
+        <h3>Non-Financial Use Cases</h3>
+        <span>Access and account actions</span>
+      </div>
+
+      <div class="journey-content">
+        <strong>QR Banking Access</strong>,
+        <strong>Passkey Login</strong>,
+        <strong>Multi Device Support</strong>,
+        <strong>Sensitive Account Actions</strong>,
+        <strong>User-Level MFA</strong>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="capabilities">
+
+    <h3 class="capability-heading">Authentication and Risk Capabilities</h3>
+
+    <div class="capability-list">
+
+      <div class="capability-group">
+        <h4>Authentication</h4>
+        <p>Native Push, Biometric Approval, FIDO2 / WebAuthn, QR Session Login</p>
+      </div>
+
+      <div class="capability-group">
+        <h4>Device Security</h4>
+        <p>Device Binding, SIM Binding, Integrity Checks, Credential Revocation</p>
+      </div>
+
+      <div class="capability-group">
+        <h4>Risk Controls</h4>
+        <p>Risk-Based Authentication, Step-Up Policies, BIN Enablement, Device / IP / Card / User Blacklisting</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="integrations">
+    <div class="integration-label">Bank integrations</div>
+    <div class="integration-content">
+      Bank Mobile App, Internet Banking, Wibmo / External ACS, IBMB (NPCI) Rails
+    </div>
+  </section>
+
+</main>
+
+<script src="../assets/shared.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  .slide-8{min-height:100vh;padding:clamp(70px,9vh,110px) 5vw;max-width:1640px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4vh,44px)}
+  .kicker{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);margin-bottom:22px}
+  h2{font-weight:900;line-height:.96;letter-spacing:-.04em;font-size:clamp(1.9rem,3.6vw,3.4rem);color:var(--ink);max-width:16ch}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .mandate{background:var(--bg);padding:26px 24px;display:flex;flex-direction:column;gap:14px;min-height:220px}
+  .mandate .who{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+  .mandate .when{font-size:clamp(1.4rem,2vw,1.8rem);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+  .mandate .what{font-size:.82rem;font-weight:600;color:var(--muted);line-height:1.5;margin-top:auto}
+  .r{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .kicker.r{animation-delay:.05s}
+  h2.r{animation-delay:.1s}
+  .grid.r{animation-delay:.22s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="slide-8">
+  <div class="kicker r">Why now</div>
+  <h2 class="r">Three mandates. One window.</h2>
+  <div class="grid r">
+    <div class="mandate">
+      <div class="who">RBI 2025 Directions</div>
+      <div class="when">April 2026</div>
+      <div class="what">Device binding and passkeys named non-replicable factors. Adaptive authentication permitted on documented risk assessment.</div>
+    </div>
+    <div class="mandate">
+      <div class="who">Visa Payment Passkey</div>
+      <div class="when">October 2026</div>
+      <div class="what">Issuers must offer Visa payment passkey enrolment and lifecycle management via their mobile banking application or website.</div>
+    </div>
+    <div class="mandate">
+      <div class="who">Mastercard Payment Passkey</div>
+      <div class="when">Live</div>
+      <div class="what">Issuer passkey creation on the bank app. Programme live.</div>
+    </div>
+  </div>
+</section>
+<script src="../assets/shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shared.css">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .slide-4 {
+    min-height: 100vh;
+    max-width: 1640px;
+    margin: 0 auto;
+    padding: clamp(42px, 6vh, 76px) 6vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(28px, 4vh, 46px);
+  }
+
+  .intro {
+    max-width: 1050px;
+  }
+
+  .kicker {
+    color: var(--brand);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    color: var(--ink);
+    font-size: clamp(2.5rem, 5.2vw, 5rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    margin: 0;
+  }
+
+  h2 span {
+    color: var(--brand);
+    display: block;
+  }
+
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(24px, 4vw, 64px);
+    row-gap: clamp(28px, 4vh, 42px);
+  }
+
+  .outcome {
+    min-width: 0;
+    padding-top: 17px;
+    border-top: 2px solid var(--line);
+    animation: rise .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .outcome:nth-child(2) { animation-delay: .08s; }
+  .outcome:nth-child(3) { animation-delay: .16s; }
+  .outcome:nth-child(4) { animation-delay: .24s; }
+  .outcome:nth-child(5) { animation-delay: .32s; }
+
+  .outcome.primary {
+    border-top-color: var(--brand);
+  }
+
+  .outcome h3 {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: clamp(1.25rem, 2vw, 1.85rem);
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -.04em;
+  }
+
+  .accent {
+    color: var(--brand);
+  }
+
+  .metric {
+    color: var(--brand);
+    font-size: clamp(2.6rem, 4.2vw, 4rem);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -.065em;
+    margin: 18px 0 10px;
+    white-space: nowrap;
+  }
+
+  .metric-label {
+    color: var(--ink);
+    font-size: clamp(14px, 1vw, 16px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .outcome p {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(15px, 1.1vw, 17px);
+    font-weight: 600;
+    line-height: 1.5;
+    max-width: 34ch;
+  }
+
+  .outcome:nth-child(4) {
+    grid-column: 2;
+  }
+
+  .outcome:nth-child(5) {
+    grid-column: 3;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 800px) {
+    .slide-4 {
+      padding: 44px 7vw;
+      gap: 34px;
+    }
+
+    .outcomes {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 24px;
+    }
+
+    .outcome:nth-child(4),
+    .outcome:nth-child(5) {
+      grid-column: auto;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .outcomes {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .outcome {
+      animation: none;
+    }
+  }
+</style>
+</head>
+
+<body>
+<section class="slide-4">
+
+  <header class="intro">
+    <div class="kicker">Better Authentication. Better Banking Economics</div>
+    <h2>
+      Why
+      <span>Enterprise AuthN Suite?</span>
+    </h2>
+  </header>
+
+  <div class="outcomes">
+
+    <article class="outcome primary">
+      <h3><span class="accent">Higher</span> success</h3>
+      <div class="metric">7–10%</div>
+      <div class="metric-label">Higher authentication success rate</div>
+      <p>Passkeys and app-based approval eliminate failures associated with SMS OTP delivery and password entry.</p>
+    </article>
+
+    <article class="outcome primary">
+      <h3><span class="accent">Faster</span> authentication</h3>
+      <div class="metric">60–70%</div>
+      <div class="metric-label">Lower authentication latency</div>
+      <p>Instant biometric approval. No OTP waiting or manual code entry. Less friction across customer journeys.</p>
+    </article>
+
+    <article class="outcome primary">
+      <h3><span class="accent">Lower</span> cost</h3>
+      <div class="metric">30–40%</div>
+      <div class="metric-label">Lower authentication cost</div>
+      <p>Eliminate SMS OTP spend. Reduce password recovery overhead and limit the financial blast radius of fraud.</p>
+    </article>
+
+    <article class="outcome">
+      <h3><span class="accent">Stronger</span> security</h3>
+      <p>Phishing-resistant passkeys, biometric verification, device-level checks and post-quantum cryptography.</p>
+    </article>
+
+    <article class="outcome">
+      <h3><span class="accent">More</span> business value</h3>
+      <p>Unlock contextual revenue opportunities through EMI conversion, travel insurance and card offers.</p>
+    </article>
+
+  </div>
+
+</section>
+
+<script src="../assets/shared.js"></script>
+</body>
+</html>

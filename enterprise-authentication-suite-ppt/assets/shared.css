@@ -1,0 +1,41 @@
+:root {
+    --brand: #00AB88;
+    --bg: #F5F6F1;
+    --ink: #0A1410;
+    --muted: #57635C;
+    --dim: #8C9891;
+    --line: rgba(10, 20, 16, .14);
+    --line-2: rgba(10, 20, 16, .06);
+    --mark: rgba(0, 171, 136, .22);
+}
+
+html[data-theme="dark"] {
+    --brand: #2BDDB3;
+    --bg: #070C0A;
+    --ink: #EEF4F0;
+    --muted: #9AA6A0;
+    --dim: #5E6A64;
+    --line: rgba(238, 244, 240, .14);
+    --line-2: rgba(238, 244, 240, .06);
+    --mark: rgba(43, 221, 179, .20);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    transition: background .4s ease, color .4s ease;
+}

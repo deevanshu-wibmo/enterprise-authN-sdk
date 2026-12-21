@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Authentication Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  html, body{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+
+  .chrome{position:fixed;top:0;left:0;right:0;z-index:50;padding:26px 5vw;pointer-events:none;font-size:9.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);-webkit-user-select:none;user-select:none}
+  .chrome .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brand);margin-right:8px;vertical-align:middle}
+
+  .deck{height:100vh;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .deck::-webkit-scrollbar{display:none}
+
+  /* pointer-events:auto by default — clicks/CTAs/text selection inside slides now work */
+  .frame{width:100%;height:100vh;border:0;display:block;scroll-snap-align:start;background:var(--bg)}
+
+  .page-index{position:fixed;bottom:28px;left:5vw;font-size:10px;font-weight:800;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;font-variant-numeric:tabular-nums;z-index:55;pointer-events:none;-webkit-user-select:none;user-select:none}
+
+  .controls{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center}
+  .ctrl{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;font-family:inherit;font-size:15px;line-height:1;transition:transform .2s ease;box-shadow:0 10px 30px rgba(0,0,0,.08);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  html[data-theme="dark"] .ctrl{background:#0D1412}
+  .ctrl:hover{transform:translateY(-1px);border-color:var(--brand)}
+  .ctrl:active{transform:scale(.94)}
+  .ctrl.nav{opacity:.55;width:34px;height:34px;font-size:13px}
+  .ctrl.nav:hover{opacity:1}
+  .ctrl.theme{background:var(--brand);border-color:var(--brand);color:#04100C;font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <div><span class="dot"></span>Enterprise Authentication Suite</div>
+</div>
+
+<div class="deck" id="deck"></div>
+
+<div class="page-index" id="page-index">01</div>
+
+<div class="controls">
+  <button class="ctrl nav" id="prev" aria-label="Previous slide">↑</button>
+  <button class="ctrl nav" id="next" aria-label="Next slide">↓</button>
+  <button class="ctrl theme" id="theme" aria-label="Toggle theme">◐</button>
+</div>
+
+<script>
+const SLIDES = [
+  'slides/slide-01.html',
+  'slides/slide-02.html',
+  'slides/slide-03.html',
+  'slides/slide-04.html',
+  'slides/slide-05.html',
+  'slides/slide-06.html',
+  'slides/slide-07.html',
+  'slides/slide-08.html',
+  'slides/slide-09.html',
+  'slides/slide-10.html',
+];
+
+const deck = document.getElementById('deck');
+const pageIndex = document.getElementById('page-index');
+const root = document.documentElement;
+const frames = [];
+
+SLIDES.forEach((src, i) => {
+  const f = document.createElement('iframe');
+  f.src = src;
+  f.className = 'frame';
+  f.dataset.index = i;
+  f.setAttribute('title', `Slide ${i + 1}`);
+  deck.appendChild(f);
+  frames.push(f);
+});
+
+const pad = n => String(n).padStart(2, '0');
+pageIndex.textContent = pad(1);
+
+let saved = null;
+try { saved = localStorage.getItem('ea-theme'); } catch(e) {}
+if (saved) root.setAttribute('data-theme', saved);
+
+function broadcast(){
+  const theme = root.getAttribute('data-theme');
+  frames.forEach(f => {
+    try { f.contentWindow.postMessage({type:'set-theme', theme}, '*'); } catch(e){}
+  });
+}
+
+/* ---- Forward keyboard navigation from inside iframes ----
+   Works only when the iframe is same-origin (it is, here).
+   Respects the slide's own handlers via e.defaultPrevented —
+   e.g. slide 6 binds ArrowLeft/ArrowRight/Space/R, so those
+   are NOT forwarded; ArrowDown/Up/PageDown/PageUp/Space when
+   not handled by the slide ARE forwarded to the deck. */
+function wireKeys(f){
+  try {
+    const doc = f.contentDocument;
+    if (!doc || doc.__deckKeys) return;
+    doc.__deckKeys = true;
+
+    doc.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented) return;        // slide handled it
+      let dir = 0;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') dir = 1;
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp') dir = -1;
+      else if (e.code === 'Space') dir = 1;
+      if (dir) {
+        e.preventDefault();
+        goTo(current + dir);
+      }
+    });
+  } catch (err) {
+    /* cross-origin — keyboard forwarding just won't work, clicks still do */
+  }
+}
+
+frames.forEach(f => f.addEventListener('load', () => {
+  wireKeys(f);
+  broadcast();
+}));
+
+window.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'request-theme') broadcast();
+});
+
+document.getElementById('theme').addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('ea-theme', next); } catch(e){}
+  broadcast();
+});
+
+let current = 0;
+const vh = () => window.innerHeight;
+
+deck.addEventListener('scroll', () => {
+  const idx = Math.round(deck.scrollTop / vh());
+  if (idx !== current && idx >= 0 && idx < SLIDES.length){
+    current = idx;
+    pageIndex.textContent = pad(idx + 1);
+  }
+}, {passive:true});
+
+function goTo(i){
+  const target = Math.max(0, Math.min(i, SLIDES.length - 1));
+  deck.scrollTo({top: target * vh(), behavior: 'smooth'});
+}
+
+document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+
+window.addEventListener('keydown', (e) => {
+  if (['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); goTo(current + 1); }
+  if (['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); goTo(current - 1); }
+});
+</script>
+</body>
+</html>

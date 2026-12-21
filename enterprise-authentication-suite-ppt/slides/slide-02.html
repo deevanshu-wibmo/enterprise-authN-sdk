@@ -4,543 +4,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Authentication Challenges in Banking</title>
+  <title>Authentication Challenges</title>
 
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/shared.css">
 
   <style>
-    :root {
-      --s2-ink: var(--ink, #19251f);
-      --s2-body: #58665e;
-      --s2-muted: #829087;
-      --s2-line: #e3e8e4;
-      --s2-green: var(--brand, #168653);
-      --s2-bg: #ffffff;
-    }
-
     * {
       box-sizing: border-box;
     }
 
     body {
       margin: 0;
-      background: var(--s2-bg);
-      color: var(--s2-ink);
+      font-family: 'Inter', sans-serif;
     }
 
     .slide-2 {
-      position: relative;
-      isolation: isolate;
       min-height: 100vh;
       max-width: 1640px;
       margin: 0 auto;
-      padding: clamp(42px, 6.5vh, 76px) 5vw;
+      padding: clamp(42px, 6vh, 76px) 6vw;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(27px, 3.6vh, 38px);
-      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
     }
 
-    .slide-2::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: .24;
-      background-image: radial-gradient(#c9d2cc .7px, transparent .7px);
-      background-size: 19px 19px;
-      mask-image: linear-gradient(90deg, black, transparent 48%);
-    }
-
-    /* Header */
-
-    .slide-header {
-      max-width: 1100px;
-    }
-
-    .kicker {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 17px;
-      color: var(--s2-green);
-      font-size: 10px;
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--brand);
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: .22em;
+      letter-spacing: .2em;
       text-transform: uppercase;
     }
 
-    .kicker::before {
-      content: "";
-      width: 20px;
-      height: 2px;
-      background: var(--s2-green);
-    }
-
-    .slide-header h2 {
-      max-width: 24ch;
+    h1 {
+      max-width: 1100px;
       margin: 0;
-      color: var(--s2-ink);
-      font-size: clamp(32px, 3.5vw, 50px);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.5rem, 5.2vw, 5rem);
       font-weight: 900;
       line-height: 1.04;
-      letter-spacing: -.047em;
+      letter-spacing: -.055em;
     }
 
-    /* SMS OTP */
-
-    .sms-section {
-      position: relative;
-      padding-top: 3px;
+    h1 span {
+      color: var(--brand);
     }
 
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 25px;
-      margin-bottom: 26px;
+    .otp-section {
+      margin-top: clamp(38px, 5vh, 58px);
     }
 
-    .section-name {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .section-name h3 {
-      margin: 0;
-      font-size: clamp(20px, 1.7vw, 25px);
-      font-weight: 900;
+    .section-heading {
+      margin: 0 0 22px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+      font-weight: 800;
       letter-spacing: -.035em;
     }
 
-    .section-index {
-      color: var(--s2-muted);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .12em;
-    }
-
-    .time-context {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      padding-left: 20px;
-      border-left: 1px solid var(--s2-line);
-    }
-
-    .time-value {
-      color: var(--s2-ink);
-      font-size: clamp(27px, 2.8vw, 38px);
-      font-weight: 900;
-      line-height: .95;
-      letter-spacing: -.06em;
-      white-space: nowrap;
-    }
-
-    .time-description {
-      max-width: 120px;
-      color: var(--s2-body);
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    .sms-journey {
-      position: relative;
+    .otp-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(22px, 3.1vw, 45px);
-      padding-top: 1px;
-    }
-
-    .sms-journey::before {
-      content: "";
-      position: absolute;
-      top: 13px;
-      left: 13px;
-      right: 13px;
-      height: 1px;
-      background: var(--s2-line);
-    }
-
-    .sms-step {
-      position: relative;
-      min-width: 0;
-    }
-
-    .step-top {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-bottom: 19px;
-    }
-
-    .step-node {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      width: 27px;
-      height: 27px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #dce4de;
-      border-radius: 50%;
-      background: white;
-      color: #53645a;
-      font-size: 10px;
-      font-weight: 850;
+      gap: clamp(22px, 3vw, 48px);
     }
 
     .step-label {
-      margin-left: 11px;
-      color: var(--s2-muted);
-      font-size: 10px;
+      margin: 0 0 10px;
+      color: var(--brand);
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .sms-step h4 {
-      max-width: 25ch;
-      margin: 0 0 9px;
-      color: var(--s2-ink);
-      font-size: clamp(17px, 1.3vw, 19px);
-      font-weight: 850;
-      letter-spacing: -.03em;
-      line-height: 1.25;
-    }
-
-    .sms-step p {
-      max-width: 42ch;
-      margin: 0;
-      color: var(--s2-body);
-      font-size: clamp(14px, 1.02vw, 15px);
-      line-height: 1.55;
-    }
-
-    /* PII exposure */
-
-    .privacy-risk {
-      display: grid;
-      grid-template-columns: 155px minmax(0, 1fr);
-      gap: 24px;
-      align-items: center;
-      margin-top: 25px;
-      padding: 17px 21px;
-      border-left: 3px solid var(--s2-green);
-      background: #f5f7f5;
-    }
-
-    .privacy-label {
-      color: var(--s2-green);
-      font-size: 10px;
-      font-weight: 850;
-      letter-spacing: .13em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-
-    .privacy-copy {
-      color: var(--s2-body);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .privacy-copy strong {
-      color: var(--s2-ink);
-      font-weight: 850;
-    }
-
-    /* Password section */
-
-    .password-section {
-      padding-top: 23px;
-      border-top: 1px solid var(--s2-line);
-    }
-
-    .password-heading {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      margin-bottom: 17px;
-    }
-
-    .password-heading h3 {
-      margin: 0;
-      color: var(--s2-ink);
-      font-size: clamp(20px, 1.7vw, 25px);
-      font-weight: 900;
-      letter-spacing: -.035em;
-    }
-
-    .password-heading span {
-      color: var(--s2-muted);
-      font-size: 10px;
-      font-weight: 750;
       letter-spacing: .12em;
       text-transform: uppercase;
     }
 
-    .password-list {
-      display: flex;
-      flex-direction: column;
+    .step-title {
+      margin: 0 0 9px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -.035em;
     }
 
-    .password-item {
+    .step-copy {
+      margin: 0;
+      max-width: 370px;
+      font-size: clamp(.95rem, 1.12vw, 1.08rem);
+      line-height: 1.55;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .otp-note {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: rgba(0, 171, 136, 0.07);
+      border-radius: 8px;
       display: flex;
       align-items: baseline;
-      gap: 18px;
-      padding: 12px 0;
-      border-top: 1px solid var(--s2-line);
+      flex-wrap: wrap;
+      gap: 8px 22px;
     }
 
-    .password-item:first-child {
-      border-top: 0;
-    }
-
-    .password-number {
-      width: 23px;
-      flex: 0 0 23px;
-      color: #a0aaa3;
-      font-size: 11px;
+    .otp-note strong {
+      font-size: 1rem;
       font-weight: 800;
+      color: var(--brand);
     }
 
-    .password-item h4 {
-      width: clamp(190px, 20vw, 270px);
-      flex: 0 0 auto;
-      margin: 0;
-      color: var(--s2-ink);
-      font-size: 15px;
-      font-weight: 850;
-      letter-spacing: -.02em;
+    .otp-note span {
+      font-size: .95rem;
+      line-height: 1.5;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .password-section {
+      margin-top: clamp(30px, 4vh, 44px);
+    }
+
+    .password-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: clamp(22px, 3vw, 48px);
+    }
+
+    .password-item h3 {
+      margin: 0 0 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -.03em;
     }
 
     .password-item p {
       margin: 0;
-      color: var(--s2-body);
-      font-size: 14px;
-      line-height: 1.45;
+      max-width: 360px;
+      color: var(--muted);
+      font-size: clamp(.92rem, 1.05vw, 1.02rem);
+      line-height: 1.5;
+      font-weight: 500;
     }
-
-    /* Responsive */
 
     @media (max-width: 760px) {
       .slide-2 {
-        padding: 42px 6vw;
-        gap: 29px;
+        padding: 44px 7vw;
       }
 
-      .section-head {
+      .otp-grid,
+      .password-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .otp-note {
         align-items: flex-start;
-      }
-
-      .sms-journey {
-        grid-template-columns: 1fr;
-        gap: 23px;
-      }
-
-      .sms-journey::before {
-        top: 13px;
-        bottom: 13px;
-        left: 13px;
-        right: auto;
-        width: 1px;
-        height: auto;
-      }
-
-      .step-top {
-        margin-bottom: 10px;
-      }
-
-      .privacy-risk {
-        grid-template-columns: 1fr;
-        gap: 7px;
-      }
-
-      .password-item {
-        flex-wrap: wrap;
-        gap: 7px 12px;
-      }
-
-      .password-number {
-        width: 20px;
-        flex-basis: 20px;
-      }
-
-      .password-item h4 {
-        width: calc(100% - 40px);
-        flex-basis: auto;
-      }
-
-      .password-item p {
-        padding-left: 32px;
-      }
-    }
-
-    @media (max-width: 450px) {
-      .section-head {
         flex-direction: column;
-        gap: 15px;
-      }
-
-      .time-context {
-        padding-left: 0;
-        border-left: 0;
-      }
-
-      .password-heading {
-        flex-wrap: wrap;
-        gap: 7px;
-      }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .slide-header,
-      .sms-step,
-      .privacy-risk,
-      .password-section {
-        animation: enter .55s ease both;
-      }
-
-      .sms-step:nth-child(2) { animation-delay: .08s; }
-      .sms-step:nth-child(3) { animation-delay: .16s; }
-      .privacy-risk { animation-delay: .2s; }
-      .password-section { animation-delay: .24s; }
-    }
-
-    @keyframes enter {
-      from {
-        opacity: 0;
-        transform: translateY(9px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .slide-header,
-      .sms-step,
-      .privacy-risk,
-      .password-section {
-        animation: none;
+        gap: 5px;
       }
     }
   </style>
 </head>
 
-<body>
-
+<body data-theme="light">
   <main class="slide-2">
 
-    <header class="slide-header">
-      <div class="kicker">Banking ecosystem</div>
-      <h2>Authentication Challenges in Today's Banking Ecosystem</h2>
-    </header>
+    <p class="eyebrow">Authentication challenges</p>
 
-    <!-- SMS OTP -->
-    <section class="sms-section">
+    <h1>
+      Authentication across banking
+      <span>carries cost, delay and risk.</span>
+    </h1>
 
-      <div class="section-head">
-        <div class="section-name">
-          <h3>SMS OTP</h3>
-          <span class="section-index">01</span>
-        </div>
+    <section class="otp-section">
+      <h2 class="section-heading">SMS OTP Authentication</h2>
 
-        <div class="time-context">
-          <div class="time-value">10–15s</div>
-          <div class="time-description">
-            Typical time to complete an OTP authentication journey
-          </div>
-        </div>
-      </div>
-
-      <div class="sms-journey">
-
-        <article class="sms-step">
-          <div class="step-top">
-            <span class="step-node">01</span>
-            <span class="step-label">Request</span>
-          </div>
-
-          <h4>Every request adds to SMS costs</h4>
-          <p>Charge is incurred on each SMS OTP. International SMS costs higher than Domestic SMS.</p>
+      <div class="otp-grid">
+        <article>
+          <p class="step-label">01 / Request</p>
+          <h3 class="step-title">Every request adds cost</h3>
+          <p class="step-copy">
+            Each OTP request incurs an SMS charge. International SMS rates
+            are significantly higher than domestic rates.
+          </p>
         </article>
 
-        <article class="sms-step">
-          <div class="step-top">
-            <span class="step-node">02</span>
-            <span class="step-label">Delivery</span>
-          </div>
-
-          <h4>Wait before SMS OTP reach customer</h4>
-          <p>Network delays, routing issues and roaming adds to delay before customer gets SMS OTP.</p>
+        <article>
+          <p class="step-label">02 / Delivery</p>
+          <h3 class="step-title">Delivery depends on telecom networks</h3>
+          <p class="step-copy">
+            Network delays, routing issues and roaming can extend the
+            time customers wait to authenticate.
+          </p>
         </article>
 
-        <article class="sms-step">
-          <div class="step-top">
-            <span class="step-node">03</span>
-            <span class="step-label">Verification</span>
-          </div>
-
-          <h4>Highly vulnerable to Frauds</h4>
-          <p>Vulnerable to SIM-swapping, phishing, and interception over unencrypted networks.</p>
+        <article>
+          <p class="step-label">03 / Verification</p>
+          <h3 class="step-title">OTP can be compromised</h3>
+          <p class="step-copy">
+            Phishing, OTP relaying and SIM swapping can expose
+            one-time passwords and enable account takeover.
+          </p>
         </article>
-
       </div>
 
-      <div class="privacy-risk">
-        <div class="privacy-label">
-          Mobile number<br>PII exposure
-        </div>
-        <div class="privacy-copy">
-          <strong>Every OTP request sends the customer's mobile number through messaging providers for delivery.</strong><br>
-          This adds external parties that handle customer PII, increasing the potential blast radius of a data exposure.
-        </div>
+      <div class="otp-note">
+        <strong>10–15s typical authentication time</strong>
+        <span>
+          Every retry adds SMS cost. Customer mobile numbers are also shared
+          with external messaging providers, expanding PII exposure.
+        </span>
       </div>
-
     </section>
 
-    <!-- Password-based authentication -->
     <section class="password-section">
+      <h2 class="section-heading">Password-based Authentication</h2>
 
-      <div class="password-heading">
-        <h3>Password-based authentication</h3>
-        <span>02 / Key challenges</span>
+      <div class="password-content">
+        <article class="password-item">
+          <h3>Stolen or reused passwords</h3>
+          <p>
+            Phishing, data breaches and password reuse can expose
+            valid customer credentials.
+          </p>
+        </article>
+
+        <article class="password-item">
+          <h3>Failed logins and lockouts</h3>
+          <p>
+            Forgotten or mistyped passwords lead to repeated
+            attempts and account lockouts.
+          </p>
+        </article>
+
+        <article class="password-item">
+          <h3>Password recovery overhead</h3>
+          <p>
+            Reset journeys interrupt authentication and can require
+            contact-centre calls or branch visits.
+          </p>
+        </article>
       </div>
-
-      <div class="password-list">
-
-        <article class="password-item">
-          <span class="password-number">01</span>
-          <h4>Stolen or reused passwords</h4>
-          <p>Phishing, data breaches and password reuse can give attackers valid login credentials.</p>
-        </article>
-
-        <article class="password-item">
-          <span class="password-number">02</span>
-          <h4>Failed logins and lockouts</h4>
-          <p>Forgotten or mistyped passwords cause failed attempts. Repeated failures can lock customers out.</p>
-        </article>
-
-        <article class="password-item">
-          <span class="password-number">03</span>
-          <h4>Repeated recovery steps</h4>
-          <p>Password resets interrupt sign-in and create extra work for customers and support teams.</p>
-        </article>
-
-      </div>
-
     </section>
 
   </main>
 
   <script src="../assets/shared.js"></script>
-
 </body>
 </html>
