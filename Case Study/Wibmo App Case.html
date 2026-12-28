@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wibmo App — Strategic Proposal and Leadership Review</title>
+<meta name="description" content="A customer-facing payment and authentication channel for participating banks. Strategic proposal and leadership review, December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d151c;
+    --ink-2:#33404d;
+    --muted:#61707e;
+    --line:#e4e9ee;
+    --soft:#f5f8f9;
+    --accent:#0e5d55;
+    --accent-soft:#e9f2f0;
+    --warm:#8a5a1f;
+    --warm-soft:#faf4ea;
+    --paper:#ffffff;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:19px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(14,93,85,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    background:radial-gradient(120% 130% at 12% 0%,#13242c 0%,#0d151c 55%,#0a2c29 100%);
+    color:#fff;
+    padding:150px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover-kicker{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(255,255,255,.55);font-weight:600;margin-bottom:36px;
+  }
+  .cover h1{
+    font-size:clamp(56px,9vw,104px);
+    line-height:.95;
+    letter-spacing:-.04em;
+    font-weight:600;
+    margin:0 0 28px;
+  }
+  .cover-sub{
+    font-size:clamp(20px,2.4vw,28px);
+    line-height:1.4;
+    color:rgba(255,255,255,.78);
+    max-width:26ch;
+    margin:0 0 56px;
+    font-weight:400;
+  }
+  .cover-meta{
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(255,255,255,.45);font-weight:500;
+  }
+  .cover-glance{
+    display:flex;flex-wrap:wrap;gap:14px 40px;
+    border-top:1px solid rgba(255,255,255,.14);
+    margin-top:64px;padding-top:30px;
+    font-size:16px;color:rgba(255,255,255,.7);
+  }
+  .cover-glance span{position:relative}
+  .cover-glance span + span::before{
+    content:"·";position:absolute;left:-22px;color:rgba(255,255,255,.35);
+  }
+
+  /* ---------- CONTENTS ---------- */
+  .toc{padding:88px 0 40px}
+  .toc-list{
+    list-style:none;margin:24px 0 0;padding:0;
+    display:grid;grid-template-columns:1fr 1fr;gap:0 60px;
+  }
+  .toc-list li{border-bottom:1px solid var(--line)}
+  .toc-list a{
+    display:flex;gap:20px;align-items:baseline;
+    padding:18px 0;border:0;color:var(--ink);
+    font-size:18px;font-weight:500;
+  }
+  .toc-list a:hover{color:var(--accent)}
+  .toc-list span{
+    font-size:13px;letter-spacing:.1em;color:var(--accent);
+    font-weight:600;min-width:26px;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  .section{border-top:1px solid var(--line);padding:100px 0}
+  .section.tight{padding:80px 0}
+  .kicker{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:18px;
+  }
+  h2{
+    font-size:clamp(30px,3.6vw,44px);
+    line-height:1.14;
+    letter-spacing:-.022em;
+    font-weight:600;
+    margin:0 0 26px;
+    max-width:26ch;
+  }
+  h3.sub{
+    font-size:24px;font-weight:600;letter-spacing:-.012em;
+    line-height:1.3;margin:0 0 14px;
+  }
+  p{max-width:68ch;margin:0 0 22px}
+  .lead{font-size:21px;line-height:1.6;color:var(--ink-2);max-width:62ch;margin-bottom:32px}
+  .muted{color:var(--muted)}
+  .small{font-size:15px;line-height:1.6;color:var(--muted)}
+
+  /* ---------- CALLOUTS ---------- */
+  .callout{
+    background:var(--accent-soft);
+    border-left:3px solid var(--accent);
+    border-radius:0 16px 16px 0;
+    padding:30px 36px;
+    margin:36px 0;
+    max-width:78ch;
+  }
+  .callout p{margin:0;font-size:19px;color:var(--ink)}
+  .callout p + p{margin-top:12px}
+  .callout.warm{background:var(--warm-soft);border-left-color:var(--warm)}
+  .callout .label{
+    display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:600;color:var(--accent);margin-bottom:12px;
+  }
+  .callout.warm .label{color:var(--warm)}
+
+  .quote{
+    font-size:clamp(24px,2.7vw,32px);
+    line-height:1.34;
+    letter-spacing:-.015em;
+    font-weight:500;
+    color:var(--ink);
+    border-left:3px solid var(--ink);
+    padding:6px 0 6px 34px;
+    margin:44px 0;
+    max-width:34ch;
+  }
+  .quote small{
+    display:block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-top:22px;
+  }
+
+  /* ---------- GRIDS + CARDS ---------- */
+  .grid{display:grid;gap:22px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:34px 34px 30px;
+  }
+  .card.soft{background:var(--soft);border-color:transparent}
+  .card h4{
+    font-size:20px;font-weight:600;letter-spacing:-.01em;
+    margin:0 0 12px;line-height:1.35;
+  }
+  .card p{font-size:17px;line-height:1.62;color:var(--ink-2);margin:0}
+  .card p + p{margin-top:12px}
+  .span-2{grid-column:1 / -1}
+
+  /* ---------- LISTS ---------- */
+  ul.ticks{list-style:none;margin:16px 0 0;padding:0}
+  ul.ticks li{
+    position:relative;padding-left:26px;margin-bottom:11px;
+    font-size:17px;line-height:1.55;color:var(--ink-2);
+  }
+  ul.ticks li::before{
+    content:"";position:absolute;left:2px;top:11px;
+    width:7px;height:7px;border-radius:50%;background:var(--accent);
+  }
+  ul.ticks li:last-child{margin-bottom:0}
+
+  ol.numbered{list-style:none;margin:24px 0 0;padding:0;counter-reset:n}
+  ol.numbered > li{
+    counter-increment:n;
+    position:relative;padding-left:58px;margin-bottom:26px;
+  }
+  ol.numbered > li::before{
+    content:counter(n,decimal-leading-zero);
+    position:absolute;left:0;top:2px;
+    font-size:14px;font-weight:600;color:var(--accent);
+    letter-spacing:.08em;
+  }
+  ol.numbered > li strong{
+    display:block;font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px;
+  }
+  ol.numbered > li p{font-size:17px;color:var(--ink-2);margin:0}
+
+  /* ---------- OFFER LIST ---------- */
+  .offers{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;
+    margin:30px 0 10px;
+  }
+  .offer{
+    display:flex;gap:18px;align-items:flex-start;
+    padding:18px 0;border-top:1px solid var(--line);
+  }
+  .offer span{
+    font-size:13px;font-weight:600;color:var(--accent);
+    letter-spacing:.08em;padding-top:4px;min-width:22px;
+  }
+  .offer p{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2)}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+    margin:40px 0 18px;
+  }
+  .stat{border-top:2px solid var(--accent);padding-top:22px}
+  .stat .num{
+    font-size:clamp(30px,3.4vw,42px);font-weight:600;
+    letter-spacing:-.03em;line-height:1.1;display:block;margin-bottom:8px;
+  }
+  .stat .lbl{font-size:15px;line-height:1.5;color:var(--muted)}
+
+  /* ---------- JOURNEY ---------- */
+  .journey{
+    list-style:none;margin:46px 0 10px;padding:0;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:24px;
+    position:relative;
+  }
+  .journey::before{
+    content:"";position:absolute;left:19px;right:19px;top:19px;height:1px;
+    background:var(--line);
+  }
+  .journey li{position:relative}
+  .jnum{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--accent);color:#fff;
+    display:grid;place-items:center;
+    font-size:15px;font-weight:600;
+    position:relative;z-index:1;margin-bottom:18px;
+  }
+  .journey h4{font-size:17px;font-weight:600;margin:0 0 8px;letter-spacing:-.005em}
+  .journey p{font-size:15px;line-height:1.55;color:var(--muted);margin:0}
+
+  /* ---------- FUNNEL ---------- */
+  .funnel{list-style:none;margin:32px 0 0;padding:0;max-width:72ch}
+  .funnel li{display:flex;gap:20px;align-items:flex-start;margin-bottom:22px}
+  .fn{
+    width:30px;height:30px;border-radius:50%;flex:0 0 30px;
+    background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-size:14px;font-weight:600;
+  }
+  .funnel .fbody{flex:1}
+  .funnel strong{display:block;font-size:17px;font-weight:600;margin-bottom:8px}
+  .bar{height:6px;border-radius:99px;width:var(--w);
+    background:linear-gradient(90deg,var(--accent),rgba(14,93,85,.28));}
+
+  /* ---------- PILLS ---------- */
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{
+    display:inline-block;padding:7px 14px;border-radius:999px;
+    background:var(--soft);border:1px solid var(--line);
+    font-size:15px;line-height:1.4;color:var(--ink-2);
+  }
+
+  /* ---------- TABLE ---------- */
+  .table-wrap{margin:34px 0 8px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:17px}
+  th{
+    text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;padding:0 16px 14px 0;border-bottom:1px solid var(--ink);
+  }
+  td{
+    padding:20px 16px 20px 0;border-bottom:1px solid var(--line);
+    vertical-align:top;color:var(--ink-2);line-height:1.55;
+  }
+  td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+
+  /* ---------- STAGES ---------- */
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .stage{
+    border:1px solid var(--line);border-radius:18px;padding:32px;
+    display:flex;flex-direction:column;
+  }
+  .stage .chip{
+    display:inline-block;align-self:flex-start;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+    color:var(--accent);background:var(--accent-soft);
+    padding:8px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .stage h4{font-size:21px;font-weight:600;margin:0 0 14px;letter-spacing:-.01em;line-height:1.3}
+
+  /* ---------- QUESTIONS ---------- */
+  .qgrid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:22px;margin-top:34px;
+  }
+  .q{
+    border:1px solid var(--line);border-radius:16px;
+    padding:28px 30px;background:#fff;
+  }
+  .q .qn{
+    font-size:13px;font-weight:600;letter-spacing:.14em;
+    color:var(--accent);margin-bottom:12px;
+  }
+  .q h4{font-size:19px;font-weight:600;line-height:1.4;margin:0 0 10px;letter-spacing:-.005em}
+  .q p{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
+
+  /* ---------- REFERENCES ---------- */
+  .refs{padding:80px 0 100px;border-top:1px solid var(--line)}
+  .refs h3{font-size:22px;font-weight:600;margin:0 0 10px}
+  .ref-group{margin-top:34px}
+  .ref-group h4{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin:0 0 14px;
+  }
+  .ref-group ul{list-style:none;margin:0;padding:0}
+  .ref-group li{
+    font-size:15px;line-height:1.6;color:var(--muted);
+    padding:9px 0;border-bottom:1px solid var(--line);
+  }
+  .ref-group li:last-child{border-bottom:0}
+  .ref-group a{font-size:15px}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:44px 0 70px;
+  }
+  footer p{font-size:14px;color:var(--muted);max-width:80ch;margin:0}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .wrap{padding:0 26px}
+    .g3,.stats,.stages{grid-template-columns:1fr}
+    .toc-list{grid-template-columns:1fr}
+    .journey{grid-template-columns:1fr;gap:26px}
+    .journey::before{display:none}
+    .jnum{margin-bottom:12px}
+    .offers{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:17px}
+    .cover{padding:100px 0 70px}
+    .section{padding:72px 0}
+    .g2{grid-template-columns:1fr}
+    .card{padding:28px 24px}
+    .callout{padding:24px 24px}
+    .quote{padding-left:22px}
+    .qgrid{grid-template-columns:1fr}
+    .cover-glance{flex-direction:column;gap:8px}
+    .cover-glance span + span::before{display:none}
+  }
+
+  @media print{
+    .cover{padding:60px 0}
+    .section{padding:48px 0}
+    a{color:var(--ink)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-kicker">Wibmo · Strategic proposal</div>
+    <h1>Wibmo App</h1>
+    <p class="cover-sub">A customer-facing payment and authentication channel for participating banks.</p>
+    <div class="cover-meta">December 2026 · Proposal and leadership review</div>
+    <div class="cover-glance">
+      <span>Start with authentication</span>
+      <span>Build toward payments and card services</span>
+      <span>Expand only after proving the model</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= CONTENTS ================= -->
+<section class="toc">
+  <div class="wrap">
+    <div class="kicker">Contents</div>
+    <ol class="toc-list">
+      <li><a href="#s1"><span>01</span>The opportunity</a></li>
+      <li><a href="#s2"><span>02</span>What the market already offers</a></li>
+      <li><a href="#s3"><span>03</span>What the app should do</a></li>
+      <li><a href="#s4"><span>04</span>Authentication as distribution</a></li>
+      <li><a href="#s5"><span>05</span>Beyond cards</a></li>
+      <li><a href="#s6"><span>06</span>Why Wibmo</a></li>
+      <li><a href="#s7"><span>07</span>The business model</a></li>
+      <li><a href="#s8"><span>08</span>How to approach the investment</a></li>
+      <li><a href="#s9"><span>09</span>What leadership should measure</a></li>
+      <li><a href="#s10"><span>10</span>Risks and safeguards</a></li>
+      <li><a href="#s11"><span>11</span>Recommended decision</a></li>
+      <li><a href="#s12"><span>12</span>Leadership review: CEO, CPO, CBO</a></li>
+      <li><a href="#s13"><span>13</span>Where the review leaves us</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 01 OPPORTUNITY ================= -->
+<section class="section" id="s1">
+  <div class="wrap">
+    <div class="kicker">01 — The opportunity</div>
+    <h2>Wibmo already sits inside important payment moments</h2>
+
+    <p class="lead">Wibmo powers authentication, payment security and related infrastructure for banks, issuers, acquirers and merchants. In most of these journeys, the customer interacts with the bank's application, the merchant's checkout or an authentication screen. Wibmo operates behind the scenes.</p>
+
+    <p>There is an opportunity to bring selected parts of this infrastructure closer to the customer through a Wibmo App.</p>
+
+    <div class="callout">
+      <span class="label">What this is not</span>
+      <p>This is not another UPI application, wallet or generic financial super app. It is a customer-facing channel that connects participating banks and merchants through useful payment, authentication and card-related journeys.</p>
+    </div>
+
+    <h3 class="sub">The central proposition</h3>
+    <p>Use Wibmo's existing bank relationships and authentication deployments to introduce customers to the Wibmo App. Once customers have registered and established a trusted device, the app can progressively offer:</p>
+
+    <div class="offers">
+      <div class="offer"><span>01</span><p>Bank-approved authentication for payment and banking actions.</p></div>
+      <div class="offer"><span>02</span><p>Card connection, activation and digital provisioning where supported.</p></div>
+      <div class="offer"><span>03</span><p>Better card selection at participating merchant checkouts.</p></div>
+      <div class="offer"><span>04</span><p>Selected issuer-approved card controls and servicing.</p></div>
+      <div class="offer"><span>05</span><p>Payment visibility and issue resolution.</p></div>
+      <div class="offer"><span>06</span><p>Authentication for sensitive actions across other industries.</p></div>
+    </div>
+
+    <p style="margin-top:30px">The app becomes valuable when it helps customers complete actions that are currently fragmented across different applications and channels.</p>
+
+    <h3 class="sub" style="margin-top:60px">Why the opportunity is worth exploring</h3>
+    <p>India's card market provides a substantial starting point.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="num">12.16 crore</span>
+        <span class="lbl">Credit cards outstanding, June 2026</span>
+      </div>
+      <div class="stat">
+        <span class="num">216 → 570 crore</span>
+        <span class="lbl">Credit-card transactions, 2021 to 2025</span>
+      </div>
+      <div class="stat">
+        <span class="num">₹8.9 → ₹23.2 lakh crore</span>
+        <span class="lbl">Credit-card transaction value, 2021 to 2025</span>
+      </div>
+    </div>
+    <p class="small">Source: RBI Payment System Report, June 2026.</p>
+
+    <div class="callout warm">
+      <span class="label">Read the numbers carefully</span>
+      <p>These figures demonstrate the scale and growth of card usage. They do not, by themselves, establish demand for another consumer app. The stronger opportunity is the infrastructure connecting the customer, bank and merchant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 MARKET ================= -->
+<section class="section" id="s2">
+  <div class="wrap">
+    <div class="kicker">02 — What the market already offers</div>
+    <h2>We should not build another version of what customers already have</h2>
+
+    <p class="lead">Established players address parts of the card-management and payment experience. Each one demonstrates something — and each one narrows where the real distinction has to come from.</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>CRED</h4>
+        <p>Built around credit-card bill payments, reminders, rewards and additional financial and commerce services.</p>
+        <p>Its multi-card payment experience demonstrates that customers value having their card-related activities accessible in one place.</p>
+      </div>
+
+      <div class="card">
+        <h4>OneCard</h4>
+        <p>Combines card management, controls, offers and selected card application journeys through issuer partnerships.</p>
+        <p>It demonstrates the appeal of a card-centric application, but its operating model is different from Wibmo's multi-bank infrastructure position.</p>
+      </div>
+
+      <div class="card">
+        <h4>CheQ</h4>
+        <p>Focuses on credit-card bill payments and rewards.</p>
+        <p>A focused card utility can attract customers, but reward-led engagement alone may not provide sustainable differentiation.</p>
+      </div>
+
+      <div class="card">
+        <h4>Bank authentication applications</h4>
+        <p>Banks already offer their own authentication and approval journeys. PNB Verify, for example, provides an additional bank-specific authentication channel.</p>
+        <p>This creates an important consideration: banks may prefer customers to remain within their own applications.</p>
+      </div>
+
+      <div class="card span-2">
+        <h4>Visa Click to Pay</h4>
+        <p>Payment networks are improving checkout through tokenisation and stored payment credentials.</p>
+        <p>Wibmo should complement these developments rather than attempt to replace network-level capabilities.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="label">What Wibmo should take away</span>
+      <p>Basic features such as card lists, bill reminders, reward summaries and offers are already available.</p>
+      <p>The potential distinction is a common customer-facing channel connected to issuer authentication, issuer-approved card provisioning, merchant payment journeys, selected bank servicing actions, and authentication for sensitive actions beyond payments.</p>
+      <p><strong>The competitive advantage cannot simply be the number of features in the app. It must come from the integrations and customer journeys Wibmo can enable.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 PRODUCT ================= -->
+<section class="section" id="s3">
+  <div class="wrap">
+    <div class="kicker">03 — What the Wibmo App should actually do</div>
+    <h2>Build around customer actions, not a collection of screens</h2>
+
+    <p class="lead">The product should be developed around a few meaningful customer jobs.</p>
+
+    <div class="grid g2" style="margin-top:44px">
+
+      <div class="card">
+        <h4>A · Connect and prepare cards</h4>
+        <p>Customers connect eligible cards from participating banks through issuer-approved verification. Once connected, they could:</p>
+        <ul class="ticks">
+          <li>View participating cards in one place</li>
+          <li>Understand basic card information and supported benefits</li>
+          <li>Activate or prepare eligible cards for digital use</li>
+          <li>Provision cards to supported wallets or merchant environments</li>
+          <li>Receive relevant card alerts</li>
+          <li>Access issuer-enabled card services</li>
+        </ul>
+        <p style="margin-top:18px"><strong>The experience must use approved issuer and network processes. Wibmo should not assume universal access to card data or card controls.</strong></p>
+      </div>
+
+      <div class="card">
+        <h4>B · Help customers choose the right card</h4>
+        <p>Consider a customer purchasing a product from a participating merchant. The Wibmo experience could identify which connected cards are eligible for offers and show the actual financial benefit.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Card</th><th>Offer</th><th>What the customer should see</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Card A</td><td>10% discount</td><td>Maximum discount, minimum spend and exclusions</td></tr>
+              <tr><td>Card B</td><td>Reward points</td><td>Actual estimated reward value and redemption conditions</td></tr>
+              <tr><td>Card C</td><td>EMI</td><td>Total interest, processing fee and final payable amount</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:18px"><strong>The objective:</strong> help customers make a more informed payment choice before completing the purchase.</p>
+        <p>This requires merchant checkout integration and reliable issuer offer information. A static offers catalogue will not be sufficient.</p>
+      </div>
+
+      <div class="card span-2">
+        <h4>C · Authenticate payment and banking actions</h4>
+        <p style="max-width:70ch">This is potentially the most important entry point for the app. Where a bank uses Wibmo authentication technology, the Wibmo App could be offered as an additional authentication channel, subject to the bank's approval and applicable requirements. Customers could receive an authentication request, understand what they are approving, and complete the action through the app.</p>
+        <p style="margin-top:24px">The experience should clearly display:</p>
+        <div class="pills">
+          <span class="pill">Which bank or merchant initiated the request</span>
+          <span class="pill">What action is being requested</span>
+          <span class="pill">Transaction amount and merchant, where applicable</span>
+          <span class="pill">Whether it is a payment, login or service action</span>
+          <span class="pill">A clear approve or decline option</span>
+        </div>
+        <div class="callout warm" style="margin-bottom:0">
+          <p>The app must never become a generic approval button where customers cannot understand what they are authorising.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>D · Card controls and servicing</h4>
+        <p>Where the issuer provides the necessary APIs and permissions, customers could access:</p>
+        <div class="pills">
+          <span class="pill">Freeze and unfreeze</span>
+          <span class="pill">Online transaction controls</span>
+          <span class="pill">International transaction controls</span>
+          <span class="pill">Contactless controls</span>
+          <span class="pill">Card-limit changes</span>
+          <span class="pill">Lost-card reporting</span>
+          <span class="pill">Replacement requests</span>
+          <span class="pill">Selected dispute and service journeys</span>
+        </div>
+        <p style="margin-top:18px">These should be exposed only where the issuer supports them.</p>
+      </div>
+
+      <div class="card">
+        <h4>E · Payment visibility and issue resolution</h4>
+        <p>Payment journeys often create confusion when the customer sees an unexpected outcome. The app could help customers understand the status of supported transactions.</p>
+        <div class="pills">
+          <span class="pill">Authentication failure</span>
+          <span class="pill">Issuer decline</span>
+          <span class="pill">Payment pending</span>
+          <span class="pill">Reversal</span>
+          <span class="pill">Refund</span>
+          <span class="pill">Dispute</span>
+        </div>
+        <p style="margin-top:18px">The customer should be shown the next appropriate action rather than receiving a generic failure message. This requires reliable payment-event information and clear ownership of customer support and resolution.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 DISTRIBUTION ================= -->
+<section class="section" id="s4">
+  <div class="wrap">
+    <div class="kicker">04 — Authentication as distribution</div>
+    <h2>Authentication could become the distribution strategy</h2>
+
+    <p class="lead">This is arguably the most important strategic opportunity to validate first. Wibmo already supports authentication journeys for participating banks.</p>
+
+    <p>Instead of treating the Wibmo App as an independent consumer product that must acquire customers through advertising, participating banks could introduce it to their customers as an additional authentication channel.</p>
+
+    <ol class="journey">
+      <li>
+        <div class="jnum">1</div>
+        <h4>Bank invitation</h4>
+        <p>During an eligible authentication journey, the bank offers the customer the option to register the Wibmo App as an additional authentication method.</p>
+      </li>
+      <li>
+        <div class="jnum">2</div>
+        <h4>Secure enrolment</h4>
+        <p>The bank verifies the customer and establishes the approved device-binding process.</p>
+      </li>
+      <li>
+        <div class="jnum">3</div>
+        <h4>Authentication request</h4>
+        <p>When a supported payment or banking action requires authentication, the customer receives a request in the Wibmo App.</p>
+      </li>
+      <li>
+        <div class="jnum">4</div>
+        <h4>Customer approval</h4>
+        <p>The customer sees the transaction or action details and approves or declines.</p>
+      </li>
+      <li>
+        <div class="jnum">5</div>
+        <h4>Continued use</h4>
+        <p>The customer can use the same app for other approved authentication journeys and supported card-related services.</p>
+      </li>
+    </ol>
+
+    <h3 class="sub" style="margin-top:64px">Why would a bank participate — and why might it not?</h3>
+
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card soft">
+        <h4>Potential benefits to the bank</h4>
+        <ul class="ticks">
+          <li>An additional authentication channel</li>
+          <li>Reduced dependence on SMS OTP delivery for eligible journeys</li>
+          <li>Better visibility into registered devices</li>
+          <li>Consistent approval experiences across supported services</li>
+          <li>Potential improvements in authentication completion</li>
+          <li>Additional device and authentication controls</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <h4>Reasons a bank may hesitate</h4>
+        <ul class="ticks">
+          <li>Preference for its own application</li>
+          <li>Existing authentication infrastructure already in place</li>
+          <li>Concern about a shared interface across banks</li>
+          <li>Data sharing, consent and accountability questions</li>
+          <li>Regulatory and scheme obligations</li>
+        </ul>
+        <p style="margin-top:18px">The value proposition must therefore be demonstrated, not assumed.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="label">An important regulatory development</span>
+      <p>The RBI's <em>Authentication Mechanisms for Digital Payment Transactions Directions, 2025</em> provide the regulatory framework for authentication mechanisms in digital payment transactions. The directions establish requirements around authentication factors and alternative mechanisms, with compliance timelines beginning in 2026.</p>
+      <p>This creates an opportunity to evaluate alternative authentication methods, but it does not automatically approve the Wibmo App as a universal authentication factor. Each participating bank must assess the proposed implementation against applicable RBI requirements, scheme obligations, security requirements and its own risk policies.</p>
+      <p class="small" style="margin-top:14px">Source: rbi.org.in/Scripts/NotificationUser.aspx?Id=12898</p>
+    </div>
+
+    <h3 class="sub" style="margin-top:56px">The critical distinction</h3>
+    <p>An authentication user is not automatically an active app customer. We must measure the entire journey.</p>
+
+    <ol class="funnel">
+      <li>
+        <span class="fn">1</span>
+        <div class="fbody"><strong>Eligible customers invited</strong><div class="bar" style="--w:100%"></div></div>
+      </li>
+      <li>
+        <span class="fn">2</span>
+        <div class="fbody"><strong>Customers who install and enrol</strong><div class="bar" style="--w:82%"></div></div>
+      </li>
+      <li>
+        <span class="fn">3</span>
+        <div class="fbody"><strong>Customers who successfully authenticate</strong><div class="bar" style="--w:66%"></div></div>
+      </li>
+      <li>
+        <span class="fn">4</span>
+        <div class="fbody"><strong>Customers who return for another authentication</strong><div class="bar" style="--w:48%"></div></div>
+      </li>
+      <li>
+        <span class="fn">5</span>
+        <div class="fbody"><strong>Customers who start using card or payment services</strong><div class="bar" style="--w:32%"></div></div>
+      </li>
+    </ol>
+
+    <p style="margin-top:34px">If customers install the app only once to approve a transaction and never return, the app has not yet established a broader customer relationship.</p>
+  </div>
+</section>
+
+<!-- ================= 05 BEYOND CARDS ================= -->
+<section class="section" id="s5">
+  <div class="wrap">
+    <div class="kicker">05 — The opportunity extends beyond cards</div>
+    <h2>The same problem exists in every industry</h2>
+
+    <p class="lead">The reusable capability is not simply customer login. It is the ability to confirm that the right person, using a trusted device, is approving a specific sensitive action.</p>
+
+    <p>This can be useful anywhere an account, payment or important instruction needs protection.</p>
+
+    <div class="grid g2" style="margin-top:44px">
+
+      <div class="card">
+        <h4>Banking</h4>
+        <div class="pills">
+          <span class="pill">New beneficiary creation</span>
+          <span class="pill">High-value fund transfers</span>
+          <span class="pill">Profile and registered-detail changes</span>
+          <span class="pill">Card controls</span>
+          <span class="pill">NetBanking login</span>
+          <span class="pill">Sensitive service requests</span>
+        </div>
+        <p style="margin-top:18px">Wibmo's role could include device registration, risk-based authentication, transaction-specific confirmation and audit records.</p>
+      </div>
+
+      <div class="card">
+        <h4>E-commerce</h4>
+        <div class="pills">
+          <span class="pill">Card-not-present authentication</span>
+          <span class="pill">Saved-card payments</span>
+          <span class="pill">High-value purchases</span>
+          <span class="pill">Refund destination changes</span>
+          <span class="pill">Account recovery</span>
+          <span class="pill">Stored payment-detail changes</span>
+        </div>
+        <p style="margin-top:18px">Wibmo could connect merchant authentication and payment journeys with customer confirmation.</p>
+      </div>
+
+      <div class="card">
+        <h4>Telecom</h4>
+        <div class="pills">
+          <span class="pill">SIM or eSIM replacement</span>
+          <span class="pill">Mobile number port-out</span>
+          <span class="pill">Account recovery</span>
+          <span class="pill">Registered contact-detail changes</span>
+        </div>
+        <p style="margin-top:18px">These matter because control over a mobile number can affect access to other financial services.</p>
+      </div>
+
+      <div class="card">
+        <h4>Insurance</h4>
+        <div class="pills">
+          <span class="pill">Policy purchases</span>
+          <span class="pill">Nominee changes</span>
+          <span class="pill">Bank-account changes</span>
+          <span class="pill">Claims submission</span>
+          <span class="pill">Payout-instruction changes</span>
+          <span class="pill">Premium payments</span>
+        </div>
+        <p style="margin-top:18px">The insurer would retain its policy, claim and payout decisions.</p>
+      </div>
+
+      <div class="card">
+        <h4>Travel and hospitality</h4>
+        <div class="pills">
+          <span class="pill">High-value bookings</span>
+          <span class="pill">Stored-card changes</span>
+          <span class="pill">Account recovery</span>
+          <span class="pill">Refund destination changes</span>
+          <span class="pill">Unusual booking approvals</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Corporate and SME banking</h4>
+        <div class="pills">
+          <span class="pill">Maker-checker approvals</span>
+          <span class="pill">New beneficiary creation</span>
+          <span class="pill">Payroll release</span>
+          <span class="pill">Supplier payments</span>
+          <span class="pill">Limit changes</span>
+          <span class="pill">Administrator access</span>
+        </div>
+        <p style="margin-top:18px">Particularly relevant because business payments often involve multiple approval levels and sensitive instructions.</p>
+      </div>
+
+    </div>
+
+    <div class="callout warm">
+      <span class="label">Read this as a map, not a roadmap</span>
+      <p>Utilities, education, healthcare and mobility could also have authentication requirements around payments, account changes and sensitive requests.</p>
+      <p>These are potential opportunities, not committed product features. Each needs a named client, a specific customer problem, integration access and a commercial case.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 WHY WIBMO ================= -->
+<section class="section" id="s6">
+  <div class="wrap">
+    <div class="kicker">06 — Why Wibmo has a reason to explore this</div>
+    <h2>Reuse existing capabilities. Do not assume everything must be built from scratch</h2>
+
+    <p class="lead">Wibmo's public product portfolio includes several capabilities relevant to this direction.</p>
+
+    <div class="grid g2" style="margin-top:44px">
+
+      <div class="card">
+        <h4>Intelligent Authentication</h4>
+        <p>Wibmo Intelligent Authentication Suite describes authentication orchestration and multiple authentication methods.</p>
+        <div class="pills">
+          <span class="pill">Authentication workflows</span>
+          <span class="pill">Alternative methods</span>
+          <span class="pill">Risk-based authentication</span>
+          <span class="pill">Device-related authentication</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Passkeys</h4>
+        <p>Wibmo's passkey offering describes FIDO-based authentication capabilities.</p>
+        <div class="pills">
+          <span class="pill">Passwordless authentication</span>
+          <span class="pill">Device-based authentication</span>
+          <span class="pill">Phishing-resistant journeys</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>3-D Secure</h4>
+        <p>Wibmo's 3DSS capabilities support card-not-present authentication journeys.</p>
+        <div class="pills">
+          <span class="pill">Merchant checkout authentication</span>
+          <span class="pill">Issuer authentication</span>
+          <span class="pill">Card payment approval journeys</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Issuer Token Hub</h4>
+        <p>Wibmo Issuer Token Hub provides issuer-side tokenisation capabilities.</p>
+        <div class="pills">
+          <span class="pill">Digital card provisioning</span>
+          <span class="pill">Token lifecycle management</span>
+          <span class="pill">Supported wallet and merchant journeys</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Fraud Risk Management</h4>
+        <p>Wibmo's fraud-risk capabilities could be relevant to device, transaction and authentication risk.</p>
+        <div class="pills">
+          <span class="pill">Risk signals</span>
+          <span class="pill">Anomaly detection</span>
+          <span class="pill">Risk-based authentication</span>
+          <span class="pill">Step-up authentication</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>PayU merchant relationships</h4>
+        <p>PayU's merchant relationships could create potential opportunities around:</p>
+        <div class="pills">
+          <span class="pill">Merchant checkout integration</span>
+          <span class="pill">Card selection</span>
+          <span class="pill">Merchant-funded offers</span>
+          <span class="pill">Payment authentication</span>
+          <span class="pill">Conversion measurement</span>
+        </div>
+        <p style="margin-top:18px">The actual addressable merchant base, commercial permissions and integration opportunities need internal validation.</p>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      <span class="label">What needs an internal capability audit before committing</span>
+      <ul class="ticks" style="margin-top:8px">
+        <li>Which capabilities are available through APIs</li>
+        <li>Which existing clients can use them through a shared app</li>
+        <li>Which capabilities require new certification or integration</li>
+        <li>Which contracts permit customer-facing use</li>
+        <li>What data can be exposed to the app</li>
+        <li>What support and recovery responsibilities Wibmo would assume</li>
+        <li>What can be reused across clients without extensive customisation</li>
+      </ul>
+      <p style="margin-top:20px">Public product descriptions establish that capabilities exist in the portfolio. They do not establish that they are ready for this exact operating model.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 BUSINESS MODEL ================= -->
+<section class="section" id="s7">
+  <div class="wrap">
+    <div class="kicker">07 — The business model</div>
+    <h2>The customer app does not necessarily need to be the primary source of revenue</h2>
+
+    <p class="lead">The customer could use the app for free while participating banks and merchants pay for the services delivered through it.</p>
+
+    <p>The app is the customer-facing distribution channel. The underlying authentication, payment and servicing capabilities can remain the commercial products.</p>
+
+    <div class="grid g2" style="margin-top:44px">
+
+      <div class="card">
+        <h4>1 · Issuer-funded authentication</h4>
+        <div class="pills">
+          <span class="pill">Annual platform licence</span>
+          <span class="pill">Fee per registered active device</span>
+          <span class="pill">Fee per successful authentication</span>
+          <span class="pill">Volume-based pricing</span>
+          <span class="pill">Advanced authentication or risk services</span>
+        </div>
+        <p style="margin-top:18px">The business case should compare the total cost and outcome against existing authentication methods.</p>
+      </div>
+
+      <div class="card">
+        <h4>2 · Issuer-funded card services</h4>
+        <div class="pills">
+          <span class="pill">Card provisioning</span>
+          <span class="pill">Card activation campaigns</span>
+          <span class="pill">Digital card lifecycle services</span>
+          <span class="pill">Selected servicing journeys</span>
+          <span class="pill">Additional authentication services</span>
+        </div>
+        <p style="margin-top:18px">The commercial model must reflect the actual roles and responsibilities of Wibmo, the issuer and the relevant network or token service provider.</p>
+      </div>
+
+      <div class="card">
+        <h4>3 · Merchant-funded services</h4>
+        <div class="pills">
+          <span class="pill">Merchant checkout integration</span>
+          <span class="pill">Card-linked offers</span>
+          <span class="pill">Payment authentication</span>
+          <span class="pill">Card selection experiences</span>
+          <span class="pill">Merchant-funded campaigns</span>
+        </div>
+        <p style="margin-top:18px">Merchants should pay only where the service produces measurable value — improved conversion, incremental purchases or reduced payment friction.</p>
+      </div>
+
+      <div class="card">
+        <h4>4 · Industry authentication services</h4>
+        <p>Telecom, insurance, travel and corporate clients could pay for authentication services associated with sensitive actions.</p>
+        <p>Potential models include enterprise licensing, transaction-based pricing and volume-based contracts.</p>
+      </div>
+
+    </div>
+
+    <div class="callout warm">
+      <span class="label">A critical commercial principle</span>
+      <p>Do not build the business case around vague consumer monetisation, card spend or assumed interchange revenue. Wibmo should forecast only the revenue it is contractually entitled to earn.</p>
+      <p>The model must separately account for customer acquisition, device registration, authentication infrastructure, fraud and risk operations, customer support, device recovery, incentives and rewards, partner revenue shares, and client-specific integration costs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 INVESTMENT ================= -->
+<section class="section" id="s8">
+  <div class="wrap">
+    <div class="kicker">08 — How to approach the investment</div>
+    <h2>Prove the channel before funding the platform</h2>
+
+    <p class="lead">A three-year ambition should not become a three-year commitment before the first bank has agreed to distribute the app and customers have demonstrated repeat usage.</p>
+
+    <div class="stages">
+
+      <div class="stage">
+        <span class="chip">0 to 6 months</span>
+        <h4>Stage 1 · Validate one issuer journey</h4>
+        <ul class="ticks">
+          <li>Identify one existing Wibmo issuer client</li>
+          <li>Select one authentication use case</li>
+          <li>Agree how the bank will invite customers</li>
+          <li>Define enrolment, device binding and fallback</li>
+          <li>Co-design the customer experience</li>
+          <li>Complete security, legal and compliance reviews</li>
+          <li>Run a controlled pilot</li>
+        </ul>
+        <p style="margin-top:18px">In parallel, assess one card-linking or provisioning use case. Do not make it a launch dependency.</p>
+      </div>
+
+      <div class="stage">
+        <span class="chip">6 to 18 months</span>
+        <h4>Stage 2 · Prove repeat usage and economics</h4>
+        <ul class="ticks">
+          <li>Measure authentication adoption and completion</li>
+          <li>Compare performance against the existing method</li>
+          <li>Measure fraud, abandonment and support outcomes</li>
+          <li>Add selected card services where issuer APIs permit</li>
+          <li>Secure a merchant partner</li>
+          <li>Test one checkout or card-offer experience</li>
+        </ul>
+        <p style="margin-top:18px">The objective is to establish whether customers return and whether the bank or merchant receives measurable value.</p>
+      </div>
+
+      <div class="stage">
+        <span class="chip">18 to 36 months</span>
+        <h4>Stage 3 · Replicate and extend</h4>
+        <ul class="ticks">
+          <li>Standardise integrations</li>
+          <li>Add additional participating banks</li>
+          <li>Expand supported card and payment journeys</li>
+          <li>Establish reusable consent, identity and device-management architecture</li>
+          <li>Extend into selected industries with named clients and commercial agreements</li>
+        </ul>
+        <p style="margin-top:18px">Expansion should follow evidence, not precede it.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 METRICS ================= -->
+<section class="section" id="s9">
+  <div class="wrap">
+    <div class="kicker">09 — What leadership should measure</div>
+    <h2>Five groups of metrics</h2>
+
+    <p class="lead">The proposal should be evaluated through five groups of metrics.</p>
+
+    <div class="grid g2" style="margin-top:44px">
+
+      <div class="card">
+        <h4>Distribution</h4>
+        <div class="pills">
+          <span class="pill">Existing issuer clients with relevant authentication deployments</span>
+          <span class="pill">Eligible monthly authentication journeys</span>
+          <span class="pill">Banks willing to introduce the app</span>
+          <span class="pill">Customers invited</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Authentication</h4>
+        <div class="pills">
+          <span class="pill">Invitation-to-enrolment conversion</span>
+          <span class="pill">Registered devices</span>
+          <span class="pill">Successful authentication rate</span>
+          <span class="pill">Challenge abandonment</span>
+          <span class="pill">Fallback rate</span>
+          <span class="pill">Fraud loss</span>
+          <span class="pill">False declines</span>
+          <span class="pill">Support requests</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Customer value</h4>
+        <div class="pills">
+          <span class="pill">30-day and 90-day repeat usage</span>
+          <span class="pill">Customers using more than one service</span>
+          <span class="pill">Cards connected</span>
+          <span class="pill">Approved card provisions</span>
+          <span class="pill">Activation and first-use rates</span>
+          <span class="pill">Service actions completed</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Bank and merchant value</h4>
+        <div class="pills">
+          <span class="pill">Authentication completion improvement</span>
+          <span class="pill">SMS OTP dependence</span>
+          <span class="pill">Authentication cost</span>
+          <span class="pill">Card activation</span>
+          <span class="pill">Checkout conversion</span>
+          <span class="pill">Incremental campaign performance</span>
+          <span class="pill">Reduction in service contacts</span>
+        </div>
+      </div>
+
+      <div class="card span-2">
+        <h4>Economics</h4>
+        <div class="pills">
+          <span class="pill">Revenue per registered device</span>
+          <span class="pill">Revenue per successful authentication</span>
+          <span class="pill">Acquisition cost per enrolled customer</span>
+          <span class="pill">Cost per 90-day active customer</span>
+          <span class="pill">Support and infrastructure costs</span>
+          <span class="pill">Incentive costs</span>
+          <span class="pill">Contribution margin</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 RISKS ================= -->
+<section class="section" id="s10">
+  <div class="wrap">
+    <div class="kicker">10 — Risks and safeguards</div>
+    <h2>The operating model must protect the bank's relationship with its customer</h2>
+
+    <p class="lead">The Wibmo App cannot become a shared database through which participating banks gain visibility into each other's customers.</p>
+
+    <div class="grid g2" style="margin-top:44px">
+
+      <div class="card">
+        <h4>Bank-specific identity mapping</h4>
+        <p>Each bank's customer relationship must remain separately mapped and isolated.</p>
+      </div>
+
+      <div class="card">
+        <h4>Bank ownership of decisions</h4>
+        <p>The bank retains responsibility for KYC, account records, credit decisions, transaction policies and applicable authentication decisions.</p>
+      </div>
+
+      <div class="card">
+        <h4>Purpose-specific consent</h4>
+        <p>Customers must understand which bank or merchant is requesting access and for what purpose. Consent must be revocable.</p>
+      </div>
+
+      <div class="card">
+        <h4>Secure device recovery</h4>
+        <p>Lost phones, new devices, device revocation and account recovery must be treated as core product capabilities.</p>
+      </div>
+
+      <div class="card">
+        <h4>Independent bank operations</h4>
+        <p>A bank's existing authentication and customer channels must continue to operate if the Wibmo App is unavailable.</p>
+      </div>
+
+      <div class="card">
+        <h4>Operational accountability</h4>
+        <p>Support, audit, incident response, business continuity, disaster recovery and exit arrangements must be clearly defined.</p>
+      </div>
+
+      <div class="card span-2">
+        <h4>Regulatory and contractual assessment</h4>
+        <p>Wibmo's exact role, responsibilities and regulatory obligations must be mapped with legal and compliance teams for each proposed operating model.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 DECISION ================= -->
+<section class="section" id="s11">
+  <div class="wrap">
+    <div class="kicker">11 — Recommended leadership decision</div>
+    <h2>Approve a focused discovery and pilot-design phase, not an unconditional three-year build</h2>
+
+    <p class="lead">The strategic opportunity is credible enough to investigate. Wibmo already has relationships and infrastructure in authentication, payments, tokenisation and fraud management. A customer-facing app could connect these capabilities into a common channel for participating banks and merchants.</p>
+
+    <p>But the strongest starting point is not card aggregation. It is the possibility of using existing issuer authentication deployments to introduce customers to the Wibmo App. That gives Wibmo a concrete route to test distribution — and from there, establish whether customers will use the app for additional card and payment services.</p>
+
+    <h3 class="sub" style="margin-top:56px">The first pilot should answer five things</h3>
+
+    <ol class="numbered">
+      <li><strong>Can an existing issuer client commit to distributing the Wibmo App?</strong></li>
+      <li><strong>Will customers enrol and use it as an additional authentication channel?</strong></li>
+      <li><strong>Does it improve authentication outcomes or reduce costs compared with the existing method?</strong></li>
+      <li><strong>Do customers return for other card or payment-related activities?</strong></li>
+      <li><strong>Can Wibmo deliver the service with viable economics and repeatable integrations?</strong></li>
+    </ol>
+
+    <h3 class="sub" style="margin-top:56px">Information Wibmo must assemble before approving the pilot</h3>
+
+    <ul class="ticks">
+      <li>Existing issuer clients using relevant Wibmo authentication products</li>
+      <li>Eligible monthly authentication transaction volumes</li>
+      <li>Current authentication completion and failure rates</li>
+      <li>Existing authentication costs and fallback patterns</li>
+      <li>Issuer willingness to distribute an additional app channel</li>
+      <li>Product API and integration readiness</li>
+      <li>Current tokenisation and issuer provisioning coverage</li>
+      <li>Merchant partners willing to test a payment journey</li>
+      <li>Expected infrastructure, support and operating costs</li>
+    </ul>
+
+    <div class="callout" style="margin-top:52px">
+      <span class="label">Final recommendation</span>
+      <p><strong>Start with authentication. Build toward payments and card services. Expand into other industries only after proving the model.</strong></p>
+      <p>The ambition is to move Wibmo from being primarily infrastructure experienced through other companies' channels to also operating a customer-facing channel of its own.</p>
+      <p>The app should not attempt to replace the bank, the card network or the merchant. It should make the connections between them useful to the customer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 LEADERSHIP REVIEW ================= -->
+<section class="section" id="s12">
+  <div class="wrap">
+    <div class="kicker">12 — Leadership review</div>
+    <h2>The current proposal is trying to make Wibmo App six different businesses at once</h2>
+
+    <p class="lead">Card aggregation, card issuance, rewards, payment orchestration, authentication, fraud management, banking services and industry-wide identity. That creates the impression of breadth, but not necessarily strategic depth.</p>
+
+    <div class="quote">
+      What is the one problem Wibmo App can solve substantially better than the existing alternatives, because Wibmo has capabilities or relationships that those alternatives do not?
+      <small>The first question a CEO, CPO or CBO would ask</small>
+    </div>
+
+    <p>A second problem: the numbers quoted are mostly market-size indicators. The number of cards in India and the growth in card transactions establish that cards are a large market. They do not establish that customers need another app, that banks will distribute it, or that Wibmo can earn money from it.</p>
+
+    <p>So the argument should be stripped back and challenged from three perspectives.</p>
+
+    <!-- CEO -->
+    <h3 class="sub" style="margin-top:70px">CEO perspective — ten strategic questions</h3>
+    <p class="muted">These are questions about whether this business should exist and whether Wibmo should commit to it.</p>
+
+    <div class="qgrid">
+      <div class="q">
+        <div class="qn">01</div>
+        <h4>What business are we actually entering?</h4>
+        <p>A consumer card-management app, an authentication channel, a payment experience platform and a customer access layer for banks are different businesses with different competitors, economics and responsibilities. Position Wibmo App as a customer-facing payment and authentication platform for participating banks and merchants, with card management as its first use case.</p>
+      </div>
+      <div class="q">
+        <div class="qn">02</div>
+        <h4>Why should Wibmo own the customer relationship?</h4>
+        <p>The answer cannot simply be visibility. The strategic benefit must be that Wibmo can connect customer actions across multiple bank and merchant environments — a relationship difficult to build through individual infrastructure contracts.</p>
+      </div>
+      <div class="q">
+        <div class="qn">03</div>
+        <h4>What does Wibmo own that CRED, OneCard or a bank cannot easily replicate?</h4>
+        <p>CRED has consumer distribution. Banks have customer relationships. Networks have credentials and acceptance reach. Wibmo's potential advantage is its position in authentication, issuer integrations, merchant payment flows and risk systems — but only if those capabilities can be exposed through a common customer experience.</p>
+      </div>
+      <div class="q">
+        <div class="qn">04</div>
+        <h4>Are we creating a new distribution channel for existing Wibmo products?</h4>
+        <p>Potentially the most important angle. If the app becomes an additional customer-facing channel through which a bank offers approved authentication services, we are not starting customer acquisition from zero.</p>
+      </div>
+      <div class="q">
+        <div class="qn">05</div>
+        <h4>Can we build a business that is not dependent on one bank?</h4>
+        <p>A shared app only works if multiple banks participate — and banks may not want a common interface that promotes competing banks' cards or products. Understand what each bank gets, controls and shares.</p>
+      </div>
+      <div class="q">
+        <div class="qn">06</div>
+        <h4>What happens if Wibmo App disappears tomorrow?</h4>
+        <p>A bank must not lose authentication, payment or servicing capability because a consumer app is unavailable. The app should be an additional channel, never a dependency for core operations.</p>
+      </div>
+      <div class="q">
+        <div class="qn">07</div>
+        <h4>Is the opportunity India-only, or a reusable global product?</h4>
+        <p>India can be the first market, but the proposition should rest on reusable issuer, merchant and authentication integrations. Do not build an architecture dependent on India-specific assumptions unless that is a deliberate commercial choice.</p>
+      </div>
+      <div class="q">
+        <div class="qn">08</div>
+        <h4>What are we prepared to stop doing to fund this?</h4>
+        <p>A consumer business needs product, design, security, operations, support, marketing and partnerships. Which existing initiatives get less attention? If we cannot answer this, it is not yet an investment proposal.</p>
+      </div>
+      <div class="q">
+        <div class="qn">09</div>
+        <h4>What would make us stop?</h4>
+        <p>Define failure conditions before launch: banks refuse to promote the app, authentication opt-in is too low, customers register but never return, card connections do not translate into usage, support and acquisition costs exceed revenue potential.</p>
+      </div>
+      <div class="q">
+        <div class="qn">10</div>
+        <h4>What is the three-year destination?</h4>
+        <p>Not a list of features. Choose one: a customer authentication app distributed by banks, a multi-bank card-management and payment app, or a common customer access channel for bank and merchant services. Other features should support the destination.</p>
+      </div>
+    </div>
+
+    <!-- CPO -->
+    <h3 class="sub" style="margin-top:80px">CPO perspective — ten product questions</h3>
+    <p class="muted">These questions determine whether the product is useful, understandable and safe.</p>
+
+    <div class="qgrid">
+      <div class="q">
+        <div class="qn">01</div>
+        <h4>What is the first customer problem?</h4>
+        <p>Do not launch with ten categories of features. Start with one specific problem — multiple bank cards, different bank apps, different authentication requests, no convenient way to manage supported card actions in one place. Even that needs validation with real customers and real behaviour.</p>
+      </div>
+      <div class="q">
+        <div class="qn">02</div>
+        <h4>What is the first experience the customer must love?</h4>
+        <p>Test three candidates: authentication of a payment or banking action, card readiness and provisioning, and card choice at purchase. These are distinct experiences — test which has the strongest customer pull.</p>
+      </div>
+      <div class="q">
+        <div class="qn">03</div>
+        <h4>How exactly will authentication work across clients?</h4>
+        <p>The customer may use the same app for multiple banks and merchants. The app must clearly identify who initiated the request, what action is being taken, the amount and recipient, and what approving or rejecting does. Never a blind approval of a generic notification.</p>
+      </div>
+      <div class="q">
+        <div class="qn">04</div>
+        <h4>What happens when the customer changes phones?</h4>
+        <p>This is a core product problem, not an edge case. Device replacement, app deletion, SIM change, lost phone, biometric reset and account recovery all need defined journeys — without weakening the authentication system.</p>
+      </div>
+      <div class="q">
+        <div class="qn">05</div>
+        <h4>How do we connect cards without becoming another card vault?</h4>
+        <p>Use issuer-approved card linking and token provisioning. Do not assume Wibmo can store all card credentials or independently provision every bank's cards. Define verification, issuer approval, token provisioning, replacement, expiry, suspension and revocation.</p>
+      </div>
+      <div class="q">
+        <div class="qn">06</div>
+        <h4>What does the customer actually do with multiple cards?</h4>
+        <p>A carousel of four cards is not a product advantage. A customer buying a flight should see which connected cards are eligible, the minimum spend, discount cap, exclusions, reward value and EMI cost — explained and without hidden paid placements.</p>
+      </div>
+      <div class="q">
+        <div class="qn">07</div>
+        <h4>Which card controls can we genuinely support?</h4>
+        <p>Do not write "manage cards" as if every issuer exposes the same controls. For every feature — freeze, domestic and international usage, online and contactless, limits, lost-card reporting, replacement, disputes — identify the issuer API, approval, response time and fallback.</p>
+      </div>
+      <div class="q">
+        <div class="qn">08</div>
+        <h4>What happens when a transaction fails?</h4>
+        <p>A major opportunity. Customers rarely know whether a payment failed at the merchant, gateway, acquirer, network or issuer. A clear status experience — issuer decline, authentication failure, pending, reversal, refund — is more useful than a generic transaction history, provided the data is reliable.</p>
+      </div>
+      <div class="q">
+        <div class="qn">09</div>
+        <h4>What makes customers return between transactions?</h4>
+        <p>Authentication prompts create installs, not necessarily habit. Test recurring jobs: bill and due-date reminders, benefit tracking, relevant offers, card controls and alerts, dispute and refund tracking, authentication history and trusted-device management. Build the few that repeat.</p>
+      </div>
+      <div class="q">
+        <div class="qn">10</div>
+        <h4>What is the product architecture for different banks?</h4>
+        <p>One app does not mean one shared bank identity. Support separate customer mappings, authentication policies, permissions and consent, strict data separation, bank-specific support and escalation, and independent bank operation if the app is unavailable.</p>
+      </div>
+    </div>
+
+    <!-- CBO -->
+    <h3 class="sub" style="margin-top:80px">CBO perspective — ten commercial questions</h3>
+    <p class="muted">This is where the proposal currently has the biggest gap. We have described potential benefits, but not who pays, why they pay or how the business scales.</p>
+
+    <div class="qgrid">
+      <div class="q">
+        <div class="qn">01</div>
+        <h4>Who is the first paying customer?</h4>
+        <p>The consumer, the issuing bank, the merchant, the acquirer, the network? We cannot assume all of them will pay. Starting hypothesis: banks and merchants pay for specific authentication, payment and engagement services; the consumer app is the distribution and engagement channel.</p>
+      </div>
+      <div class="q">
+        <div class="qn">02</div>
+        <h4>Can existing Wibmo clients become our first distribution partners?</h4>
+        <p>List banks already using ACS / 3-D Secure, issuer authentication, passkeys, risk-based authentication or other Wibmo authentication products. For each, assess whether the app could be offered as an additional authentication option. That is a far more practical starting point than paying to acquire users.</p>
+      </div>
+      <div class="q">
+        <div class="qn">03</div>
+        <h4>What does a bank gain by promoting Wibmo App?</h4>
+        <p>It needs a measurable business reason: lower SMS OTP dependence where an approved alternative is viable, better authentication completion, fewer authentication-related complaints, faster digital enrolment, better device binding and takeover controls, more successful card provisioning and activation. Prove each against the bank's baseline.</p>
+      </div>
+      <div class="q">
+        <div class="qn">04</div>
+        <h4>Can we create a new revenue stream from authentication?</h4>
+        <p>Per registered active device, per successful authentication, annual platform licence, tiered pricing by volume, or additional pricing for risk signals, device intelligence and advanced authentication. The right model depends on how banks currently contract and what incremental value the app creates.</p>
+      </div>
+      <div class="q">
+        <div class="qn">05</div>
+        <h4>Can we monetise the card lifecycle?</h4>
+        <p>Issuer-paid acquisition or application fees, merchant-funded card-linked offers, token provisioning and lifecycle services where commercially permitted, issuer-funded activation campaigns, additional servicing and engagement. Distinguish what Wibmo can contractually earn from what belongs to the issuer, network or merchant.</p>
+      </div>
+      <div class="q">
+        <div class="qn">06</div>
+        <h4>Can PayU merchant relationships become a real advantage?</h4>
+        <p>This needs more than "PayU has merchant reach". Can selected merchants display eligible card offers, show issuer-funded discounts, enable card selection at checkout, invite customers to register for authentication, and measure conversion? A merchant pilot should demonstrate incremental sales, not app impressions.</p>
+      </div>
+      <div class="q">
+        <div class="qn">07</div>
+        <h4>Can one merchant integration serve multiple banks?</h4>
+        <p>If every new bank and merchant requires a bespoke integration, the business will be expensive to scale. Test reusable interfaces for offer eligibility, authentication requests, payment status, card provisioning, consent and service requests.</p>
+      </div>
+      <div class="q">
+        <div class="qn">08</div>
+        <h4>What is the real cost of acquiring an active user?</h4>
+        <p>Do not count downloads as success. Measure the full funnel: reached, installed, registered, authenticated, card connected, returned after 30 and 90 days. Cost per 90-day active user is far more meaningful than cost per install.</p>
+      </div>
+      <div class="q">
+        <div class="qn">09</div>
+        <h4>What is the unit economics of each revenue stream?</h4>
+        <p>Authentication, card offers and servicing have different costs and revenue models. Calculate separately: revenue and cost per authentication, revenue per active card, cost per connected card, merchant campaign revenue, incentive, support and infrastructure costs. Do not blend into one optimistic forecast.</p>
+      </div>
+      <div class="q">
+        <div class="qn">10</div>
+        <h4>What is the first commercial deal we can realistically close?</h4>
+        <p>Not a national launch. One existing Wibmo issuer client, one specific authentication use case, one merchant or category, one agreed commercial model, one measurable customer outcome. If we cannot sell this first use case, more features will not solve the problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 13 WHERE THIS LEAVES US ================= -->
+<section class="section" id="s13">
+  <div class="wrap">
+    <div class="kicker">13 — Where the review leaves us</div>
+    <h2>Not a multi-bank super app. A new customer-facing channel built on existing relationships</h2>
+
+    <p class="lead">The three perspectives point to one conclusion. Wibmo App should be evaluated as a new customer-facing channel built on Wibmo's existing authentication and payment relationships — not sold internally as a multi-bank super app.</p>
+
+    <p>The product could eventually include several capabilities, but they should not all have equal priority.</p>
+
+    <h3 class="sub" style="margin-top:56px">The order to investigate</h3>
+
+    <ol class="numbered">
+      <li>
+        <strong>Authentication distribution</strong>
+        <p>Can existing Wibmo bank clients introduce the app to customers as an approved authentication channel — and generate adoption at a lower acquisition cost?</p>
+      </li>
+      <li>
+        <strong>Card activation and provisioning</strong>
+        <p>Can customers connect and start using eligible bank cards digitally, with issuer approval — and improve approval-to-first-use time?</p>
+      </li>
+      <li>
+        <strong>Payment decision and checkout</strong>
+        <p>Can Wibmo help customers identify eligible card offers, understand the actual savings and complete the payment?</p>
+      </li>
+      <li>
+        <strong>Card servicing and risk controls</strong>
+        <p>Can the app become a useful place to manage supported card actions, authenticate sensitive requests and resolve payment problems?</p>
+      </li>
+      <li>
+        <strong>Industry expansion</strong>
+        <p>Can the same authentication interface support approved actions in insurance, telecom, travel, utilities and corporate banking?</p>
+      </li>
+    </ol>
+
+    <h3 class="sub" style="margin-top:56px">The five numbers to want before taking this to leadership</h3>
+    <p>Replace the broad market-size statistics with these five pieces of evidence.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Evidence</th><th>Why it matters</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Wibmo issuer clients with relevant authentication deployments</td>
+            <td>Shows the potential distribution base.</td>
+          </tr>
+          <tr>
+            <td>Eligible authentication transactions per month</td>
+            <td>Shows the number of opportunities to introduce the app.</td>
+          </tr>
+          <tr>
+            <td>Current authentication completion and failure rates</td>
+            <td>Establishes the baseline that the app might improve.</td>
+          </tr>
+          <tr>
+            <td>Customer opt-in and 90-day retention in a pilot</td>
+            <td>Tests whether distribution turns into real usage.</td>
+          </tr>
+          <tr>
+            <td>Cost and revenue per active customer, device and authentication</td>
+            <td>Tests whether the model can make money.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small" style="margin-top:24px">These figures are not available from public market statistics. They need to come from Wibmo's internal data and a pilot.</p>
+
+    <div class="quote">
+      Don't spend three years building an app and then look for distribution. Start with the distribution Wibmo may already have, prove that customers will adopt the authentication experience, and use that customer relationship to introduce card and payment services.
+      <small>The biggest challenge to the proposal</small>
+    </div>
+
+    <p>That is a much stronger starting argument for a CEO, CPO and CBO.</p>
+  </div>
+</section>
+
+<!-- ================= REFERENCES ================= -->
+<section class="refs">
+  <div class="wrap">
+    <h3>Research references</h3>
+    <p class="small">Public sources supporting the market, regulatory, competitor and capability context in this proposal.</p>
+
+    <div class="grid g2" style="margin-top:10px">
+      <div class="ref-group">
+        <h4>Market and regulation</h4>
+        <ul>
+          <li>RBI Payment System Report, June 2026 — <a href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24127">rbi.org.in</a></li>
+          <li>RBI Authentication Mechanisms for Digital Payment Transactions Directions, 2025 — <a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12898">rbi.org.in</a></li>
+          <li>RBI Digital Payments: Card-based Transaction Directions, 2026 — <a href="https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13760">rbi.org.in</a></li>
+          <li>RBI IT Outsourcing Directions, 2023 — <a href="https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12486">rbi.org.in</a></li>
+          <li>MeitY DPDP Act and Rules — <a href="https://www.meity.gov.in/">meity.gov.in</a></li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h4>Competitors and payment experiences</h4>
+        <ul>
+          <li>CRED — <a href="https://cred.club/">cred.club</a></li>
+          <li>OneCard — <a href="https://www.getonecard.app/">getonecard.app</a></li>
+          <li>CheQ — <a href="https://cheq.one/">cheq.one</a></li>
+          <li>PNB Verify — <a href="https://ibanking.pnb.bank.in/web/L001/webpages/faq/verify.html_safe">pnb.bank.in</a></li>
+          <li>Visa Click to Pay — <a href="https://www.visa.co.in/pay-with-visa/checkout-faq.html">visa.co.in</a></li>
+        </ul>
+      </div>
+
+      <div class="ref-group">
+        <h4>Wibmo capabilities</h4>
+        <ul>
+          <li>Wibmo — <a href="https://wibmo.com/">wibmo.com</a></li>
+          <li>Intelligent Authentication — <a href="https://wibmo.com/wibmo-ias">wibmo.com/wibmo-ias</a></li>
+          <li>Passkey — <a href="https://wibmo.com/passkey">wibmo.com/passkey</a></li>
+          <li>3D Secure — <a href="https://wibmo.com/wibmo-3dss">wibmo.com/wibmo-3dss</a></li>
+          <li>Issuer Token Hub — <a href="https://wibmo.com/issuer-token-hub">wibmo.com/issuer-token-hub</a></li>
+          <li>Fraud Risk Management — <a href="https://wibmo.com/wibmo-frm">wibmo.com/wibmo-frm</a></li>
+          <li>PayU — <a href="https://payu.in/company/">payu.in</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Important distinction.</strong> Public market statistics and product descriptions are evidence of market scale and existing capabilities. Customer demand, issuer participation, technical readiness, commercial permissions and financial returns remain hypotheses requiring internal validation and a controlled pilot.</p>
+  </div>
+</footer>
+
+</body>
+</html>
