@@ -932,6 +932,136 @@ html, body {
 
 .network-key svg { width: 11px; height: 11px; }
 
+/* ACS Page */
+
+.acs-page-card {
+  width: 250px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acs-page-card.active {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  box-shadow: 0 12px 36px rgba(0,171,136,.10);
+}
+
+.acs-page-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.acs-page-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background .4s;
+}
+
+.acs-page-card.active .acs-page-mark { background: var(--brand); color: #fff; }
+
+.acs-page-mark svg { width: 15px; height: 15px; }
+
+.acs-page-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.acs-page-sub {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.acs-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ACS Backend */
+
+.acs-backend-card {
+  width: 260px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acs-backend-card.active {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  box-shadow: 0 12px 36px rgba(0,171,136,.10);
+}
+
+.acs-backend-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.acs-backend-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background .4s;
+}
+
+.acs-backend-card.active .acs-backend-mark { background: var(--brand); color: #fff; }
+
+.acs-backend-mark svg { width: 15px; height: 15px; }
+
+.acs-backend-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.acs-backend-sub {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.acs-backend-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 /* ============================================================
    PACKETS
    ============================================================ */
@@ -1613,7 +1743,7 @@ html, body {
         <span><span class="role-dot issuer"></span><b>Bank app</b> issuer channel</span>
         <span><span class="role-dot sdk"></span><b>Wibmo Mobile SDK</b> facilitator</span>
         <span><span class="role-dot issuer"></span><b>Wibmo ACS</b> URL + result routing</span>
-        <span><span class="role-dot network"></span><b>Visa</b> passkey relying party</span>
+        <span><span class="role-dot network"></span><b>Mastercard</b> passkey relying party</span>
         <span><span class="role-dot device"></span><b>Merchant app</b> checkout + authentication</span>
       </div>
     </header>
@@ -1636,12 +1766,12 @@ html, body {
           <div class="p-body">
             <div class="p-state on" data-state="cards">
               <h3>Cards</h3>
-              <p>Select the Visa card to enrol for payment passkey.</p>
+              <p>Select the Mastercard to enrol for payment passkey.</p>
 
               <div class="visa-card">
                 <div class="visa-top">
                   <span class="visa-chip"></span>
-                  <span class="visa-brand">VISA</span>
+                  <span class="visa-brand">Mastercard</span>
                 </div>
                 <div class="visa-bottom">
                   <span class="visa-number">•••• 4821</span>
@@ -1668,14 +1798,14 @@ html, body {
             </div>
 
             <div class="p-state" data-state="enrol" aria-hidden="true">
-              <div class="visa-enrol-brand">VISA</div>
+              <div class="visa-enrol-brand">Mastercard</div>
               <h3>Create your payment passkey</h3>
-              <p>For your Visa card ending in 4821.</p>
+              <p>For your Mastercard ending in 4821.</p>
 
               <div class="visa-enrol-panel">
                 <div class="visa-enrol-card">
                   <span class="visa-enrol-chip"></span>
-                  <strong>VISA</strong>
+                  <strong>Mastercard</strong>
                   <span>•••• 4821</span>
                 </div>
                 <div class="visa-enrol-copy">
@@ -1686,7 +1816,7 @@ html, body {
 
               <div class="visa-terms">
                 <span>✓</span>
-                <div><b>Consent</b> Visa Payment Passkey terms accepted</div>
+                <div><b>Consent</b> Mastercard Payment Passkey terms accepted</div>
               </div>
 
               <div class="visa-device-check" id="enrolBiometric" aria-live="polite">
@@ -1704,7 +1834,7 @@ html, body {
                 </div>
               </div>
 
-              <div class="visa-private-note" id="enrolKeyStatus" aria-live="polite">Biometric verification happens on the device. Your biometric data is not shared with Visa.</div>
+              <div class="visa-private-note" id="enrolKeyStatus" aria-live="polite">Biometric verification happens on the device. Your biometric data is not shared with Mastercard.</div>
             </div>
           </div>
 
@@ -1730,11 +1860,11 @@ html, body {
           <div class="p-body">
             <div class="p-state on" data-state="checkout">
               <h3>Checkout</h3>
-              <p>Use the Visa Payment Passkey already registered for this card and device.</p>
+              <p>Use the Mastercard Payment Passkey already registered for this card and device.</p>
 
               <div class="order-card">
                 <div class="order-row"><span>Order</span><b>#4821</b></div>
-                <div class="order-row"><span>Card</span><b>Visa •••• 4821</b></div>
+                <div class="order-row"><span>Card</span><b>Mastercard •••• 4821</b></div>
                 <div class="order-row total"><span>Total</span><b>₹ 2,450</b></div>
               </div>
 
@@ -1743,7 +1873,7 @@ html, body {
               <div class="merchant-note">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12 21 2M16 7l3 3"/></svg>
                 <div>
-                  <b>Visa-hosted authentication</b>
+                  <b>Mastercard-hosted authentication</b>
                   The merchant opens the authentication URL. The Wibmo Mobile SDK is not involved in this journey.
                 </div>
               </div>
@@ -1766,7 +1896,7 @@ html, body {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
             </div>
             <h4>Cardholder authenticated</h4>
-            <p>Visa verified the device assertion. The merchant can now continue payment authorisation.</p>
+            <p>Mastercard verified the device assertion. The merchant can now continue payment authorisation.</p>
           </div>
 
         </div>
@@ -1807,12 +1937,52 @@ html, body {
         <div class="acs-body">
           <div>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            Requests Visa enrolment / auth URL
+            Requests Mastercard enrolment / auth URL
           </div>
           <div>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-            Receives Visa outcome / status
+            Receives Mastercard outcome / status
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ACS PAGE ================= -->
+    <div class="actor" id="acsPageActor">
+      <div class="acs-page-card" id="acsPageCard">
+        <div class="acs-page-head">
+          <span class="acs-page-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
+          </span>
+          <div>
+            <div class="acs-page-name">ACS Page</div>
+            <div class="acs-page-sub">Browser · Orchestrates flow</div>
+          </div>
+        </div>
+        <div class="acs-page-body">
+          <div>Redirects to Mastercard page</div>
+          <div>Polls backend for status</div>
+          <div>Displays result</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ACS BACKEND ================= -->
+    <div class="actor" id="acsBackendActor">
+      <div class="acs-backend-card" id="acsBackendCard">
+        <div class="acs-backend-head">
+          <span class="acs-backend-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h.01M10 12h.01M14 12h.01"/></svg>
+          </span>
+          <div>
+            <div class="acs-backend-name">ACS Backend</div>
+            <div class="acs-backend-sub">Server · Receives S2S callbacks</div>
+          </div>
+        </div>
+        <div class="acs-backend-body">
+          <div>Receives Mastercard callbacks</div>
+          <div>Stores registration status</div>
+          <div>Provides polling endpoint</div>
         </div>
       </div>
     </div>
@@ -1827,8 +1997,8 @@ html, body {
           </svg>
         </div>
         <div>
-          <div class="network-name">Visa Network</div>
-          <div class="network-sub">Visa Payment Passkey · FIDO relying party</div>
+          <div class="network-name">Mastercard Network</div>
+          <div class="network-sub">Mastercard Payment Passkey · FIDO relying party</div>
         </div>
         <div class="network-tag">Registers public key · verifies assertion</div>
         <div class="network-key">
@@ -1848,8 +2018,8 @@ html, body {
     <div class="invariants">
       <div class="invariant stay" id="invOwnership"><span class="inv-dot"></span>Issuer login — cardholder verified</div>
       <div class="invariant stay" id="invSdk"><span class="inv-dot"></span>SDK — issuer hand-off only</div>
-      <div class="invariant stay" id="invKeys"><span class="inv-dot"></span>Private key — device · Public key — Visa</div>
-      <div class="invariant" id="invAuthn"><span class="inv-dot"></span>AuthN — Visa RP + device authenticator</div>
+      <div class="invariant stay" id="invKeys"><span class="inv-dot"></span>Private key — device · Public key — Mastercard</div>
+      <div class="invariant" id="invAuthn"><span class="inv-dot"></span>AuthN — Mastercard RP + device authenticator</div>
     </div>
 
     <!-- ================= HUD ================= -->
@@ -1860,7 +2030,7 @@ html, body {
             <span class="phase-chip" id="phaseChip"><span class="ph-dot"></span><span id="phaseText">Registration</span></span>
             <span class="cap-title" id="capTitle">Select a card</span>
           </div>
-          <div class="cap-desc" id="capDesc">The user is already logged into the bank app. Ownership is verified. In the Cards section, the user selects a Visa card to register for passkey.</div>
+          <div class="cap-desc" id="capDesc">The user is already logged into the bank app. Ownership is verified. In the Cards section, the user selects a Mastercard card to register for passkey.</div>
         </div>
         <div class="controls">
           <button class="ctl" id="prevBtn" aria-label="Previous scene">‹</button>
@@ -1884,7 +2054,7 @@ html, body {
     </footer>
 
     <div class="footnote">
-      Visa is the relying party: the device keeps the private key and Visa registers the public key. Face ID only unlocks the device authenticator locally; biometric data is not sent to Visa. During issuer enrolment, Wibmo ACS brokers the Visa URL and completion status through the Mobile SDK. At merchant checkout, the SDK is out of scope; the merchant launches Visa's authentication URL and receives the result.
+      Mastercard is the relying party: the device keeps the private key and Mastercard registers the public key. Face ID only unlocks the device authenticator locally; biometric data is not sent to Mastercard. During issuer enrolment, Wibmo ACS brokers the Mastercard URL and completion status through the Mobile SDK. At merchant checkout, the SDK is out of scope; the merchant launches Mastercard's authentication URL and receives the result.
     </div>
 
     <!-- ================= POSTER ================= -->
@@ -1950,53 +2120,95 @@ html, body {
       scene: 0, mode: 'reg-select', dur: 3600,
       phase: 'reg', bankState: 'select', bankView: 'cards', phone: 'checkout',
       title: 'Select the card',
-      desc: 'The cardholder is already signed in to the issuer app. That authenticated issuer session serves as cardholder verification. The user selects the Visa card and starts payment passkey enrolment.',
-      acsActive: false, networkActive: false, networkKey: false, sdkOut: false
+      desc: 'The cardholder is already signed in to the issuer app. That authenticated issuer session serves as cardholder verification. The user selects the Mastercard card and starts payment passkey enrolment.',
+      acsActive: false, acsPageActive: false, acsBackendActive: false, networkActive: false, networkKey: false, sdkOut: false
     },
     {
       scene: 1, mode: 'reg-url', dur: 6900,
       phase: 'reg', bankState: 'generating', bankView: 'cards', phone: 'checkout',
-      title: 'Request the Visa enrolment URL',
-      desc: 'The bank app invokes the Wibmo Mobile SDK. The SDK requests an enrolment URL from Wibmo ACS. ACS scopes the selected card and calls Visa’s enrolment APIs; Visa returns the URL to ACS, ready for the SDK hand-off.',
-      acsActive: true, networkActive: true, networkKey: false, sdkOut: false
+      title: 'Request the Mastercard enrolment URL',
+      desc: 'The bank app invokes the Wibmo Mobile SDK. The SDK requests an enrolment URL from Wibmo ACS. ACS scopes the selected card and calls Mastercard enrolment APIs; Mastercard returns the URL to ACS, ready for the SDK hand-off.',
+      acsActive: true, acsPageActive: false, acsBackendActive: false, networkActive: true, networkKey: false, sdkOut: false
     },
     {
-      scene: 2, mode: 'reg-generate', dur: 7600,
+      scene: 2, mode: 'reg-page-open', dur: 2200,
       phase: 'reg', bankState: 'generating', bankView: 'cards', phone: 'checkout',
-      title: 'Verify the cardholder and create the passkey',
-      desc: 'ACS returns the Visa enrolment URL through the SDK, which opens the Visa-hosted page in the bank app. The cardholder completes consent and Face ID. The device then creates the key pair: the private key stays on-device; only the public key is registered with Visa.',
-      acsActive: true, networkActive: true, networkKey: false, sdkOut: false
+      title: 'SDK opens ACS registration page',
+      desc: 'The Mobile SDK opens the ACS-hosted registration page in the bank app browser. This ACS page will coordinate the Mastercard enrolment flow.',
+      acsActive: true, acsPageActive: true, acsBackendActive: false, networkActive: true, networkKey: false, sdkOut: false
+    },
+    {
+      scene: 2, mode: 'reg-page-open', dur: 3400,
+      phase: 'reg', bankState: 'generating', bankView: 'enrol', phone: 'checkout',
+      title: 'ACS page redirects to Mastercard enrolment',
+      desc: 'The ACS page redirects the browser to Mastercard's enrolment page. The user sees Mastercard branding and completes consent and Face ID directly on the Mastercard page.',
+      acsActive: true, acsPageActive: true, acsBackendActive: false, networkActive: true, networkKey: false, sdkOut: false
+    },
+    {
+      scene: 2, mode: 'reg-s2s', dur: 2800,
+      phase: 'reg', bankState: 'generating', bankView: 'enrol', phone: 'checkout',
+      title: 'Mastercard sends S2S callback to ACS backend',
+      desc: 'After passkey creation, Mastercard makes a direct server-to-server call to ACS backend with the registration outcome. The ACS page does not receive this callback directly.',
+      acsActive: true, acsPageActive: true, acsBackendActive: true, networkActive: true, networkKey: false, sdkOut: false
+    },
+    {
+      scene: 2, mode: 'reg-poll', dur: 2300,
+      phase: 'reg', bankState: 'generating', bankView: 'enrol', phone: 'checkout',
+      title: 'ACS page polls for status',
+      desc: 'The ACS page polls its own backend to check if Mastercard has confirmed registration. Once confirmed, it displays success and returns control to the SDK.',
+      acsActive: true, acsPageActive: true, acsBackendActive: true, networkActive: true, networkKey: true, sdkOut: false
     },
     {
       scene: 3, mode: 'reg-done', dur: 6000,
       phase: 'reg', bankState: 'registered', bankView: 'cards', phone: 'checkout',
       title: 'Registration confirmed in the bank app',
-      desc: 'Visa confirms that the public key is registered and returns the enrolment outcome to Wibmo ACS. ACS passes the completion callback through the Mobile SDK to the issuer app. The selected card now shows passkey registered.',
-      acsActive: true, networkActive: true, networkKey: true, sdkOut: false
+      desc: 'The ACS page closes and returns to the Mobile SDK. The SDK passes the completion callback to the issuer app. The selected card now shows passkey registered.',
+      acsActive: true, acsPageActive: false, acsBackendActive: false, networkActive: true, networkKey: true, sdkOut: false
     },
     {
       scene: 4, mode: 'auth-merchant', dur: 7200,
       phase: 'auth', bankState: 'registered', bankView: 'cards', phone: 'checkout',
       title: 'Merchant requests an authentication URL',
-      desc: 'At checkout, the merchant sends an authentication request to Wibmo ACS. ACS calls Visa’s Authenticate Using Passkey API. Visa checks for an eligible registered passkey and returns an authentication URL; ACS passes that URL back to the merchant. The Mobile SDK is not involved.',
-      acsActive: true, networkActive: true, networkKey: true, sdkOut: true
+      desc: 'At checkout, the merchant sends an authentication request to Wibmo ACS. ACS calls Mastercard's Authenticate Using Passkey API. Mastercard checks for an eligible registered passkey and returns an authentication URL; ACS passes that URL back to the merchant. The Mobile SDK is not involved.',
+      acsActive: true, acsPageActive: false, acsBackendActive: false, networkActive: true, networkKey: true, sdkOut: true
     },
     {
-      scene: 5, mode: 'auth-network', dur: 8700,
+      scene: 5, mode: 'auth-page-open', dur: 2000,
       phase: 'auth', bankState: 'registered', bankView: 'cards', phone: 'checkout',
-      title: 'Verify with the device passkey',
-      desc: 'The merchant opens Visa’s authentication URL and receives a challenge. Face ID unlocks the device authenticator locally; the device signs the challenge with its private key. Visa verifies the assertion using the registered public key and returns the authentication result to the merchant.',
-      acsActive: false, networkActive: true, networkKey: true, sdkOut: true
+      title: 'Merchant opens ACS authentication page',
+      desc: 'The merchant app opens the ACS authentication URL (not Mastercard directly). This ACS page will orchestrate the Mastercard authentication flow.',
+      acsActive: true, acsPageActive: true, acsBackendActive: false, networkActive: true, networkKey: true, sdkOut: true
+    },
+    {
+      scene: 5, mode: 'auth-page-open', dur: 3600,
+      phase: 'auth', bankState: 'registered', bankView: 'cards', phone: 'authenticating',
+      title: 'ACS page redirects to Mastercard authentication',
+      desc: 'The ACS page redirects to Mastercard's authentication URL. The browser shows the Mastercard authentication page with Face ID challenge.',
+      acsActive: true, acsPageActive: true, acsBackendActive: false, networkActive: true, networkKey: true, sdkOut: true
+    },
+    {
+      scene: 5, mode: 'auth-s2s', dur: 2200,
+      phase: 'auth', bankState: 'registered', bankView: 'cards', phone: 'authenticating',
+      title: 'Mastercard validates and sends S2S result to ACS',
+      desc: 'After device verification, Mastercard makes a backend call to ACS with the authentication result. This happens server-to-server, not through the browser.',
+      acsActive: true, acsPageActive: true, acsBackendActive: true, networkActive: true, networkKey: true, sdkOut: true
+    },
+    {
+      scene: 5, mode: 'auth-poll', dur: 1900,
+      phase: 'auth', bankState: 'registered', bankView: 'cards', phone: 'authenticating',
+      title: 'ACS page polls for result',
+      desc: 'The ACS page polls its backend for the Mastercard result. Once received, it shows authentication success and redirects back to the merchant app.',
+      acsActive: true, acsPageActive: true, acsBackendActive: true, networkActive: true, networkKey: true, sdkOut: true
     }
   ];
 
   var SCENES = [
     { first: 0, last: 0, phase: 'reg' },
     { first: 1, last: 1, phase: 'reg' },
-    { first: 2, last: 2, phase: 'reg' },
-    { first: 3, last: 3, phase: 'reg' },
-    { first: 4, last: 4, phase: 'auth' },
-    { first: 5, last: 5, phase: 'auth' }
+    { first: 2, last: 5, phase: 'reg' },
+    { first: 6, last: 6, phase: 'reg' },
+    { first: 7, last: 7, phase: 'auth' },
+    { first: 8, last: 11, phase: 'auth' }
   ];
 
   /* ============================================================
@@ -2005,12 +2217,17 @@ html, body {
      ============================================================ */
 
   var MODES = {
-    'reg-select':   { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1100, 400, 0.90, 1],    network: [1580, 480, 0.95, 1] },
-    'reg-url':      { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1100, 400, 0.90, 1],    network: [1580, 480, 0.95, 1] },
-    'reg-generate': { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1100, 400, 0.90, 0.65], network: [1580, 480, 1.00, 1] },
-    'reg-done':     { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1100, 400, 0.90, 1],    network: [1580, 480, 0.95, 1] },
-    'auth-merchant':{ bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1100, 420, 0.95, 1],    network: [1580, 500, 1.00, 1] },
-    'auth-network': { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1100, 420, 0.95, 0],    network: [1580, 500, 1.00, 1] }
+    'reg-select':     { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 1],    acsPage: [1180, 600, 0.65, 0], acsBackend: [1000, 650, 0.65, 0], network: [1580, 450, 0.85, 1] },
+    'reg-url':        { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 1],    acsPage: [1180, 600, 0.65, 0], acsBackend: [1000, 650, 0.65, 0], network: [1580, 450, 0.85, 1] },
+    'reg-page-open':  { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 0.6], acsPage: [1180, 420, 0.75, 1],   acsBackend: [1000, 650, 0.70, 0.5], network: [1580, 420, 0.85, 1] },
+    'reg-s2s':        { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 0.5], acsPage: [1180, 420, 0.75, 0.7], acsBackend: [1000, 650, 0.75, 1],   network: [1580, 420, 0.85, 1] },
+    'reg-poll':       { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 1],    acsPage: [1180, 420, 0.75, 1],   acsBackend: [1000, 650, 0.75, 1],   network: [1580, 420, 0.85, 1] },
+    'reg-done':       { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 1],    acsPage: [1180, 600, 0.65, 0], acsBackend: [1000, 650, 0.65, 0], network: [1580, 450, 0.85, 1] },
+    'auth-merchant':  { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 1],    acsPage: [1180, 480, 0.70, 0], acsBackend: [1000, 650, 0.70, 0], network: [1580, 450, 0.90, 1] },
+    'auth-page-open': { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 0.6], acsPage: [1180, 480, 0.80, 1],   acsBackend: [1000, 650, 0.75, 0.5], network: [1580, 480, 0.95, 1] },
+    'auth-s2s':       { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 0.5], acsPage: [1180, 480, 0.80, 0.7], acsBackend: [1000, 650, 0.80, 1],   network: [1580, 480, 0.95, 1] },
+    'auth-poll':      { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 1],    acsPage: [1180, 480, 0.80, 1],   acsBackend: [1000, 650, 0.80, 1],   network: [1580, 480, 0.95, 1] },
+    'auth-network':   { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 0],    acsPage: [1180, 600, 0.70, 0], acsBackend: [1000, 650, 0.70, 0], network: [1580, 480, 1.00, 1] }
   };
 
   /* ============================================================
@@ -2021,30 +2238,50 @@ html, body {
     1: [
       { from: 'bank', to: 'sdk', label: 'Selected card · enrolment request', delay: 150, dur: 1100, hold: 400, travel: false },
       { from: 'sdk', to: 'acs', label: 'Request enrolment URL', delay: 1900, dur: 1100, hold: 400, travel: false },
-      { from: 'acs', to: 'network', label: 'Visa enrolment API request', delay: 3650, dur: 1200, hold: 400, travel: false },
-      { from: 'network', to: 'acs', label: 'Visa enrolment URL', delay: 5550, dur: 800, hold: 250, travel: false }
+      { from: 'acs', to: 'network', label: 'Mastercard enrolment API request', delay: 3650, dur: 1200, hold: 400, travel: false },
+      { from: 'network', to: 'acs', label: 'Mastercard enrolment URL', delay: 5550, dur: 800, hold: 250, travel: false }
     ],
     2: [
-      { from: 'acs', to: 'sdk', label: 'Return Visa enrolment URL', delay: 150, dur: 950, hold: 350, travel: false },
-      { from: 'sdk', to: 'bank', label: 'Open Visa-hosted enrolment page', delay: 1600, dur: 900, hold: 400, travel: false },
-      { from: 'bank', to: 'network', label: 'Register public key · private key stays local', delay: 5350, dur: 1100, hold: 500, travel: true }
+      { from: 'acs', to: 'sdk', label: 'Return ACS page URL', delay: 150, dur: 850, hold: 300, travel: false },
+      { from: 'sdk', to: 'acsPage', label: 'Open ACS registration page', delay: 1400, dur: 750, hold: 350, travel: false }
     ],
     3: [
-      { from: 'network', to: 'acs', label: 'Registration outcome · success', delay: 200, dur: 1050, hold: 400, travel: false },
-      { from: 'acs', to: 'sdk', label: 'Passkey enrolment callback', delay: 1900, dur: 1050, hold: 400, travel: false },
-      { from: 'sdk', to: 'bank', label: 'Update card · passkey registered', delay: 3650, dur: 1050, hold: 450, travel: false }
+      { from: 'acsPage', to: 'network', label: 'Browser redirect to Mastercard enrolment', delay: 180, dur: 950, hold: 400, travel: false },
+      { from: 'bank', to: 'network', label: 'Consent + Face ID · create key pair', delay: 1900, dur: 1100, hold: 500, travel: true }
     ],
     4: [
-      { from: 'merchant', to: 'acs', label: 'Request authentication URL', delay: 180, dur: 1100, hold: 400, travel: true },
-      { from: 'acs', to: 'network', label: 'Authenticate Using Passkey API', delay: 1900, dur: 1200, hold: 400, travel: true },
-      { from: 'network', to: 'acs', label: 'Visa authentication URL', delay: 3700, dur: 1050, hold: 400, travel: true },
-      { from: 'acs', to: 'merchant', label: 'Return URL to merchant app', delay: 5400, dur: 1000, hold: 450, travel: true }
+      { from: 'network', to: 'acsBackend', label: 'S2S: Registration outcome', delay: 200, dur: 1000, hold: 450, travel: true },
+      { from: 'network', to: 'acsBackend', label: 'Public key registered', delay: 1600, dur: 850, hold: 350, travel: false }
     ],
     5: [
-      { from: 'merchant', to: 'network', label: 'Open Visa authentication URL', delay: 150, dur: 1000, hold: 350, travel: true },
-      { from: 'network', to: 'merchant', label: 'Authentication challenge', delay: 1750, dur: 1000, hold: 350, travel: true },
-      { from: 'merchant', to: 'network', label: 'Signed device assertion · private key stays local', delay: 4700, dur: 1100, hold: 400, travel: true },
-      { from: 'network', to: 'merchant', label: 'Passkey verified · result returned', delay: 6650, dur: 1050, hold: 500, travel: true }
+      { from: 'acsPage', to: 'acsBackend', label: 'Poll: Check registration status', delay: 150, dur: 700, hold: 300, travel: false },
+      { from: 'acsBackend', to: 'acsPage', label: 'Success confirmed', delay: 1100, dur: 750, hold: 350, travel: false }
+    ],
+    6: [
+      { from: 'acsPage', to: 'sdk', label: 'Close page · registration complete', delay: 200, dur: 950, hold: 400, travel: false },
+      { from: 'sdk', to: 'bank', label: 'Update card · passkey registered', delay: 1600, dur: 1050, hold: 450, travel: false }
+    ],
+    7: [
+      { from: 'merchant', to: 'acs', label: 'Request authentication URL', delay: 180, dur: 1100, hold: 400, travel: true },
+      { from: 'acs', to: 'network', label: 'Authenticate Using Passkey API', delay: 1900, dur: 1200, hold: 400, travel: true },
+      { from: 'network', to: 'acs', label: 'Mastercard authentication URL', delay: 3700, dur: 1050, hold: 400, travel: true },
+      { from: 'acs', to: 'merchant', label: 'Return ACS auth URL', delay: 5400, dur: 1000, hold: 450, travel: true }
+    ],
+    8: [
+      { from: 'merchant', to: 'acsPage', label: 'Open ACS authentication page', delay: 150, dur: 800, hold: 350, travel: true }
+    ],
+    9: [
+      { from: 'acsPage', to: 'network', label: 'Browser redirect to Mastercard auth', delay: 180, dur: 950, hold: 400, travel: true },
+      { from: 'merchant', to: 'network', label: 'Face ID challenge', delay: 1800, dur: 1000, hold: 450, travel: true },
+      { from: 'network', to: 'merchant', label: 'Device signed assertion', delay: 3100, dur: 850, hold: 350, travel: true }
+    ],
+    10: [
+      { from: 'network', to: 'acsBackend', label: 'S2S: Authentication result', delay: 180, dur: 1000, hold: 450, travel: true },
+      { from: 'network', to: 'acsBackend', label: 'Passkey verified', delay: 1500, dur: 650, hold: 300, travel: false }
+    ],
+    11: [
+      { from: 'acsPage', to: 'acsBackend', label: 'Poll: Check auth result', delay: 150, dur: 700, hold: 300, travel: true },
+      { from: 'acsBackend', to: 'acsPage', label: 'Authentication success', delay: 1050, dur: 750, hold: 350, travel: true }
     ]
   };
 
@@ -2056,12 +2293,16 @@ html, body {
   var elMerchantPhoneActor = document.getElementById('merchantPhoneActor');
   var elSdkActor = document.getElementById('sdkActor');
   var elAcsActor = document.getElementById('acsActor');
+  var elAcsPageActor = document.getElementById('acsPageActor');
+  var elAcsBackendActor = document.getElementById('acsBackendActor');
   var elNetworkActor = document.getElementById('networkActor');
 
   var elBankPhone = document.getElementById('bankPhone');
   var elMerchantPhone = document.getElementById('merchantPhone');
   var elSdkCard = document.getElementById('sdkCard');
   var elAcsCard = document.getElementById('acsCard');
+  var elAcsPageCard = document.getElementById('acsPageCard');
+  var elAcsBackendCard = document.getElementById('acsBackendCard');
   var elNetworkCard = document.getElementById('networkCard');
   var bankViews = Array.prototype.slice.call(document.querySelectorAll('#bankPhone .p-state'));
   var enrolBiometricTitle = document.getElementById('enrolBiometricTitle');
@@ -2123,6 +2364,8 @@ html, body {
      [elMerchantPhoneActor, m.merchant],
      [elSdkActor, m.sdk],
      [elAcsActor, m.acs],
+     [elAcsPageActor, m.acsPage],
+     [elAcsBackendActor, m.acsBackend],
      [elNetworkActor, m.network]
     ].forEach(function (pair) {
       var el = pair[0];
@@ -2155,7 +2398,7 @@ html, body {
     elMerchantPhone.classList.remove('auth-scanning', 'auth-verified');
     enrolBiometricTitle.textContent = 'Verify on this device';
     enrolBiometricDetail.textContent = 'Face ID, fingerprint or device PIN';
-    enrolKeyStatus.textContent = 'Biometric verification happens on the device. Your biometric data is not shared with Visa.';
+    enrolKeyStatus.textContent = 'Biometric verification happens on the device. Your biometric data is not shared with Mastercard.';
     enrolKeyStatus.classList.remove('key-created');
     mAuthTitle.textContent = "Verify it's you";
     mAuthDetail.textContent = 'Use Face ID, fingerprint or your device PIN.';
@@ -2241,6 +2484,8 @@ html, body {
 
     elSdkCard.classList.toggle('out-of-scope', b.sdkOut);
     elAcsCard.classList.toggle('active', b.acsActive);
+    elAcsPageCard.classList.toggle('active', b.acsPageActive);
+    elAcsBackendCard.classList.toggle('active', b.acsBackendActive);
     elNetworkCard.classList.toggle('active', b.networkActive);
     elNetworkCard.classList.toggle('has-key', b.networkKey);
 
@@ -2268,53 +2513,57 @@ html, body {
   }
 
   function updateTimedEffects() {
-    /* Scene 03: the URL must reach the bank app before the Visa page and Face ID appear. */
-    if (beat === 2) {
-      if (elapsed >= 2900 && !elBankPhone.classList.contains('enrol-page-open')) {
+    /* Registration flow - beat 3: ACS page redirects to Mastercard enrolment, Face ID happens */
+    if (beat === 3) {
+      if (elapsed >= 500 && !elBankPhone.classList.contains('enrol-page-open')) {
         setBankView('enrol');
         elBankPhone.classList.add('enrol-page-open');
       }
-      if (elapsed >= 3400 && !elBankPhone.classList.contains('faceid-scanning')) {
+      if (elapsed >= 1200 && !elBankPhone.classList.contains('faceid-scanning')) {
         elBankPhone.classList.add('faceid-scanning');
         enrolBiometricTitle.textContent = 'Face ID is scanning';
         enrolBiometricDetail.textContent = 'Look at your device to verify it is you.';
         enrolKeyStatus.textContent = 'Confirming your identity locally on this device…';
       }
-      if (elapsed >= 4700 && !elBankPhone.classList.contains('faceid-verified')) {
+      if (elapsed >= 2000 && !elBankPhone.classList.contains('faceid-verified')) {
         elBankPhone.classList.remove('faceid-scanning');
         elBankPhone.classList.add('faceid-verified');
         enrolBiometricTitle.textContent = 'Face ID verified';
         enrolBiometricDetail.textContent = 'Cardholder verified on this device.';
         enrolKeyStatus.textContent = 'Identity verified. Creating a secure passkey key pair on this device…';
       }
-      if (elapsed >= 5200 && !elBankPhone.classList.contains('key-created')) {
+      if (elapsed >= 2400 && !elBankPhone.classList.contains('key-created')) {
         elBankPhone.classList.add('key-created');
-        enrolKeyStatus.textContent = 'Key pair created. Registering the public key with Visa; the private key stays on this device.';
+        enrolKeyStatus.textContent = 'Key pair created. Registering the public key with Mastercard; the private key stays on this device.';
         enrolKeyStatus.classList.add('key-created');
       }
-      if (elapsed >= 6900 && elBankPhone.classList.contains('key-created') && !elBankPhone.classList.contains('public-key-registered')) {
+      if (elapsed >= 3100 && elBankPhone.classList.contains('key-created') && !elBankPhone.classList.contains('public-key-registered')) {
         elBankPhone.classList.add('public-key-registered');
-        enrolKeyStatus.textContent = 'Public key registered with Visa. The private key remains on this device.';
+        enrolKeyStatus.textContent = 'Public key registered with Mastercard. The private key remains on this device.';
       }
     }
 
-    /* Scene 06: show Visa's challenge first, then local biometric unlock, then the signed assertion. */
-    if (beat === 5) {
-      if (elapsed >= 3150 && !elMerchantPhone.classList.contains('authenticating')) {
+    /* Authentication flow - beat 9: ACS page redirects to Mastercard auth, Face ID happens */
+    if (beat === 9) {
+      if (elapsed >= 1600 && !elMerchantPhone.classList.contains('authenticating')) {
         setMerchantPhoneState('authenticating');
         elMerchantPhone.classList.add('auth-scanning');
         mAuthTitle.textContent = 'Face ID is scanning';
         mAuthDetail.textContent = 'Your device verifies you locally before using the passkey.';
         mAuthBadge.textContent = 'Biometric data stays on this device';
       }
-      if (elapsed >= 4650 && !elMerchantPhone.classList.contains('auth-verified')) {
+      if (elapsed >= 2300 && !elMerchantPhone.classList.contains('auth-verified')) {
         elMerchantPhone.classList.remove('auth-scanning');
         elMerchantPhone.classList.add('auth-verified');
         mAuthTitle.textContent = 'Face ID verified';
-        mAuthDetail.textContent = 'The device is signing Visa’s challenge with the passkey.';
+        mAuthDetail.textContent = 'The device is signing Mastercard's challenge with the passkey.';
         mAuthBadge.textContent = 'Private key stays on this device';
       }
-      if (elapsed >= 8200 && !elMerchantPhone.classList.contains('authenticated')) {
+    }
+
+    /* Authentication flow - beat 11: ACS page shows success */
+    if (beat === 11) {
+      if (elapsed >= 1500 && !elMerchantPhone.classList.contains('authenticated')) {
         setMerchantPhoneState('authenticated');
       }
     }

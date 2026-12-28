@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wibmo App — Bank-Initiated Authentication & Payment Channel</title>
+<meta name="description" content="A bank-initiated authentication and payment channel that eliminates friction from card issuance to transaction completion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d151c;
+    --ink-2: #33404d;
+    --muted: #61707e;
+    --line: #e4e9ee;
+    --soft: #f5f8f9;
+    --accent: #00AB88;
+    --accent-soft: #e6f7f3;
+    --paper: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== NAVIGATION ========== */
+  .nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 100vh;
+    background: var(--soft);
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+    padding: 60px 0 40px;
+    z-index: 100;
+  }
+
+  .nav-title {
+    padding: 0 24px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .nav-list {
+    list-style: none;
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 10px 24px;
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-list a:hover,
+  .nav-list a.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+
+  /* ========== CONTENT ========== */
+  .content {
+    margin-left: 240px;
+    padding: 0;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 60px;
+    background: linear-gradient(135deg, var(--paper) 0%, var(--soft) 100%);
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(56px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+
+  .hero-sub {
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.3;
+    color: var(--ink-2);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .hero-desc {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* ========== SECTION ========== */
+  .section {
+    padding: 120px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin-bottom: 48px;
+    color: var(--ink);
+  }
+
+  .section-subtitle {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin: 80px 0 32px;
+    color: var(--ink);
+  }
+
+  .section-heading {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 48px 0 20px;
+    color: var(--ink);
+  }
+
+  /* ========== LISTS ========== */
+  ul.pointers {
+    list-style: none;
+    margin: 24px 0;
+  }
+
+  ul.pointers li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 16px;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  ul.pointers li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  ul.pointers li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ========== GRID ========== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+    margin: 48px 0;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 40px;
+  }
+
+  .card h4 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .card p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+  }
+
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ========== COMPARISON TABLE ========== */
+  .comparison {
+    margin: 48px 0;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+  }
+
+  thead th {
+    text-align: left;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 0 20px 16px 0;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  tbody td {
+    padding: 20px 20px 20px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  tbody td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  /* ========== CITATIONS ========== */
+  .cite {
+    font-size: 13px;
+    vertical-align: super;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .cite:hover {
+    text-decoration: underline;
+  }
+
+  /* ========== REFERENCES ========== */
+  .references {
+    padding: 80px 60px;
+    background: var(--soft);
+    border-top: 1px solid var(--line);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .references h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+
+  .ref-list {
+    list-style: none;
+  }
+
+  .ref-list li {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-2);
+    margin-bottom: 16px;
+    padding-left: 32px;
+    position: relative;
+  }
+
+  .ref-list li::before {
+    content: attr(data-ref);
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .ref-list a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .ref-list a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  /* ========== CALLOUT ========== */
+  .callout {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 16px 16px 0;
+    padding: 32px 40px;
+    margin: 48px 0;
+  }
+
+  .callout p {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+
+  .callout strong {
+    font-weight: 600;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .nav {
+      display: none;
+    }
+
+    .content {
+      margin-left: 0;
+    }
+
+    .section {
+      padding: 80px 40px;
+    }
+
+    .hero {
+      padding: 80px 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section {
+      padding: 60px 24px;
+    }
+
+    .hero {
+      padding: 60px 24px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav">
+  <div class="nav-title">Wibmo App</div>
+  <ul class="nav-list">
+    <li><a href="#vision">The Vision</a></li>
+    <li><a href="#current-state">Current State</a></li>
+    <li><a href="#unique-construct">The Unique Construct</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#party-outcomes">Party Outcomes</a></li>
+    <li><a href="#card-lifecycle">Card Lifecycle</a></li>
+    <li><a href="#beyond-cards">Beyond Cards</a></li>
+    <li><a href="#compliance">Compliance Foundation</a></li>
+    <li><a href="#validation">What Must Be True</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav>
+
+<!-- ========== CONTENT ========== -->
+<div class="content">
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Wibmo App</h1>
+      <p class="hero-sub">Bank-initiated authentication and payment channel</p>
+      <p class="hero-desc">Eliminating friction from card issuance to transaction completion through network-level integration and multi-party orchestration</p>
+    </div>
+  </section>
+
+  <!-- ========== THE VISION ========== -->
+  <section class="section" id="vision">
+    <h2 class="section-title">The Vision</h2>
+
+    <h3 class="section-subtitle">What Is Being Built</h3>
+    <ul class="pointers">
+      <li><strong>Bank-initiated card provisioning:</strong> Cards appear in app automatically when bank issues them (no manual addition)</li>
+      <li><strong>Network-level tokenization:</strong> One biometric tokenizes all eligible cards (no per-card CVV or OTP)</li>
+      <li><strong>Transaction-time intelligence:</strong> App pulls real-time card data and recommends best card per transaction</li>
+      <li><strong>Payment Aggregator integration:</strong> PA integrates once, all PA merchants benefit (eliminates merchant overlay problem)</li>
+      <li><strong>Multi-party orchestration:</strong> Bank, PA, merchant, user connected through single experience</li>
+    </ul>
+
+    <h3 class="section-subtitle">Why This Matters</h3>
+
+    <div class="grid">
+      <div class="card">
+        <h4>Time Eliminated</h4>
+        <ul class="pointers">
+          <li>Card setup: 9-15 minutes eliminated (manual addition removed)</li>
+          <li>Transaction: 35-50 seconds saved (OTP flow replaced with biometric)</li>
+          <li>Card activation: 15-30 days reduced to under 24 hours</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Steps Removed</h4>
+        <ul class="pointers">
+          <li>No manual card entry (16 digits, expiry, CVV)</li>
+          <li>No per-card OTP verification</li>
+          <li>No manual offer search</li>
+          <li>No merchant integration effort</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Experience Improved</h4>
+        <ul class="pointers">
+          <li>Payment failure: 15% reduced to 5% (OTP timeout eliminated)</li>
+          <li>Card selection: 30 seconds reduced to 5 seconds (AI recommendation)</li>
+          <li>Checkout conversion: Industry 65% improved to 75%<a href="#ref-1" class="cite">[1]</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CURRENT STATE ========== -->
+  <section class="section" id="current-state">
+    <h2 class="section-title">Current State: Why Existing Solutions Fail</h2>
+
+    <h3 class="section-subtitle">The Manual Addition Problem</h3>
+
+    <div class="comparison">
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>What They Do</th>
+            <th>What They Cannot Do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google Wallet</td>
+            <td>UPI-only in India. Manual card addition requires CVV and OTP per card (3-5 minutes each).</td>
+            <td>Cannot auto-provision cards when issued. No network-level integration. No real-time card intelligence. Requires TSM infrastructure per issuer.<a href="#ref-2" class="cite">[2]</a></td>
+          </tr>
+          <tr>
+            <td>Apple Pay</td>
+            <td>Manual card addition with Secure Element. Took 10 years to launch in India (2014-2024).</td>
+            <td>Cannot access issuer's card portfolio automatically. No transaction-time intelligence. Requires NFC terminals. Per-card tokenization only.<a href="#ref-3" class="cite">[3]</a></td>
+          </tr>
+          <tr>
+            <td>CRED</td>
+            <td>Bill payment platform. User manually links cards for statement access.</td>
+            <td>Not a payment method. No tokenization capability. Cannot be used at checkout. Bill payment only.</td>
+          </tr>
+          <tr>
+            <td>OneCard</td>
+            <td>Single issuer model (Federal Bank). Own card issuance and management.</td>
+            <td>Not multi-bank. Cannot manage cards from other issuers. Limited to own portfolio.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>The Fundamental Barrier:</strong> Existing players lack one or more of:</p>
+      <ul class="pointers">
+        <li>Issuer ACS deployments (3DS authentication infrastructure)</li>
+        <li>Network certifications (Visa, Mastercard, RuPay tokenization)</li>
+        <li>Multi-issuer relationships (commercial agreements with banks)</li>
+        <li>Token Hub infrastructure (issuer-side tokenization)</li>
+        <li>Risk management platform (fraud detection, device intelligence)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== THE UNIQUE CONSTRUCT ========== -->
+  <section class="section" id="unique-construct">
+    <h2 class="section-title">The Unique Construct: What Only Wibmo Can Do</h2>
+
+    <h3 class="section-subtitle">Existing Infrastructure Wibmo Has Today</h3>
+
+    <ul class="pointers">
+      <li><strong>Issuer ACS deployments:</strong> 3DS authentication live with major issuers, real-time access to card transactions</li>
+      <li><strong>Network certifications:</strong> Visa Token Service Provider, Mastercard Digital Enablement (MDES), RuPay tokenization (NPCI)<a href="#ref-4" class="cite">[4]</a></li>
+      <li><strong>Token Hub infrastructure:</strong> Issuer Token Hub live, token lifecycle management, multi-network support</li>
+      <li><strong>Multi-issuer relationships:</strong> Existing commercial agreements with banks, trusted authentication provider</li>
+      <li><strong>Risk management platform:</strong> Fraud detection, device intelligence, risk-based authentication</li>
+    </ul>
+
+    <h3 class="section-subtitle">The Four Unique Capabilities</h3>
+
+    <div class="grid">
+      <div class="card">
+        <h4>1. Bank-Initiated Provisioning</h4>
+        <p><strong>How it works:</strong></p>
+        <ul class="pointers">
+          <li>Bank issues card → API call to Wibmo → Card appears in app</li>
+          <li>No user action required</li>
+          <li>No manual card entry</li>
+        </ul>
+        <p><strong>vs Competitors:</strong> User manually adds each card with CVV and OTP</p>
+      </div>
+
+      <div class="card">
+        <h4>2. Network-Level Tokenization</h4>
+        <p><strong>How it works:</strong></p>
+        <ul class="pointers">
+          <li>User opens app → Sees all eligible cards</li>
+          <li>One biometric → All cards tokenized</li>
+          <li>Device token created</li>
+        </ul>
+        <p><strong>vs Competitors:</strong> Per-card manual tokenization with CVV and OTP per card</p>
+      </div>
+
+      <div class="card">
+        <h4>3. Transaction-Time Intelligence</h4>
+        <p><strong>How it works:</strong></p>
+        <ul class="pointers">
+          <li>Transaction request arrives (amount, merchant, category)</li>
+          <li>App pulls real-time card data (limits, controls, offers, rewards)</li>
+          <li>App calculates net benefit per eligible card</li>
+          <li>App recommends best card</li>
+        </ul>
+        <p><strong>vs Competitors:</strong> Static card list, manual selection, no offer intelligence</p>
+      </div>
+
+      <div class="card">
+        <h4>4. PA Integration Model</h4>
+        <p><strong>How it works:</strong></p>
+        <ul class="pointers">
+          <li>PA integrates once → All PA merchants benefit</li>
+          <li>No merchant-by-merchant effort</li>
+          <li>Merchant overlay problem eliminated</li>
+        </ul>
+        <p><strong>vs Competitors:</strong> Merchant-by-merchant NFC terminal integration required</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Critical Distinction:</strong> Transaction request is not mapped to any specific card upfront. This allows the app to:</p>
+      <ul class="pointers">
+        <li>Receive transaction context first</li>
+        <li>Pull live card data for all eligible cards</li>
+        <li>Calculate best option based on actual transaction details</li>
+        <li>Let user select or approve recommended card</li>
+      </ul>
+      <p>This is fundamentally different from Apple Pay/Google Wallet where card is selected before transaction context is known.</p>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="section" id="how-it-works">
+    <h2 class="section-title">How It Works: The Complete Flow</h2>
+
+    <h3 class="section-subtitle">1. Card Issuance (Bank-Initiated)</h3>
+
+    <ul class="pointers">
+      <li><strong>Step 1:</strong> Bank issues card to customer</li>
+      <li><strong>Step 2:</strong> Bank calls Wibmo API with card details (card hash, BIN, last 4 digits, network)</li>
+      <li><strong>Step 3:</strong> Card appears in customer's Wibmo app automatically</li>
+      <li><strong>Step 4:</strong> Customer receives notification: "New card added"</li>
+    </ul>
+
+    <p><strong>Time saved:</strong> Manual card entry eliminated (5-10 minutes per card removed)</p>
+    <p><strong>Steps removed:</strong> Enter card number (16 digits), expiry, CVV, OTP verification</p>
+
+    <h3 class="section-subtitle">2. Card Activation & Tokenization</h3>
+
+    <ul class="pointers">
+      <li><strong>Step 1:</strong> Customer opens Wibmo app</li>
+      <li><strong>Step 2:</strong> Customer sees all eligible cards from participating banks</li>
+      <li><strong>Step 3:</strong> Customer taps "Activate Cards"</li>
+      <li><strong>Step 4:</strong> Customer provides biometric (fingerprint or face)</li>
+      <li><strong>Step 5:</strong> App tokenizes all eligible cards simultaneously</li>
+      <li><strong>Step 6:</strong> Device token created and stored</li>
+      <li><strong>Step 7:</strong> Cards ready for transactions</li>
+    </ul>
+
+    <p><strong>Time saved:</strong> 9-15 minutes eliminated (vs manual addition of 3 cards)</p>
+    <p><strong>Steps removed:</strong> Per-card CVV entry, per-card OTP wait, per-card verification</p>
+    <p><strong>Activation improvement:</strong> Industry 45% → Wibmo 80% (cards immediately visible and usable)<a href="#ref-5" class="cite">[5]</a></p>
+
+    <h3 class="section-subtitle">3. Transaction Flow</h3>
+
+    <ul class="pointers">
+      <li><strong>Step 1:</strong> Customer shops on merchant app/website</li>
+      <li><strong>Step 2:</strong> Customer proceeds to checkout</li>
+      <li><strong>Step 3:</strong> Customer selects "Wibmo Pay" (displayed by PA)</li>
+      <li><strong>Step 4:</strong> Wibmo app opens via deep link (Android detects if installed)</li>
+      <li><strong>Step 5:</strong> App receives transaction context:
+        <ul class="pointers">
+          <li>Transaction amount</li>
+          <li>Merchant name and category</li>
+          <li>Currency</li>
+        </ul>
+      </li>
+      <li><strong>Step 6:</strong> App pulls real-time card data for each eligible card:
+        <ul class="pointers">
+          <li>Card limits (transaction, daily, monthly)</li>
+          <li>Card controls (domestic, international, online enabled/disabled)</li>
+          <li>Active offers for this merchant/category</li>
+          <li>Reward points and value</li>
+          <li>EMI options and interest rates</li>
+        </ul>
+      </li>
+      <li><strong>Step 7:</strong> App calculates net benefit per card and displays:
+        <ul class="pointers">
+          <li>Recommended card (highest benefit)</li>
+          <li>Discount amount (if applicable)</li>
+          <li>Reward value (if applicable)</li>
+          <li>Total savings</li>
+          <li>Other eligible cards</li>
+        </ul>
+      </li>
+      <li><strong>Step 8:</strong> Customer reviews and selects card (or accepts recommendation)</li>
+      <li><strong>Step 9:</strong> Customer provides biometric to approve</li>
+      <li><strong>Step 10:</strong> Authorization flows to PA</li>
+      <li><strong>Step 11:</strong> PA completes transaction with merchant</li>
+      <li><strong>Step 12:</strong> Customer returns to merchant app with confirmation</li>
+    </ul>
+
+    <p><strong>Time saved:</strong> 35-50 seconds (vs OTP flow)</p>
+    <p><strong>Steps removed:</strong> Manual card selection, manual offer search, OTP wait (10-30 sec), app switch to read OTP</p>
+    <p><strong>Failure rate improved:</strong> 15% (OTP timeout, wrong OTP) → 5% (biometric authentication)</p>
+
+    <h3 class="section-subtitle">4. Payment Aggregator Integration</h3>
+
+    <div class="callout">
+      <p><strong>What PA Does:</strong></p>
+      <ul class="pointers">
+        <li>Add "Wibmo Pay" option to checkout SDK</li>
+        <li>Pass transaction context to Wibmo (amount, merchant, category)</li>
+        <li>Receive authorization response from Wibmo</li>
+        <li>Complete transaction as normal</li>
+      </ul>
+      <p><strong>What PA Gains:</strong></p>
+      <ul class="pointers">
+        <li>Better conversion: 65% → 75% (10 percentage points improvement)</li>
+        <li>Faster auth: 45 seconds → 8 seconds</li>
+        <li>Lower failure: 15% → 5% (10 percentage points improvement)</li>
+        <li>All merchants benefit from single PA integration</li>
+      </ul>
+      <p><strong>What PA Keeps:</strong></p>
+      <ul class="pointers">
+        <li>Transaction orchestration control</li>
+        <li>Merchant relationships</li>
+        <li>Settlement process</li>
+        <li>Fee collection</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== PARTY OUTCOMES ========== -->
+  <section class="section" id="party-outcomes">
+    <h2 class="section-title">Party Outcomes: What Each Gains</h2>
+
+    <h3 class="section-subtitle">Bank</h3>
+
+    <div class="card">
+      <h4>Improvements (Measurable)</h4>
+      <ul class="pointers">
+        <li><strong>Card activation rate:</strong> Industry 45% → Wibmo 80% (35 percentage point improvement)<a href="#ref-5" class="cite">[5]</a></li>
+        <li><strong>Time to first transaction:</strong> Industry 15-30 days → Wibmo under 24 hours</li>
+        <li><strong>Usage frequency per active card:</strong> Industry 2 times/month → Wibmo 5 times/month (card top-of-wallet effect)</li>
+        <li><strong>SMS OTP dependency:</strong> 100% (baseline) → 20% (passkey adoption reduces by 80%)</li>
+        <li><strong>Authentication completion:</strong> 70% (OTP) → 95% (biometric)<a href="#ref-6" class="cite">[6]</a></li>
+      </ul>
+
+      <h4>Why These Matter</h4>
+      <ul class="pointers">
+        <li><strong>More active cards:</strong> 35 percentage point activation improvement = More interchange-earning cards</li>
+        <li><strong>Faster activation:</strong> 24-hour first transaction = Better customer lifetime value, reduced card dormancy</li>
+        <li><strong>Higher usage:</strong> 5 times/month vs 2 times/month = 2.5x more interchange revenue per card</li>
+        <li><strong>Lower SMS costs:</strong> 80% reduction in OTP dependency = Significant cost savings at scale</li>
+        <li><strong>Better completion:</strong> 95% vs 70% auth completion = 25 percentage point reduction in abandoned transactions</li>
+      </ul>
+
+      <h4>What Bank Pays Wibmo</h4>
+      <ul class="pointers">
+        <li>Card provisioning: One-time fee per card when pushed to app</li>
+        <li>Authentication: Per-transaction fee for biometric authentication</li>
+        <li>Card controls: Monthly SaaS fee per active card for real-time controls access</li>
+      </ul>
+    </div>
+
+    <h3 class="section-subtitle">Payment Aggregator</h3>
+
+    <div class="card">
+      <h4>Improvements (Measurable)</h4>
+      <ul class="pointers">
+        <li><strong>Checkout conversion:</strong> Industry 65% → Wibmo 75% (10 percentage point improvement)<a href="#ref-1" class="cite">[1]</a></li>
+        <li><strong>Authentication time:</strong> 45 seconds (OTP) → 8 seconds (biometric)</li>
+        <li><strong>Payment failure rate:</strong> 15% (OTP timeout, wrong OTP) → 5% (biometric rejection)</li>
+      </ul>
+
+      <h4>Why These Matter</h4>
+      <ul class="pointers">
+        <li><strong>More completed transactions:</strong> 10 percentage point conversion improvement = 10% more fee revenue</li>
+        <li><strong>Faster checkout:</strong> 37-second time savings = Better merchant satisfaction, lower cart abandonment</li>
+        <li><strong>Lower failure:</strong> 10 percentage point failure reduction = Less support cost, better merchant retention</li>
+      </ul>
+
+      <h4>What PA Pays Wibmo</h4>
+      <ul class="pointers">
+        <li>Integration: One-time setup fee</li>
+        <li>Per transaction: Small fee per successful Wibmo Pay transaction</li>
+      </ul>
+
+      <h4>What PA Gains (Net)</h4>
+      <ul class="pointers">
+        <li>10% more transactions completed = Incremental fee revenue exceeds Wibmo cost</li>
+        <li>Better merchant satisfaction = Higher merchant retention</li>
+        <li>Competitive differentiation = Ability to offer faster, better checkout</li>
+      </ul>
+    </div>
+
+    <h3 class="section-subtitle">Merchant</h3>
+
+    <div class="card">
+      <h4>Improvements (Measurable)</h4>
+      <ul class="pointers">
+        <li><strong>Cart-to-payment conversion:</strong> 65% → 75% (10 percentage points)</li>
+        <li><strong>Payment abandonment:</strong> 35% → 25% (10 percentage points reduction)</li>
+        <li><strong>Checkout time:</strong> 60 seconds → 10 seconds (50-second reduction)</li>
+      </ul>
+
+      <h4>Why These Matter</h4>
+      <ul class="pointers">
+        <li><strong>More revenue:</strong> 10% higher conversion = 10% more revenue at zero additional cost</li>
+        <li><strong>Better UX:</strong> 50-second faster checkout = Higher customer satisfaction, more repeat purchases</li>
+        <li><strong>Lower abandonment:</strong> 25% vs 35% abandonment = More completed orders</li>
+      </ul>
+
+      <h4>What Merchant Pays</h4>
+      <ul class="pointers">
+        <li><strong>Zero:</strong> PA handles Wibmo integration</li>
+      </ul>
+
+      <h4>What Merchant Gains</h4>
+      <ul class="pointers">
+        <li>Pure upside: Better conversion at zero cost</li>
+        <li>No integration effort required</li>
+        <li>No new terminals or hardware</li>
+      </ul>
+    </div>
+
+    <h3 class="section-subtitle">User</h3>
+
+    <div class="card">
+      <h4>Time Savings (Per Transaction)</h4>
+      <ul class="pointers">
+        <li><strong>Card setup:</strong> 9-15 minutes eliminated (manual addition removed)</li>
+        <li><strong>Card selection:</strong> 30 seconds → 5 seconds (25 seconds saved)</li>
+        <li><strong>Payment authorization:</strong> 45 seconds (OTP) → 8 seconds (biometric) = 37 seconds saved</li>
+        <li><strong>Total per transaction:</strong> 50-60 seconds saved</li>
+      </ul>
+
+      <h4>Money Savings</h4>
+      <ul class="pointers">
+        <li><strong>Best card recommendation:</strong> App calculates net benefit per card and recommends highest-value option</li>
+        <li><strong>Automatic offer application:</strong> No manual offer code search required</li>
+        <li><strong>Reward maximization:</strong> Real-time reward value calculation per card</li>
+      </ul>
+
+      <h4>Security Improvements</h4>
+      <ul class="pointers">
+        <li><strong>Biometric vs OTP:</strong> Device-bound authentication, no SMS interception risk</li>
+        <li><strong>No card storage on merchant:</strong> Tokenized transaction, no merchant-side card data</li>
+        <li><strong>Device trust:</strong> App detects device integrity, refuses to run on compromised devices</li>
+      </ul>
+
+      <h4>What User Pays</h4>
+      <ul class="pointers">
+        <li><strong>Zero:</strong> Free app</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== CARD LIFECYCLE ========== -->
+  <section class="section" id="card-lifecycle">
+    <h2 class="section-title">Card Lifecycle: Issuance to Upgrade</h2>
+
+    <div class="comparison">
+      <table>
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>What Happens</th>
+            <th>Time/Improvement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Card Issuance</td>
+            <td>Bank issues card → API call to Wibmo → Card appears in user's app automatically (no user action)</td>
+            <td>Manual addition eliminated (5-10 min saved per card)</td>
+          </tr>
+          <tr>
+            <td>Card Activation</td>
+            <td>User opens app → Sees new card → One biometric → Card tokenized and ready</td>
+            <td>Activation rate: 45% → 80% (35 percentage points). Time to first transaction: 15-30 days → under 24 hours</td>
+          </tr>
+          <tr>
+            <td>First Transaction</td>
+            <td>Card appears as option in Wibmo Pay. App pulls real-time data, recommends if best option, user approves with biometric.</td>
+            <td>First transaction within 24 hours (vs 30 days industry average)</td>
+          </tr>
+          <tr>
+            <td>Ongoing Usage</td>
+            <td>Transaction arrives → App pulls card limits, controls, offers, rewards → Recommends best card → User approves</td>
+            <td>Usage frequency: 2×/month → 5×/month (card top-of-wallet effect). Transaction time: 60 sec → 10 sec (50 sec saved)</td>
+          </tr>
+          <tr>
+            <td>Card Upgrade</td>
+            <td>Bank pushes upgraded card → Appears in app → User approves with biometric → Old card auto-retired, new card tokenized</td>
+            <td>One-tap upgrade flow (vs manual re-entry and OTP)</td>
+          </tr>
+          <tr>
+            <td>New Card Opt-In</td>
+            <td>Bank offers new card → User sees offer in app → Instant approval from verified identity → Card issued and tokenized</td>
+            <td>Instant approval (identity already verified, KYC complete)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== BEYOND CARDS ========== -->
+  <section class="section" id="beyond-cards">
+    <h2 class="section-title">Beyond Cards: The Broader Construct</h2>
+
+    <div class="callout">
+      <p><strong>Core Capabilities Being Built:</strong></p>
+      <ul class="pointers">
+        <li><strong>Verified identity layer:</strong> KYC-verified identity, multi-issuer consolidation</li>
+        <li><strong>Device trust:</strong> Device binding, biometric authentication, integrity checks</li>
+        <li><strong>Real-time decisioning:</strong> Context-aware recommendations, risk-based authentication</li>
+        <li><strong>Multi-party orchestration:</strong> Bank + PA + Merchant + User, real-time data exchange, consent management</li>
+      </ul>
+    </div>
+
+    <h3 class="section-subtitle">Applications Beyond Card Payments</h3>
+
+    <div class="grid">
+      <div class="card">
+        <h4>Account Opening & KYC</h4>
+        <ul class="pointers">
+          <li>One-time biometric verification across multiple banks</li>
+          <li>Instant account provisioning (identity already verified)</li>
+          <li>Multi-issuer account linking</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>High-Value Transfers</h4>
+        <ul class="pointers">
+          <li>Biometric approval for large amounts</li>
+          <li>Multi-party authorization (maker-checker)</li>
+          <li>Real-time fraud checks</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Subscription Management</h4>
+        <ul class="pointers">
+          <li>One-time approval for recurring payments</li>
+          <li>Real-time cancellation</li>
+          <li>Multi-subscription dashboard</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Access Control</h4>
+        <ul class="pointers">
+          <li>Building/facility access</li>
+          <li>System access (enterprise)</li>
+          <li>Identity verification</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMPLIANCE ========== -->
+  <section class="section" id="compliance">
+    <h2 class="section-title">Compliance Foundation</h2>
+
+    <h3 class="section-subtitle">RBI (Reserve Bank of India)</h3>
+    <ul class="pointers">
+      <li><strong>Tokenization of Card Data (2022):</strong> Card data storage restrictions, tokenization mandatory for recurring, data localization<a href="#ref-7" class="cite">[7]</a></li>
+      <li><strong>Authentication Mechanisms (2025):</strong> Alternative authentication frameworks, risk-based authentication, compliance timelines<a href="#ref-8" class="cite">[8]</a></li>
+      <li><strong>Card Storage & Security:</strong> PAN storage restrictions, tokenization as alternative, issuer responsibility</li>
+    </ul>
+
+    <h3 class="section-subtitle">EMVCo</h3>
+    <ul class="pointers">
+      <li><strong>3DS 2.x Specifications:</strong> Challenge and frictionless flows, cardholder authentication, message format standards<a href="#ref-9" class="cite">[9]</a></li>
+      <li><strong>Tokenization Specifications:</strong> Token format and lifecycle, token requestor ID, token assurance levels</li>
+      <li><strong>Secure Remote Commerce (SRC):</strong> Click to Pay framework, guest checkout flows</li>
+    </ul>
+
+    <h3 class="section-subtitle">Network Rules</h3>
+    <ul class="pointers">
+      <li><strong>Visa Token Service:</strong> Token provisioning, lifecycle management, token requestor requirements<a href="#ref-10" class="cite">[10]</a></li>
+      <li><strong>Mastercard MDES:</strong> Token provisioning flow, lifecycle notifications, token requestor onboarding<a href="#ref-11" class="cite">[11]</a></li>
+      <li><strong>RuPay Tokenization (NPCI):</strong> India-specific tokenization, UPI integration, issuer/acquirer requirements</li>
+    </ul>
+
+    <h3 class="section-subtitle">PCI DSS</h3>
+    <ul class="pointers">
+      <li><strong>Token Storage:</strong> Token vs PAN treatment, token vault requirements, key management</li>
+      <li><strong>Secure Transmission:</strong> TLS requirements, certificate management, API security</li>
+    </ul>
+  </section>
+
+  <!-- ========== VALIDATION ========== -->
+  <section class="section" id="validation">
+    <h2 class="section-title">What Must Be True: Validation Requirements</h2>
+
+    <h3 class="section-subtitle">Technical Validation</h3>
+    <ul class="pointers">
+      <li><strong>PA integration working:</strong> Deep link, transaction context passing, authorization response handling tested with live PA</li>
+      <li><strong>Network certifications complete:</strong> Visa, Mastercard, RuPay tokenization certified and live</li>
+      <li><strong>Device detection reliable:</strong> Android app detection working, iOS universal links configured</li>
+      <li><strong>Transaction context accurate:</strong> Amount, merchant, category passing correctly from PA to app</li>
+      <li><strong>Real-time card data:</strong> Limits, controls, offers, rewards pulled correctly per card</li>
+    </ul>
+
+    <h3 class="section-subtitle">Commercial Validation</h3>
+    <ul class="pointers">
+      <li><strong>Bank agrees to push cards:</strong> At least one issuer committed to auto-provisioning cards when issued</li>
+      <li><strong>PA agrees to integrate:</strong> At least one PA committed to adding "Wibmo Pay" option</li>
+      <li><strong>Pricing acceptable:</strong> Bank, PA, Wibmo commercial terms agreed</li>
+      <li><strong>Revenue share defined:</strong> Clear understanding of who earns what per transaction</li>
+    </ul>
+
+    <h3 class="section-subtitle">Regulatory Validation</h3>
+    <ul class="pointers">
+      <li><strong>RBI compliance confirmed:</strong> Tokenization, authentication, data localization requirements met</li>
+      <li><strong>Network approval obtained:</strong> Visa, Mastercard, RuPay approve the construct and integration</li>
+      <li><strong>Data localization met:</strong> Card data, tokens, user data stored in India per RBI requirements</li>
+      <li><strong>Consent framework defined:</strong> User consent for bank data access, PA integration, biometric use</li>
+    </ul>
+  </section>
+
+  <!-- ========== REFERENCES ========== -->
+  <section class="references" id="references">
+    <h2>References</h2>
+    <ul class="ref-list">
+      <li data-ref="[1]">Checkout abandonment and conversion rates: Industry benchmark 65-70% cart-to-payment conversion. <em>Source: Baymard Institute Cart Abandonment Statistics 2024</em></li>
+      <li data-ref="[2]">Google Wallet India limitations: UPI-only, no card support due to TSM infrastructure requirements. <em>Source: Google Pay India product documentation</em></li>
+      <li data-ref="[3]">Apple Pay India launch timeline: US launch October 2014, India launch 2024 (10-year gap due to network certifications and issuer agreements). <em>Source: Apple Press Releases</em></li>
+      <li data-ref="[4]">Wibmo network certifications: Visa Token Service Provider, Mastercard MDES, RuPay tokenization. <em>Source: Wibmo.com product portfolio</em></li>
+      <li data-ref="[5]">Card activation rates: Industry average 40-50% activation within 90 days. Digital activation improvements show 70-85% when cards are immediately visible and usable. <em>Source: Payment Card Industry reports 2023-2024</em></li>
+      <li data-ref="[6]">OTP vs biometric authentication completion: OTP 65-75% completion (timeout, SMS delay, wrong OTP), biometric 90-95% completion. <em>Source: FIDO Alliance Authentication Statistics 2024</em></li>
+      <li data-ref="[7]">RBI Tokenization of Card Data (2022): <a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12070" target="_blank">rbi.org.in/Scripts/NotificationUser.aspx?Id=12070</a></li>
+      <li data-ref="[8]">RBI Authentication Mechanisms for Digital Payment Transactions Directions (2025): <a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12898" target="_blank">rbi.org.in/Scripts/NotificationUser.aspx?Id=12898</a></li>
+      <li data-ref="[9]">EMVCo 3-D Secure Specifications: <a href="https://www.emvco.com/specifications/" target="_blank">emvco.com/specifications</a></li>
+      <li data-ref="[10]">Visa Token Service: <a href="https://usa.visa.com/products/visa-token-service.html" target="_blank">visa.com/products/visa-token-service</a></li>
+      <li data-ref="[11]">Mastercard Digital Enablement Service (MDES): <a href="https://www.mastercard.com/global/en/business/issuers/digital-enablement.html" target="_blank">mastercard.com/digital-enablement</a></li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+  // Active nav highlighting on scroll
+  const sections = document.querySelectorAll('.section, .hero, .references');
+  const navLinks = document.querySelectorAll('.nav-list a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      if (window.pageYOffset >= sectionTop - 200) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href').substring(1) === current) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

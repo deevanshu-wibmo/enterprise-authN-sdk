@@ -1,0 +1,2753 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Passkey — Registration &amp; Authentication</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+
+:root {
+  --brand: #00AB88;
+  --brand-soft: rgba(0,171,136,.10);
+  --brand-line: rgba(0,171,136,.32);
+
+  --travel: #2563EB;
+  --travel-soft: rgba(37,99,235,.10);
+  --travel-line: rgba(37,99,235,.32);
+
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #FAFBFB;
+  --surface-3: #F4F7F8;
+
+  --ink: #17212B;
+  --muted: #6B7882;
+  --dim: #9AA5AE;
+
+  --line: #E5EAED;
+  --line-2: #D7DEE2;
+
+  --shadow-sm: 0 4px 14px rgba(20,40,50,.06);
+  --shadow-md: 0 14px 40px rgba(20,40,50,.08);
+  --shadow-lg: 0 28px 80px rgba(20,40,50,.12);
+
+  --phone-shell: #1B242C;
+  --phone-shell-2: #0E151B;
+
+  --packet-bg: #FFFFFF;
+  --packet-border: var(--line);
+
+  --card-gradient: linear-gradient(135deg, #1A2B4C 0%, #0D1B33 100%);
+  --card-chip: linear-gradient(135deg, #E8C87A, #C9A24E);
+}
+
+html[data-theme="dark"] {
+  --brand: #19C9A0;
+  --brand-soft: rgba(25,201,160,.12);
+  --brand-line: rgba(25,201,160,.30);
+
+  --travel: #6EA8FF;
+  --travel-soft: rgba(110,168,255,.12);
+  --travel-line: rgba(110,168,255,.30);
+
+  --bg: #0A100F;
+  --surface: #121A18;
+  --surface-2: #0F1715;
+  --surface-3: #16201D;
+
+  --ink: #EDF3F0;
+  --muted: #98A8A2;
+  --dim: #6B7A74;
+
+  --line: #22302C;
+  --line-2: #2C3D37;
+
+  --shadow-sm: 0 4px 14px rgba(0,0,0,.25);
+  --shadow-md: 0 14px 40px rgba(0,0,0,.35);
+  --shadow-lg: 0 28px 80px rgba(0,0,0,.50);
+
+  --phone-shell: #050A08;
+  --phone-shell-2: #020504;
+
+  --packet-bg: #121A18;
+  --packet-border: #2C3D37;
+
+  --card-gradient: linear-gradient(135deg, #0E1A30 0%, #060F1E 100%);
+  --card-chip: linear-gradient(135deg, #C9A24E, #9A7A35);
+}
+
+/* ============================================================
+   RESET / SHELL
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.slide {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  transition: background .45s ease, color .45s ease;
+}
+
+.world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  margin-left: -960px;
+  margin-top: -540px;
+  transform: scale(var(--s, 1));
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--line-2) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: .55;
+  pointer-events: none;
+}
+
+.world::after {
+  content: "";
+  position: absolute;
+  right: -16%;
+  bottom: -32%;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brand-soft), transparent 66%);
+  pointer-events: none;
+  transition: background .6s ease;
+}
+
+.world.phase-auth::after {
+  background: radial-gradient(circle, var(--travel-soft), transparent 66%);
+}
+
+/* ============================================================
+   TITLE
+   ============================================================ */
+
+.title-block {
+  position: absolute;
+  left: 64px;
+  top: 44px;
+  z-index: 20;
+  max-width: 900px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 11px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.title-block h1 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.roles span { display: inline-flex; align-items: center; gap: 6px; }
+.roles b { color: var(--ink); font-weight: 800; }
+
+.role-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.role-dot.issuer { background: var(--brand); }
+.role-dot.sdk { background: var(--muted); }
+.role-dot.device { background: var(--ink); }
+.role-dot.network { background: var(--travel); }
+
+/* ============================================================
+   ACTORS
+   ============================================================ */
+
+.actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  transition: transform 2.1s cubic-bezier(.65,0,.35,1), opacity 1.3s ease;
+}
+
+/* ============================================================
+   PHONES (shared shell)
+   ============================================================ */
+
+.phone {
+  width: 300px;
+  height: 600px;
+  padding: 10px;
+  border-radius: 46px;
+  background: linear-gradient(160deg, var(--phone-shell), var(--phone-shell-2));
+  box-shadow: 0 34px 90px rgba(20,40,50,.22), 0 4px 14px rgba(20,40,50,.08);
+  position: relative;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 37px;
+  background: var(--surface);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: background .45s;
+}
+
+.p-status {
+  height: 34px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.p-status span:last-child {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.p-status i {
+  width: 12px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--line-2);
+  display: block;
+}
+
+.p-app {
+  height: 44px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.p-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 900;
+  flex: none;
+}
+
+.p-appname {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .05em;
+  color: var(--ink);
+}
+
+.p-body {
+  position: relative;
+  flex: 1;
+}
+
+.p-state {
+  position: absolute;
+  inset: 0;
+  padding: 20px 20px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1);
+  pointer-events: none;
+}
+
+.p-state.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.p-state h3 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+
+.p-state p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ============================================================
+   BANK PHONE — Cards section
+   ============================================================ */
+
+.visa-card {
+  margin-top: 18px;
+  border-radius: 14px;
+  background: var(--card-gradient);
+  padding: 16px 18px;
+  color: #fff;
+  position: relative;
+  aspect-ratio: 1.6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 30px rgba(10,20,40,.28);
+  overflow: hidden;
+}
+
+.visa-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 10%, rgba(255,255,255,.14), transparent 55%);
+  pointer-events: none;
+}
+
+.visa-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.visa-chip {
+  width: 34px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--card-chip);
+  position: relative;
+  flex: none;
+}
+
+.visa-chip::after {
+  content: "";
+  position: absolute;
+  inset: 5px 6px;
+  border: 1px solid rgba(0,0,0,.18);
+  border-radius: 2px;
+}
+
+.visa-brand {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: .04em;
+  color: #fff;
+  line-height: 1;
+}
+
+.visa-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.visa-number {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: rgba(255,255,255,.9);
+}
+
+.visa-name {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.65);
+}
+
+.visa-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(0,171,136,.22);
+  border: 1px solid rgba(0,171,136,.55);
+  color: #B7FFEE;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.bank-phone.registered .visa-badge {
+  opacity: 1;
+  transform: none;
+}
+
+.visa-badge svg { width: 9px; height: 9px; }
+
+.register-btn {
+  margin-top: 16px;
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  transition: background .3s, opacity .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-btn .btn-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: opacity .3s;
+}
+
+.register-btn .btn-spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.btn-spinner span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  animation: spin .8s linear infinite;
+  display: block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.bank-phone.generating .register-btn .btn-label { opacity: 0; }
+.bank-phone.generating .register-btn .btn-spinner { opacity: 1; }
+
+.bank-phone.registered .register-btn {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border: 1px solid var(--brand-line);
+}
+
+.ownership-note {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 10px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ownership-note b { color: var(--ink); display: block; margin-bottom: 1px; }
+
+.ownership-note svg { width: 14px; height: 14px; color: var(--brand); flex: none; margin-top: 1px; }
+
+/* ============================================================
+   MERCHANT PHONE — Checkout
+   ============================================================ */
+
+.order-card {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 14px;
+  background: var(--surface-2);
+}
+
+.order-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.order-row:last-child { border-bottom: 0; }
+
+.order-row span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex: none;
+}
+
+.order-row b {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+}
+
+.order-row.total b {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+.pay-btn {
+  margin-top: 16px;
+  height: 42px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  transition: background .3s, color .3s;
+}
+
+.merchant-phone.authenticating .pay-btn {
+  background: var(--travel);
+  color: #fff;
+}
+
+.merchant-phone.authenticated .pay-btn {
+  background: var(--travel-soft);
+  color: var(--travel);
+  border: 1px solid var(--travel-line);
+}
+
+.merchant-note {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 10px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.merchant-note b { color: var(--ink); display: block; margin-bottom: 1px; }
+
+.merchant-note svg { width: 14px; height: 14px; color: var(--travel); flex: none; margin-top: 1px; }
+
+.m-auth-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;
+}
+
+.merchant-phone.authenticated .m-auth-done { opacity: 1; }
+
+.m-check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--travel-soft);
+  border: 1.5px solid var(--travel-line);
+  display: grid;
+  place-items: center;
+  color: var(--travel);
+}
+
+.m-check svg { width: 28px; height: 28px; }
+
+.m-auth-done h4 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+
+.m-auth-done p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ============================================================
+   ACTOR CARDS — SDK / ACS / Network
+   ============================================================ */
+
+.sdk-card,
+.acs-card,
+.network-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  transition: border-color .5s, background .5s, box-shadow .5s, opacity .5s;
+  position: relative;
+}
+
+/* SDK */
+
+.sdk-card {
+  width: 240px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sdk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sdk-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--muted);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  flex: none;
+}
+
+.sdk-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.sdk-sub {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.sdk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.sdk-body .sdk-no-key {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.sdk-card.out-of-scope {
+  opacity: .38;
+  border-style: dashed;
+}
+
+.sdk-card.out-of-scope .sdk-mark {
+  background: var(--line-2);
+}
+
+.sdk-out {
+  display: none;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.sdk-card.out-of-scope .sdk-out { display: block; }
+
+/* ACS */
+
+.acs-card {
+  width: 270px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acs-card.active {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  box-shadow: 0 14px 40px rgba(0,171,136,.12);
+}
+
+.acs-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.acs-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background .4s;
+}
+
+.acs-card.active .acs-mark { background: var(--brand); color: #fff; }
+
+.acs-mark svg { width: 16px; height: 16px; }
+
+.acs-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.acs-sub {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.acs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.acs-body div { display: flex; align-items: center; gap: 7px; }
+
+.acs-body svg { width: 11px; height: 11px; color: var(--brand); flex: none; }
+
+/* Network */
+
+.network-card {
+  width: 300px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.network-card.active {
+  border-color: var(--travel-line);
+  background: var(--travel-soft);
+  box-shadow: 0 18px 50px rgba(37,99,235,.14);
+}
+
+.network-globe {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2px solid var(--travel);
+  display: grid;
+  place-items: center;
+  color: var(--travel);
+  opacity: .5;
+  transition: opacity .5s, transform .5s;
+}
+
+.network-card.active .network-globe {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.network-globe svg { width: 32px; height: 32px; }
+
+.network-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.network-sub {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.network-tag {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+  transition: border-color .4s, color .4s;
+}
+
+.network-card.active .network-tag {
+  border-color: var(--travel-line);
+  color: var(--travel);
+}
+
+.network-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--brand-line);
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.network-card.has-key .network-key {
+  opacity: 1;
+  transform: none;
+}
+
+.network-key svg { width: 11px; height: 11px; }
+
+/* ACS Page */
+
+.acs-page-card {
+  width: 250px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acs-page-card.active {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  box-shadow: 0 12px 36px rgba(0,171,136,.10);
+}
+
+.acs-page-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.acs-page-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background .4s;
+}
+
+.acs-page-card.active .acs-page-mark { background: var(--brand); color: #fff; }
+
+.acs-page-mark svg { width: 15px; height: 15px; }
+
+.acs-page-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.acs-page-sub {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.acs-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ACS Backend */
+
+.acs-backend-card {
+  width: 260px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acs-backend-card.active {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  box-shadow: 0 12px 36px rgba(0,171,136,.10);
+}
+
+.acs-backend-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.acs-backend-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background .4s;
+}
+
+.acs-backend-card.active .acs-backend-mark { background: var(--brand); color: #fff; }
+
+.acs-backend-mark svg { width: 15px; height: 15px; }
+
+.acs-backend-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.acs-backend-sub {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.acs-backend-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   PACKETS
+   ============================================================ */
+
+.packet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.packet-dot {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 7px var(--brand-soft), 0 0 24px var(--brand-soft);
+}
+
+.packet.travel .packet-dot {
+  background: var(--travel);
+  box-shadow: 0 0 0 7px var(--travel-soft), 0 0 24px var(--travel-soft);
+}
+
+.packet-label {
+  position: absolute;
+  left: 20px;
+  top: -13px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--packet-bg);
+  border: 1px solid var(--packet-border);
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  width: max-content;
+  max-width: 270px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   INVARIANTS
+   ============================================================ */
+
+.invariants {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 210px;
+  z-index: 35;
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.invariant {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: border-color .4s, background .4s, color .4s, opacity .4s;
+}
+
+.invariant.stay {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.invariant.travel {
+  border-color: var(--travel-line);
+  background: var(--travel-soft);
+  color: var(--travel);
+}
+
+.invariant.dim { opacity: .42; }
+
+.inv-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.invariant.stay .inv-dot { background: var(--brand); }
+.invariant.travel .inv-dot { background: var(--travel); }
+.invariant:not(.stay):not(.travel) .inv-dot { background: var(--line-2); }
+
+/* ============================================================
+   HUD
+   ============================================================ */
+
+.hud {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 38px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.hud > * { pointer-events: auto; }
+
+.hud-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.caption { min-width: 0; }
+
+.cap-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.phase-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  color: var(--brand);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background .4s, border-color .4s, color .4s;
+}
+
+.phase-chip.auth {
+  background: var(--travel-soft);
+  border-color: var(--travel-line);
+  color: var(--travel);
+}
+
+.phase-chip .ph-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.cap-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.cap-desc {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 96ch;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.ctl {
+  height: 38px;
+  min-width: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: border-color .2s, color .2s, background .2s;
+}
+
+.ctl:hover { border-color: var(--brand); color: var(--brand); }
+
+.ctl.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  min-width: 58px;
+}
+
+.ctl.primary:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.ctl svg { width: 14px; height: 14px; display: block; }
+
+.ctl .ico-play { display: none; }
+.ctl.paused .ico-play { display: block; }
+.ctl.paused .ico-pause { display: none; }
+
+.ctl:disabled {
+  opacity: .3;
+  cursor: default;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* rail */
+
+.rail {
+  display: flex;
+  gap: 14px;
+}
+
+.rail-item {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+
+.rail-label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .3s;
+}
+
+.rail-item.active .rail-label { color: var(--brand); }
+.rail-item.active.auth .rail-label { color: var(--travel); }
+.rail-item.past .rail-label { color: var(--ink); }
+
+.rail-track {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.rail-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+.rail-item.auth .rail-fill { background: var(--travel); }
+
+/* footnote */
+
+.footnote {
+  position: absolute;
+  left: 64px;
+  bottom: 14px;
+  z-index: 35;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--dim);
+  pointer-events: none;
+}
+
+/* ============================================================
+   POSTER
+   ============================================================ */
+
+.poster {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity .55s ease, visibility .55s ease;
+}
+
+.poster.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.poster-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 44px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.poster-btn:hover { transform: translateY(-2px); border-color: var(--brand); }
+.poster-btn:active { transform: scale(.98); }
+
+.poster-play {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  animation: posterPulse 2.4s ease-in-out infinite;
+}
+
+.poster-play svg { width: 30px; height: 30px; margin-left: 3px; }
+
+@keyframes posterPulse {
+  0%, 100% { box-shadow: 0 12px 34px rgba(0,171,136,.35), 0 0 0 0 rgba(0,171,136,.40); }
+  50%      { box-shadow: 0 12px 34px rgba(0,171,136,.35), 0 0 0 14px rgba(0,171,136,0); }
+}
+
+.poster-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+/* ============================================================
+   IN-FRAME PASSKEY STATES
+   (Keeps the existing slide and actor layout unchanged.)
+   ============================================================ */
+
+.visa-enrol-brand {
+  margin: 2px 0 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: .04em;
+  color: #1A4AA1;
+}
+
+.visa-enrol-panel {
+  margin-top: 18px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.visa-enrol-card {
+  min-height: 94px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--card-gradient);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.visa-enrol-card strong {
+  align-self: flex-end;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 900;
+}
+
+.visa-enrol-chip {
+  width: 25px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--card-chip);
+}
+
+.visa-enrol-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.visa-enrol-copy b,
+.visa-device-check b {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.visa-enrol-copy span,
+.visa-device-check > div > span {
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.visa-terms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.visa-terms > span {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 4px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.visa-terms b {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.visa-device-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 11px 12px;
+  border: 1px solid var(--travel-line);
+  border-radius: 9px;
+  background: var(--travel-soft);
+}
+
+.visa-device-check > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.visa-device-icon {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--travel);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.visa-private-note {
+  margin-top: auto;
+  padding: 10px 11px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  color: var(--brand);
+  font-size: 9.5px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.faceid-mark {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--travel-line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--travel);
+}
+
+.faceid-mark svg { width: 29px; height: 29px; position: relative; z-index: 1; }
+
+.faceid-scanline {
+  position: absolute;
+  z-index: 2;
+  left: 5px;
+  right: 5px;
+  top: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--travel);
+  box-shadow: 0 0 8px var(--travel);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.faceid-success {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--brand);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  opacity: 0;
+  transform: scale(.82);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+@keyframes faceIdScan {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(21px); }
+}
+
+.bank-phone.faceid-scanning .faceid-scanline,
+.merchant-phone.auth-scanning .faceid-scanline {
+  opacity: 1;
+  animation: faceIdScan 3.2s ease-in-out infinite;
+}
+
+.bank-phone.faceid-verified .faceid-mark,
+.merchant-phone.auth-verified .m-auth-prompt-icon {
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.bank-phone.faceid-verified .faceid-scanline,
+.merchant-phone.auth-verified .faceid-scanline { opacity: 0; animation: none; }
+
+.bank-phone.faceid-verified .faceid-success,
+.merchant-phone.auth-verified .faceid-success {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.visa-private-note.key-created {
+  background: var(--brand-soft);
+  border-color: var(--brand-line);
+}
+
+.m-auth-prompt {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity .9s ease;
+  pointer-events: none;
+}
+
+.merchant-phone.authenticating .m-auth-prompt { opacity: 1; }
+
+.m-auth-prompt-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--travel-line);
+  background: var(--travel-soft);
+  color: var(--travel);
+}
+
+.m-auth-prompt-icon svg { width: 34px; height: 34px; position: relative; z-index: 1; }
+.m-auth-prompt-icon .faceid-scanline { left: 9px; right: 9px; top: 13px; }
+
+.m-auth-prompt h4 {
+  margin: 4px 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.m-auth-prompt p {
+  margin: 0;
+  max-width: 190px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.m-auth-prompt > span {
+  margin-top: 5px;
+  padding: 6px 9px;
+  border: 1px solid var(--travel-line);
+  border-radius: 6px;
+  color: var(--travel);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.m-auth-done { z-index: 3; background: var(--surface); transition: opacity 1s ease; }
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="slide" id="slide">
+  <div class="world" id="world">
+
+    <!-- ================= TITLE ================= -->
+    <header class="title-block">
+      <p class="eyebrow">Payment credential lifecycle</p>
+      <h1>Network Passkey — Registration &amp; Authentication</h1>
+      <div class="roles">
+        <span><span class="role-dot issuer"></span><b>Bank app</b> issuer channel</span>
+        <span><span class="role-dot sdk"></span><b>Wibmo Mobile SDK</b> facilitator</span>
+        <span><span class="role-dot issuer"></span><b>Wibmo ACS</b> URL + result routing</span>
+        <span><span class="role-dot network"></span><b>Mastercard</b> passkey relying party</span>
+        <span><span class="role-dot device"></span><b>Merchant app</b> checkout + authentication</span>
+      </div>
+    </header>
+
+    <!-- ================= BANK PHONE ================= -->
+    <div class="actor" id="bankPhoneActor">
+      <div class="phone bank-phone" id="bankPhone">
+        <div class="phone-screen">
+
+          <div class="p-status">
+            <span>9:41</span>
+            <span><i></i><i></i></span>
+          </div>
+
+          <div class="p-app">
+            <span class="p-mark">B</span>
+            <span class="p-appname">YOUR BANK</span>
+          </div>
+
+          <div class="p-body">
+            <div class="p-state on" data-state="cards">
+              <h3>Cards</h3>
+              <p>Select the Mastercard to enrol for payment passkey.</p>
+
+              <div class="visa-card">
+                <div class="visa-top">
+                  <span class="visa-chip"></span>
+                  <span class="visa-brand">Mastercard</span>
+                </div>
+                <div class="visa-bottom">
+                  <span class="visa-number">•••• 4821</span>
+                  <span class="visa-name">A. Sharma</span>
+                </div>
+                <div class="visa-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+                  Passkey registered
+                </div>
+              </div>
+
+              <div class="register-btn">
+                <span class="btn-label">Register for passkey</span>
+                <span class="btn-spinner"><span></span></span>
+              </div>
+
+              <div class="ownership-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <div>
+                  <b>Issuer session verifies the cardholder</b>
+                  The signed-in bank app session serves as cardholder verification for issuer-led enrolment.
+                </div>
+              </div>
+            </div>
+
+            <div class="p-state" data-state="enrol" aria-hidden="true">
+              <div class="visa-enrol-brand">Mastercard</div>
+              <h3>Create your payment passkey</h3>
+              <p>For your Mastercard ending in 4821.</p>
+
+              <div class="visa-enrol-panel">
+                <div class="visa-enrol-card">
+                  <span class="visa-enrol-chip"></span>
+                  <strong>Mastercard</strong>
+                  <span>•••• 4821</span>
+                </div>
+                <div class="visa-enrol-copy">
+                  <b>One passkey for this card and device</b>
+                  <span>Use your device's secure screen lock to create it.</span>
+                </div>
+              </div>
+
+              <div class="visa-terms">
+                <span>✓</span>
+                <div><b>Consent</b> Mastercard Payment Passkey terms accepted</div>
+              </div>
+
+              <div class="visa-device-check" id="enrolBiometric" aria-live="polite">
+                <span class="faceid-mark" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 11V7a2 2 0 0 1 2-2h4M21 5h4a2 2 0 0 1 2 2v4M27 21v4a2 2 0 0 1-2 2h-4M11 27H7a2 2 0 0 1-2-2v-4"/>
+                    <path d="M11 13v-1M21 13v-1M12 20c1.1 1.1 2.4 1.6 4 1.6s2.9-.5 4-1.6"/>
+                  </svg>
+                  <i class="faceid-scanline"></i>
+                  <span class="faceid-success">✓</span>
+                </span>
+                <div>
+                  <b id="enrolBiometricTitle">Verify on this device</b>
+                  <span id="enrolBiometricDetail">Face ID, fingerprint or device PIN</span>
+                </div>
+              </div>
+
+              <div class="visa-private-note" id="enrolKeyStatus" aria-live="polite">Biometric verification happens on the device. Your biometric data is not shared with Mastercard.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MERCHANT PHONE ================= -->
+    <div class="actor" id="merchantPhoneActor">
+      <div class="phone merchant-phone" id="merchantPhone">
+        <div class="phone-screen">
+
+          <div class="p-status">
+            <span>9:41</span>
+            <span><i></i><i></i></span>
+          </div>
+
+          <div class="p-app">
+            <span class="p-mark">M</span>
+            <span class="p-appname">MERCHANT</span>
+          </div>
+
+          <div class="p-body">
+            <div class="p-state on" data-state="checkout">
+              <h3>Checkout</h3>
+              <p>Use the Mastercard Payment Passkey already registered for this card and device.</p>
+
+              <div class="order-card">
+                <div class="order-row"><span>Order</span><b>#4821</b></div>
+                <div class="order-row"><span>Card</span><b>Mastercard •••• 4821</b></div>
+                <div class="order-row total"><span>Total</span><b>₹ 2,450</b></div>
+              </div>
+
+              <div class="pay-btn">Pay with passkey</div>
+
+              <div class="merchant-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12 21 2M16 7l3 3"/></svg>
+                <div>
+                  <b>Mastercard-hosted authentication</b>
+                  The merchant opens the authentication URL. The Wibmo Mobile SDK is not involved in this journey.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-auth-prompt" aria-hidden="true">
+            <div class="m-auth-prompt-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7v2"/><path d="M19 10a7 7 0 0 0-14 0v2c0 3-1 5-2 7"/><path d="M9 13c0 3-.5 5-1.5 7"/><path d="M12 10a3 3 0 0 0-3 3c0 3-.3 5-1 7"/><path d="M15 13c0 2 .2 4 1 6"/><path d="M12 13c0 3 .2 5 1 8"/></svg>
+              <i class="faceid-scanline"></i>
+              <span class="faceid-success">✓</span>
+            </div>
+            <h4 id="mAuthTitle">Verify it's you</h4>
+            <p id="mAuthDetail">Use Face ID, fingerprint or your device PIN.</p>
+            <span id="mAuthBadge">Biometric verification stays on this device</span>
+          </div>
+
+          <div class="m-auth-done">
+            <div class="m-check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+            </div>
+            <h4>Cardholder authenticated</h4>
+            <p>Mastercard verified the device assertion. The merchant can now continue payment authorisation.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SDK ================= -->
+    <div class="actor" id="sdkActor">
+      <div class="sdk-card" id="sdkCard">
+        <div class="sdk-out">Not in scope</div>
+        <div class="sdk-head">
+          <span class="sdk-mark">S</span>
+          <div>
+            <div class="sdk-name">Wibmo Mobile SDK</div>
+            <div class="sdk-sub">Facilitator</div>
+          </div>
+        </div>
+        <div class="sdk-body">
+          <div>Receives and opens issuer URL</div>
+          <div>Returns completion callback</div>
+          <div class="sdk-no-key">No device private key</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ACS ================= -->
+    <div class="actor" id="acsActor">
+      <div class="acs-card" id="acsCard">
+        <div class="acs-head">
+          <span class="acs-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/></svg>
+          </span>
+          <div>
+            <div class="acs-name">Wibmo ACS</div>
+            <div class="acs-sub">Access Control Server</div>
+          </div>
+        </div>
+        <div class="acs-body">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Requests Mastercard enrolment / auth URL
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            Receives Mastercard outcome / status
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ACS PAGE ================= -->
+    <div class="actor" id="acsPageActor">
+      <div class="acs-page-card" id="acsPageCard">
+        <div class="acs-page-head">
+          <span class="acs-page-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
+          </span>
+          <div>
+            <div class="acs-page-name">ACS Page</div>
+            <div class="acs-page-sub">Browser · Orchestrates flow</div>
+          </div>
+        </div>
+        <div class="acs-page-body">
+          <div>Redirects to Mastercard page</div>
+          <div>Polls backend for status</div>
+          <div>Displays result</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= ACS BACKEND ================= -->
+    <div class="actor" id="acsBackendActor">
+      <div class="acs-backend-card" id="acsBackendCard">
+        <div class="acs-backend-head">
+          <span class="acs-backend-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h.01M10 12h.01M14 12h.01"/></svg>
+          </span>
+          <div>
+            <div class="acs-backend-name">ACS Backend</div>
+            <div class="acs-backend-sub">Server · Receives S2S callbacks</div>
+          </div>
+        </div>
+        <div class="acs-backend-body">
+          <div>Receives Mastercard callbacks</div>
+          <div>Stores registration status</div>
+          <div>Provides polling endpoint</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= NETWORK ================= -->
+    <div class="actor" id="networkActor">
+      <div class="network-card" id="networkCard">
+        <div class="network-globe">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="18"/>
+            <path d="M6 24h36M24 6c5 5 8 11 8 18s-3 13-8 18M24 6c-5 5-8 11-8 18s3 13 8 18"/>
+          </svg>
+        </div>
+        <div>
+          <div class="network-name">Mastercard Network</div>
+          <div class="network-sub">Mastercard Payment Passkey · FIDO relying party</div>
+        </div>
+        <div class="network-tag">Registers public key · verifies assertion</div>
+        <div class="network-key">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Public key registered
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PACKETS ================= -->
+    <div class="packet" id="packetA"><div class="packet-dot"></div><div class="packet-label"></div></div>
+    <div class="packet" id="packetB"><div class="packet-dot"></div><div class="packet-label"></div></div>
+    <div class="packet travel" id="packetC"><div class="packet-dot"></div><div class="packet-label"></div></div>
+    <div class="packet travel" id="packetD"><div class="packet-dot"></div><div class="packet-label"></div></div>
+
+    <!-- ================= INVARIANTS ================= -->
+    <div class="invariants">
+      <div class="invariant stay" id="invOwnership"><span class="inv-dot"></span>Issuer login — cardholder verified</div>
+      <div class="invariant stay" id="invSdk"><span class="inv-dot"></span>SDK — issuer hand-off only</div>
+      <div class="invariant stay" id="invKeys"><span class="inv-dot"></span>Private key — device · Public key — Mastercard</div>
+      <div class="invariant" id="invAuthn"><span class="inv-dot"></span>AuthN — Mastercard RP + device authenticator</div>
+    </div>
+
+    <!-- ================= HUD ================= -->
+    <footer class="hud">
+      <div class="hud-row">
+        <div class="caption" aria-live="polite">
+          <div class="cap-head">
+            <span class="phase-chip" id="phaseChip"><span class="ph-dot"></span><span id="phaseText">Registration</span></span>
+            <span class="cap-title" id="capTitle">Select a card</span>
+          </div>
+          <div class="cap-desc" id="capDesc">The user is already logged into the bank app. Ownership is verified. In the Cards section, the user selects a Mastercard card to register for passkey.</div>
+        </div>
+        <div class="controls">
+          <button class="ctl" id="prevBtn" aria-label="Previous scene">‹</button>
+          <button class="ctl primary" id="playBtn" aria-label="Pause">
+            <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+          <button class="ctl" id="nextBtn" aria-label="Next scene">›</button>
+          <button class="ctl" id="replayBtn" aria-label="Replay">↻</button>
+        </div>
+      </div>
+
+      <nav class="rail" id="rail" aria-label="Scene navigation">
+        <button class="rail-item" data-scene="0"><span class="rail-label">01 · Select</span><span class="rail-track"><span class="rail-fill"></span></span></button>
+        <button class="rail-item" data-scene="1"><span class="rail-label">02 · URL</span><span class="rail-track"><span class="rail-fill"></span></span></button>
+        <button class="rail-item" data-scene="2"><span class="rail-label">03 · Create</span><span class="rail-track"><span class="rail-fill"></span></span></button>
+        <button class="rail-item" data-scene="3"><span class="rail-label">04 · Registered</span><span class="rail-track"><span class="rail-fill"></span></span></button>
+        <button class="rail-item auth" data-scene="4"><span class="rail-label">05 · Auth URL</span><span class="rail-track"><span class="rail-fill"></span></span></button>
+        <button class="rail-item auth" data-scene="5"><span class="rail-label">06 · Verify</span><span class="rail-track"><span class="rail-fill"></span></span></button>
+      </nav>
+    </footer>
+
+    <div class="footnote">
+      Mastercard is the relying party: the device keeps the private key and Mastercard registers the public key. Face ID only unlocks the device authenticator locally; biometric data is not sent to Mastercard. During issuer enrolment, Wibmo ACS brokers the Mastercard URL and completion status through the Mobile SDK. At merchant checkout, the SDK is out of scope; the merchant launches Mastercard's authentication URL and receives the result.
+    </div>
+
+    <!-- ================= POSTER ================= -->
+    <div class="poster" id="poster">
+      <button class="poster-btn" id="startBtn" type="button" aria-label="Start passkey flow">
+        <span class="poster-play">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+        <span class="poster-label">Start passkey flow</span>
+      </button>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PLAYBACK_RATE = 0.5; // 50% speed: every scene and packet takes twice as long.
+
+  /* ============================================================
+     THEME SYNC
+     ============================================================ */
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.source === window.parent && e.data && e.data.type === 'set-theme') {
+      applyTheme(e.data.theme);
+    }
+  });
+
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'request-theme' }, '*');
+    }
+  } catch (err) {}
+
+  /* ============================================================
+     WORLD FIT
+     ============================================================ */
+
+  var world = document.getElementById('world');
+
+  function fitWorld() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    world.style.setProperty('--s', s);
+  }
+
+  window.addEventListener('resize', fitWorld);
+  fitWorld();
+
+  /* ============================================================
+     BEATS — SIX SCENES, SAME NAVIGATION / SAME LAYOUT MODES
+     ============================================================ */
+
+  var BEATS = [
+    {
+      scene: 0, mode: ‘reg-select’, dur: 3600,
+      phase: ‘reg’, bankState: ‘select’, bankView: ‘cards’, phone: ‘checkout’,
+      title: ‘Select the card’,
+      desc: ‘The cardholder is already signed in to the issuer app. That authenticated issuer session serves as cardholder verification. The user selects the Mastercard card and starts payment passkey enrolment.’,
+      acsActive: false, acsPageActive: false, acsBackendActive: false, networkActive: false, networkKey: false, sdkOut: false
+    },
+    {
+      scene: 1, mode: ‘reg-url’, dur: 6900,
+      phase: ‘reg’, bankState: ‘generating’, bankView: ‘cards’, phone: ‘checkout’,
+      title: ‘Request the Mastercard enrolment URL’,
+      desc: ‘The bank app invokes the Wibmo Mobile SDK. The SDK requests an enrolment URL from Wibmo ACS. ACS scopes the selected card and calls Mastercard enrolment APIs; Mastercard returns the URL to ACS, ready for the SDK hand-off.’,
+      acsActive: true, acsPageActive: false, acsBackendActive: false, networkActive: true, networkKey: false, sdkOut: false
+    },
+    {
+      scene: 2, mode: ‘reg-page-open’, dur: 2200,
+      phase: ‘reg’, bankState: ‘generating’, bankView: ‘cards’, phone: ‘checkout’,
+      title: ‘SDK opens ACS registration page’,
+      desc: ‘The Mobile SDK opens the ACS-hosted registration page in the bank app browser. This ACS page will coordinate the Mastercard enrolment flow.’,
+      acsActive: true, acsPageActive: true, acsBackendActive: false, networkActive: true, networkKey: false, sdkOut: false
+    },
+    {
+      scene: 2, mode: ‘reg-page-open’, dur: 3400,
+      phase: ‘reg’, bankState: ‘generating’, bankView: ‘enrol’, phone: ‘checkout’,
+      title: ‘ACS page redirects to Mastercard enrolment’,
+      desc: ‘The ACS page redirects the browser to Mastercard’s enrolment page. The user sees Mastercard branding and completes consent and Face ID directly on the Mastercard page.’,
+      acsActive: true, acsPageActive: true, acsBackendActive: false, networkActive: true, networkKey: false, sdkOut: false
+    },
+    {
+      scene: 2, mode: ‘reg-s2s’, dur: 2800,
+      phase: ‘reg’, bankState: ‘generating’, bankView: ‘enrol’, phone: ‘checkout’,
+      title: ‘Mastercard sends S2S callback to ACS backend’,
+      desc: ‘After passkey creation, Mastercard makes a direct server-to-server call to ACS backend with the registration outcome. The ACS page does not receive this callback directly.’,
+      acsActive: true, acsPageActive: true, acsBackendActive: true, networkActive: true, networkKey: false, sdkOut: false
+    },
+    {
+      scene: 2, mode: ‘reg-poll’, dur: 2300,
+      phase: ‘reg’, bankState: ‘generating’, bankView: ‘enrol’, phone: ‘checkout’,
+      title: ‘ACS page polls for status’,
+      desc: ‘The ACS page polls its own backend to check if Mastercard has confirmed registration. Once confirmed, it displays success and returns control to the SDK.’,
+      acsActive: true, acsPageActive: true, acsBackendActive: true, networkActive: true, networkKey: true, sdkOut: false
+    },
+    {
+      scene: 3, mode: ‘reg-done’, dur: 6000,
+      phase: ‘reg’, bankState: ‘registered’, bankView: ‘cards’, phone: ‘checkout’,
+      title: ‘Registration confirmed in the bank app’,
+      desc: ‘The ACS page closes and returns to the Mobile SDK. The SDK passes the completion callback to the issuer app. The selected card now shows passkey registered.’,
+      acsActive: true, acsPageActive: false, acsBackendActive: false, networkActive: true, networkKey: true, sdkOut: false
+    },
+    {
+      scene: 4, mode: ‘auth-merchant’, dur: 7200,
+      phase: ‘auth’, bankState: ‘registered’, bankView: ‘cards’, phone: ‘checkout’,
+      title: ‘Merchant requests an authentication URL’,
+      desc: ‘At checkout, the merchant sends an authentication request to Wibmo ACS. ACS calls Mastercard’s Authenticate Using Passkey API. Mastercard checks for an eligible registered passkey and returns an authentication URL; ACS passes that URL back to the merchant. The Mobile SDK is not involved.’,
+      acsActive: true, acsPageActive: false, acsBackendActive: false, networkActive: true, networkKey: true, sdkOut: true
+    },
+    {
+      scene: 5, mode: ‘auth-page-open’, dur: 2000,
+      phase: ‘auth’, bankState: ‘registered’, bankView: ‘cards’, phone: ‘checkout’,
+      title: ‘Merchant opens ACS authentication page’,
+      desc: ‘The merchant app opens the ACS authentication URL (not Mastercard directly). This ACS page will orchestrate the Mastercard authentication flow.’,
+      acsActive: true, acsPageActive: true, acsBackendActive: false, networkActive: true, networkKey: true, sdkOut: true
+    },
+    {
+      scene: 5, mode: ‘auth-page-open’, dur: 3600,
+      phase: ‘auth’, bankState: ‘registered’, bankView: ‘cards’, phone: ‘authenticating’,
+      title: ‘ACS page redirects to Mastercard authentication’,
+      desc: ‘The ACS page redirects to Mastercard’s authentication URL. The browser shows the Mastercard authentication page with Face ID challenge.’,
+      acsActive: true, acsPageActive: true, acsBackendActive: false, networkActive: true, networkKey: true, sdkOut: true
+    },
+    {
+      scene: 5, mode: ‘auth-s2s’, dur: 2200,
+      phase: ‘auth’, bankState: ‘registered’, bankView: ‘cards’, phone: ‘authenticating’,
+      title: ‘Mastercard validates and sends S2S result to ACS’,
+      desc: ‘After device verification, Mastercard makes a backend call to ACS with the authentication result. This happens server-to-server, not through the browser.’,
+      acsActive: true, acsPageActive: true, acsBackendActive: true, networkActive: true, networkKey: true, sdkOut: true
+    },
+    {
+      scene: 5, mode: ‘auth-poll’, dur: 1900,
+      phase: ‘auth’, bankState: ‘registered’, bankView: ‘cards’, phone: ‘authenticating’,
+      title: ‘ACS page polls for result’,
+      desc: ‘The ACS page polls its backend for the Mastercard result. Once received, it shows authentication success and redirects back to the merchant app.’,
+      acsActive: true, acsPageActive: true, acsBackendActive: true, networkActive: true, networkKey: true, sdkOut: true
+    }
+  ];
+
+  var SCENES = [
+    { first: 0, last: 0, phase: 'reg' },
+    { first: 1, last: 1, phase: 'reg' },
+    { first: 2, last: 5, phase: 'reg' },
+    { first: 6, last: 6, phase: 'reg' },
+    { first: 7, last: 7, phase: 'auth' },
+    { first: 8, last: 11, phase: 'auth' }
+  ];
+
+  /* ============================================================
+     LAYOUT MODES — unchanged actor positions / sizes
+     [centreX, centreY, scale, opacity]
+     ============================================================ */
+
+  var MODES = {
+    'reg-select':     { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 1],    acsPage: [1180, 600, 0.65, 0], acsBackend: [1000, 650, 0.65, 0], network: [1580, 450, 0.85, 1] },
+    'reg-url':        { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 1],    acsPage: [1180, 600, 0.65, 0], acsBackend: [1000, 650, 0.65, 0], network: [1580, 450, 0.85, 1] },
+    'reg-page-open':  { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 0.6], acsPage: [1180, 420, 0.75, 1],   acsBackend: [1000, 650, 0.70, 0.5], network: [1580, 420, 0.85, 1] },
+    'reg-s2s':        { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 0.5], acsPage: [1180, 420, 0.75, 0.7], acsBackend: [1000, 650, 0.75, 1],   network: [1580, 420, 0.85, 1] },
+    'reg-poll':       { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 1],    acsPage: [1180, 420, 0.75, 1],   acsBackend: [1000, 650, 0.75, 1],   network: [1580, 420, 0.85, 1] },
+    'reg-done':       { bank: [400, 500, 1.00, 1], merchant: [400, 500, 1.00, 0], sdk: [720, 740, 0.70, 1],    acs: [1000, 350, 0.75, 1],    acsPage: [1180, 600, 0.65, 0], acsBackend: [1000, 650, 0.65, 0], network: [1580, 450, 0.85, 1] },
+    'auth-merchant':  { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 1],    acsPage: [1180, 480, 0.70, 0], acsBackend: [1000, 650, 0.70, 0], network: [1580, 450, 0.90, 1] },
+    'auth-page-open': { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 0.6], acsPage: [1180, 480, 0.80, 1],   acsBackend: [1000, 650, 0.75, 0.5], network: [1580, 480, 0.95, 1] },
+    'auth-s2s':       { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 0.5], acsPage: [1180, 480, 0.80, 0.7], acsBackend: [1000, 650, 0.80, 1],   network: [1580, 480, 0.95, 1] },
+    'auth-poll':      { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 1],    acsPage: [1180, 480, 0.80, 1],   acsBackend: [1000, 650, 0.80, 1],   network: [1580, 480, 0.95, 1] },
+    'auth-network':   { bank: [400, 500, 1.00, 0], merchant: [400, 500, 1.00, 1], sdk: [1720, 180, 0.55, 0.35], acs: [1000, 350, 0.80, 0],    acsPage: [1180, 600, 0.70, 0], acsBackend: [1000, 650, 0.70, 0], network: [1580, 480, 1.00, 1] }
+  };
+
+  /* ============================================================
+     PACKET EVENTS — timeline-driven so pause / seek / replay stay in sync
+     ============================================================ */
+
+  var PACKET_EVENTS = {
+    1: [
+      { from: 'bank', to: 'sdk', label: 'Selected card · enrolment request', delay: 150, dur: 1100, hold: 400, travel: false },
+      { from: 'sdk', to: 'acs', label: 'Request enrolment URL', delay: 1900, dur: 1100, hold: 400, travel: false },
+      { from: 'acs', to: 'network', label: 'Mastercard enrolment API request', delay: 3650, dur: 1200, hold: 400, travel: false },
+      { from: 'network', to: 'acs', label: 'Mastercard enrolment URL', delay: 5550, dur: 800, hold: 250, travel: false }
+    ],
+    2: [
+      { from: 'acs', to: 'sdk', label: 'Return ACS page URL', delay: 150, dur: 850, hold: 300, travel: false },
+      { from: 'sdk', to: 'acsPage', label: 'Open ACS registration page', delay: 1400, dur: 750, hold: 350, travel: false }
+    ],
+    3: [
+      { from: 'acsPage', to: 'network', label: 'Browser redirect to Mastercard enrolment', delay: 180, dur: 950, hold: 400, travel: false },
+      { from: 'bank', to: 'network', label: 'Consent + Face ID · create key pair', delay: 1900, dur: 1100, hold: 500, travel: true }
+    ],
+    4: [
+      { from: 'network', to: 'acsBackend', label: 'S2S: Registration outcome', delay: 200, dur: 1000, hold: 450, travel: true },
+      { from: 'network', to: 'acsBackend', label: 'Public key registered', delay: 1600, dur: 850, hold: 350, travel: false }
+    ],
+    5: [
+      { from: 'acsPage', to: 'acsBackend', label: 'Poll: Check registration status', delay: 150, dur: 700, hold: 300, travel: false },
+      { from: 'acsBackend', to: 'acsPage', label: 'Success confirmed', delay: 1100, dur: 750, hold: 350, travel: false }
+    ],
+    6: [
+      { from: 'acsPage', to: 'sdk', label: 'Close page · registration complete', delay: 200, dur: 950, hold: 400, travel: false },
+      { from: 'sdk', to: 'bank', label: 'Update card · passkey registered', delay: 1600, dur: 1050, hold: 450, travel: false }
+    ],
+    7: [
+      { from: 'merchant', to: 'acs', label: 'Request authentication URL', delay: 180, dur: 1100, hold: 400, travel: true },
+      { from: 'acs', to: 'network', label: 'Authenticate Using Passkey API', delay: 1900, dur: 1200, hold: 400, travel: true },
+      { from: 'network', to: 'acs', label: 'Mastercard authentication URL', delay: 3700, dur: 1050, hold: 400, travel: true },
+      { from: 'acs', to: 'merchant', label: 'Return ACS auth URL', delay: 5400, dur: 1000, hold: 450, travel: true }
+    ],
+    8: [
+      { from: 'merchant', to: 'acsPage', label: 'Open ACS authentication page', delay: 150, dur: 800, hold: 350, travel: true }
+    ],
+    9: [
+      { from: 'acsPage', to: 'network', label: 'Browser redirect to Mastercard auth', delay: 180, dur: 950, hold: 400, travel: true },
+      { from: 'merchant', to: 'network', label: 'Face ID challenge', delay: 1800, dur: 1000, hold: 450, travel: true },
+      { from: 'network', to: 'merchant', label: 'Device signed assertion', delay: 3100, dur: 850, hold: 350, travel: true }
+    ],
+    10: [
+      { from: 'network', to: 'acsBackend', label: 'S2S: Authentication result', delay: 180, dur: 1000, hold: 450, travel: true },
+      { from: 'network', to: 'acsBackend', label: 'Passkey verified', delay: 1500, dur: 650, hold: 300, travel: false }
+    ],
+    11: [
+      { from: 'acsPage', to: 'acsBackend', label: 'Poll: Check auth result', delay: 150, dur: 700, hold: 300, travel: true },
+      { from: 'acsBackend', to: 'acsPage', label: 'Authentication success', delay: 1050, dur: 750, hold: 350, travel: true }
+    ]
+  };
+
+  /* ============================================================
+     ELEMENTS
+     ============================================================ */
+
+  var elBankPhoneActor = document.getElementById('bankPhoneActor');
+  var elMerchantPhoneActor = document.getElementById('merchantPhoneActor');
+  var elSdkActor = document.getElementById('sdkActor');
+  var elAcsActor = document.getElementById('acsActor');
+  var elAcsPageActor = document.getElementById('acsPageActor');
+  var elAcsBackendActor = document.getElementById('acsBackendActor');
+  var elNetworkActor = document.getElementById('networkActor');
+
+  var elBankPhone = document.getElementById('bankPhone');
+  var elMerchantPhone = document.getElementById('merchantPhone');
+  var elSdkCard = document.getElementById('sdkCard');
+  var elAcsCard = document.getElementById('acsCard');
+  var elAcsPageCard = document.getElementById('acsPageCard');
+  var elAcsBackendCard = document.getElementById('acsBackendCard');
+  var elNetworkCard = document.getElementById('networkCard');
+  var bankViews = Array.prototype.slice.call(document.querySelectorAll('#bankPhone .p-state'));
+  var enrolBiometricTitle = document.getElementById('enrolBiometricTitle');
+  var enrolBiometricDetail = document.getElementById('enrolBiometricDetail');
+  var enrolKeyStatus = document.getElementById('enrolKeyStatus');
+  var mAuthTitle = document.getElementById('mAuthTitle');
+  var mAuthDetail = document.getElementById('mAuthDetail');
+  var mAuthBadge = document.getElementById('mAuthBadge');
+
+  var elPhaseChip = document.getElementById('phaseChip');
+  var elPhaseText = document.getElementById('phaseText');
+  var elCapTitle = document.getElementById('capTitle');
+  var elCapDesc = document.getElementById('capDesc');
+
+  var elPrev = document.getElementById('prevBtn');
+  var elPlay = document.getElementById('playBtn');
+  var elNext = document.getElementById('nextBtn');
+  var elReplay = document.getElementById('replayBtn');
+
+  var railItems = Array.prototype.slice.call(document.querySelectorAll('.rail-item'));
+  var railFills = railItems.map(function (el) { return el.querySelector('.rail-fill'); });
+
+  var invOwnership = document.getElementById('invOwnership');
+  var invSdk = document.getElementById('invSdk');
+  var invKeys = document.getElementById('invKeys');
+  var invAuthn = document.getElementById('invAuthn');
+
+  var packets = [
+    document.getElementById('packetA'),
+    document.getElementById('packetB'),
+    document.getElementById('packetC'),
+    document.getElementById('packetD')
+  ];
+  var activePackets = [];
+
+  var elPoster = document.getElementById('poster');
+  var elStart = document.getElementById('startBtn');
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+
+  var beat = 0;
+  var elapsed = 0;
+  var playing = false;
+  var started = false;
+  var lastTime = performance.now();
+  var currentMode = 'reg-select';
+
+  /* ============================================================
+     LAYOUT / ANCHORS
+     ============================================================ */
+
+  function applyLayout(modeName) {
+    currentMode = modeName;
+    var m = MODES[modeName];
+
+    [[elBankPhoneActor, m.bank],
+     [elMerchantPhoneActor, m.merchant],
+     [elSdkActor, m.sdk],
+     [elAcsActor, m.acs],
+     [elAcsPageActor, m.acsPage],
+     [elAcsBackendActor, m.acsBackend],
+     [elNetworkActor, m.network]
+    ].forEach(function (pair) {
+      var el = pair[0];
+      var v = pair[1];
+      el.style.transform = 'translate(' + v[0] + 'px,' + v[1] + 'px) translate(-50%,-50%) scale(' + v[2] + ')';
+      el.style.opacity = v[3];
+    });
+  }
+
+  function anchor(actorKey) {
+    var v = MODES[currentMode][actorKey];
+    return { x: v[0], y: v[1] };
+  }
+
+  function setMerchantPhoneState(state) {
+    elMerchantPhone.classList.remove('checkout', 'authenticating', 'authenticated');
+    elMerchantPhone.classList.add(state);
+  }
+
+  function setBankView(state) {
+    bankViews.forEach(function (view) {
+      var isActive = view.getAttribute('data-state') === state;
+      view.classList.toggle('on', isActive);
+      view.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+    });
+  }
+
+  function resetBiometricStates() {
+    elBankPhone.classList.remove('faceid-scanning', 'faceid-verified', 'key-created');
+    elMerchantPhone.classList.remove('auth-scanning', 'auth-verified');
+    enrolBiometricTitle.textContent = 'Verify on this device';
+    enrolBiometricDetail.textContent = 'Face ID, fingerprint or device PIN';
+    enrolKeyStatus.textContent = 'Biometric verification happens on the device. Your biometric data is not shared with Mastercard.';
+    enrolKeyStatus.classList.remove('key-created');
+    mAuthTitle.textContent = "Verify it's you";
+    mAuthDetail.textContent = 'Use Face ID, fingerprint or your device PIN.';
+    mAuthBadge.textContent = 'Biometric verification stays on this device';
+  }
+
+  /* ============================================================
+     PACKET RENDERING
+     ============================================================ */
+
+  function hidePackets() {
+    packets.forEach(function (el) {
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+    });
+    activePackets = [];
+  }
+
+  function preparePackets(n) {
+    hidePackets();
+    if (REDUCED) return;
+
+    var specs = PACKET_EVENTS[n] || [];
+    specs.forEach(function (spec, index) {
+      var el = packets[index];
+      var from = anchor(spec.from);
+      var to = anchor(spec.to);
+      el.classList.toggle('travel', !!spec.travel);
+      el.querySelector('.packet-label').textContent = spec.label;
+      el.style.transition = 'none';
+      el.style.transform = 'translate(' + from.x + 'px,' + from.y + 'px)';
+      el.style.opacity = '0';
+      activePackets.push({
+        el: el,
+        from: from,
+        to: to,
+        delay: spec.delay,
+        dur: spec.dur,
+        hold: spec.hold || 0
+      });
+    });
+  }
+
+  function updatePackets() {
+    activePackets.forEach(function (packet) {
+      var t = elapsed - packet.delay;
+      var visibleFor = packet.dur + packet.hold;
+      if (t < 0 || t > visibleFor) {
+        packet.el.style.opacity = '0';
+        return;
+      }
+
+      var rawProgress = Math.max(0, Math.min(1, t / packet.dur));
+      var progress = rawProgress * rawProgress * (3 - 2 * rawProgress);
+      var x = packet.from.x + (packet.to.x - packet.from.x) * progress;
+      var y = packet.from.y + (packet.to.y - packet.from.y) * progress;
+      var fadeIn = Math.min(1, t / 260);
+      var fadeOut = t <= packet.dur ? 1 : Math.min(1, (visibleFor - t) / 280);
+      packet.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      packet.el.style.opacity = String(Math.max(0, Math.min(fadeIn, fadeOut)));
+    });
+  }
+
+  /* ============================================================
+     RENDER
+     ============================================================ */
+
+  function applyBeat(n) {
+    var b = BEATS[n];
+
+    applyLayout(b.mode);
+
+    elPhaseText.textContent = b.phase === 'reg' ? 'Registration' : 'Authentication';
+    elPhaseChip.classList.toggle('auth', b.phase === 'auth');
+    world.classList.toggle('phase-auth', b.phase === 'auth');
+
+    elBankPhone.classList.remove('select', 'generating', 'registered', 'enrol-page-open', 'public-key-registered');
+    elBankPhone.classList.add(b.bankState);
+    setBankView(b.bankView || 'cards');
+
+    setMerchantPhoneState(b.phone);
+    resetBiometricStates();
+
+    elSdkCard.classList.toggle('out-of-scope', b.sdkOut);
+    elAcsCard.classList.toggle('active', b.acsActive);
+    elAcsPageCard.classList.toggle('active', b.acsPageActive);
+    elAcsBackendCard.classList.toggle('active', b.acsBackendActive);
+    elNetworkCard.classList.toggle('active', b.networkActive);
+    elNetworkCard.classList.toggle('has-key', b.networkKey);
+
+    elCapTitle.textContent = b.title;
+    elCapDesc.textContent = b.desc;
+
+    railItems.forEach(function (el, i) {
+      var sc = SCENES[i];
+      el.classList.toggle('active', i === b.scene);
+      el.classList.toggle('past', i < b.scene);
+      el.classList.toggle('auth', sc.phase === 'auth');
+    });
+
+    invOwnership.classList.toggle('stay', b.phase === 'reg');
+    invOwnership.classList.toggle('dim', b.phase === 'auth');
+    invSdk.classList.toggle('stay', b.phase === 'reg');
+    invSdk.classList.toggle('dim', b.phase === 'auth');
+    invKeys.classList.add('stay');
+    invKeys.classList.remove('dim');
+    invAuthn.classList.toggle('travel', b.phase === 'auth');
+    invAuthn.classList.toggle('dim', b.phase === 'reg');
+
+    elPrev.disabled = n === 0;
+    elNext.disabled = n === BEATS.length - 1;
+  }
+
+  function updateTimedEffects() {
+    /* Registration flow - beat 3: ACS page redirects to Mastercard enrolment, Face ID happens */
+    if (beat === 3) {
+      if (elapsed >= 500 && !elBankPhone.classList.contains(‘enrol-page-open’)) {
+        setBankView(‘enrol’);
+        elBankPhone.classList.add(‘enrol-page-open’);
+      }
+      if (elapsed >= 1200 && !elBankPhone.classList.contains(‘faceid-scanning’)) {
+        elBankPhone.classList.add(‘faceid-scanning’);
+        enrolBiometricTitle.textContent = ‘Face ID is scanning’;
+        enrolBiometricDetail.textContent = ‘Look at your device to verify it is you.’;
+        enrolKeyStatus.textContent = ‘Confirming your identity locally on this device…’;
+      }
+      if (elapsed >= 2000 && !elBankPhone.classList.contains(‘faceid-verified’)) {
+        elBankPhone.classList.remove(‘faceid-scanning’);
+        elBankPhone.classList.add(‘faceid-verified’);
+        enrolBiometricTitle.textContent = ‘Face ID verified’;
+        enrolBiometricDetail.textContent = ‘Cardholder verified on this device.’;
+        enrolKeyStatus.textContent = ‘Identity verified. Creating a secure passkey key pair on this device…’;
+      }
+      if (elapsed >= 2400 && !elBankPhone.classList.contains(‘key-created’)) {
+        elBankPhone.classList.add(‘key-created’);
+        enrolKeyStatus.textContent = ‘Key pair created. Registering the public key with Mastercard; the private key stays on this device.’;
+        enrolKeyStatus.classList.add(‘key-created’);
+      }
+      if (elapsed >= 3100 && elBankPhone.classList.contains(‘key-created’) && !elBankPhone.classList.contains(‘public-key-registered’)) {
+        elBankPhone.classList.add(‘public-key-registered’);
+        enrolKeyStatus.textContent = ‘Public key registered with Mastercard. The private key remains on this device.’;
+      }
+    }
+
+    /* Authentication flow - beat 9: ACS page redirects to Mastercard auth, Face ID happens */
+    if (beat === 9) {
+      if (elapsed >= 1600 && !elMerchantPhone.classList.contains(‘authenticating’)) {
+        setMerchantPhoneState(‘authenticating’);
+        elMerchantPhone.classList.add(‘auth-scanning’);
+        mAuthTitle.textContent = ‘Face ID is scanning’;
+        mAuthDetail.textContent = ‘Your device verifies you locally before using the passkey.’;
+        mAuthBadge.textContent = ‘Biometric data stays on this device’;
+      }
+      if (elapsed >= 2300 && !elMerchantPhone.classList.contains(‘auth-verified’)) {
+        elMerchantPhone.classList.remove(‘auth-scanning’);
+        elMerchantPhone.classList.add(‘auth-verified’);
+        mAuthTitle.textContent = ‘Face ID verified’;
+        mAuthDetail.textContent = ‘The device is signing Mastercard’s challenge with the passkey.’;
+        mAuthBadge.textContent = ‘Private key stays on this device’;
+      }
+    }
+
+    /* Authentication flow - beat 11: ACS page shows success */
+    if (beat === 11) {
+      if (elapsed >= 1500 && !elMerchantPhone.classList.contains(‘authenticated’)) {
+        setMerchantPhoneState(‘authenticated’);
+      }
+    }
+  }
+
+  /* ============================================================
+     PROGRESS
+     ============================================================ */
+
+  function updateProgress() {
+    for (var i = 0; i < SCENES.length; i++) {
+      var sc = SCENES[i];
+      var p = 0;
+
+      if (beat > sc.last) {
+        p = 1;
+      } else if (beat >= sc.first) {
+        var total = 0;
+        var done = 0;
+        for (var k = sc.first; k <= sc.last; k++) total += BEATS[k].dur;
+        for (var k2 = sc.first; k2 < beat; k2++) done += BEATS[k2].dur;
+        done += Math.min(elapsed, BEATS[beat].dur);
+        p = total ? done / total : 0;
+      }
+
+      railFills[i].style.width = (p * 100) + '%';
+    }
+  }
+
+  /* ============================================================
+     PLAYBACK
+     ============================================================ */
+
+  function setBeat(n, keepPlaying) {
+    n = Math.max(0, Math.min(BEATS.length - 1, n));
+    beat = n;
+    elapsed = 0;
+    applyBeat(n);
+    preparePackets(n);
+
+    if (keepPlaying === false) {
+      playing = false;
+      updatePlayButton();
+    }
+
+    updateProgress();
+    updatePackets();
+  }
+
+  function updatePlayButton() {
+    elPlay.classList.toggle('paused', !playing);
+    elPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+
+  function startFlow() {
+    if (started) return;
+    started = true;
+    playing = true;
+    lastTime = performance.now();
+    elPoster.classList.add('hidden');
+    updatePlayButton();
+  }
+
+  function tick(now) {
+    var dt = now - lastTime;
+    lastTime = now;
+
+    if (playing) {
+      elapsed += dt * PLAYBACK_RATE;
+      var dur = BEATS[beat].dur;
+
+      if (elapsed >= dur) {
+        if (beat < BEATS.length - 1) {
+          setBeat(beat + 1);
+        } else {
+          elapsed = dur;
+          playing = false;
+          updatePlayButton();
+        }
+      }
+    }
+
+    updateTimedEffects();
+    updatePackets();
+    updateProgress();
+    requestAnimationFrame(tick);
+  }
+
+  /* ============================================================
+     CONTROLS
+     ============================================================ */
+
+  function goScene(index) {
+    var sc = SCENES[index];
+    if (!sc) return;
+    if (!started) startFlow();
+    setBeat(sc.first, true);
+    lastTime = performance.now();
+    updatePlayButton();
+  }
+
+  function step(dir) {
+    if (!started) startFlow();
+
+    var b = BEATS[beat];
+    var target = b.scene + dir;
+    target = Math.max(0, Math.min(SCENES.length - 1, target));
+    if (target === b.scene) return;
+    goScene(target);
+  }
+
+  elPrev.addEventListener('click', function () { step(-1); });
+  elNext.addEventListener('click', function () { step(1); });
+
+  elPlay.addEventListener('click', function () {
+    if (!started) {
+      startFlow();
+      return;
+    }
+
+    if (playing) {
+      playing = false;
+    } else {
+      if (beat === BEATS.length - 1 && elapsed >= BEATS[beat].dur) {
+        setBeat(0, true);
+      }
+      playing = true;
+      lastTime = performance.now();
+    }
+    updatePlayButton();
+  });
+
+  elReplay.addEventListener('click', function () {
+    if (!started) {
+      started = true;
+      elPoster.classList.add('hidden');
+    }
+    setBeat(0, true);
+    playing = true;
+    lastTime = performance.now();
+    updatePlayButton();
+  });
+
+  elStart.addEventListener('click', startFlow);
+
+  railItems.forEach(function (el) {
+    el.addEventListener('click', function () {
+      goScene(Number(el.dataset.scene));
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      step(-1);
+    } else if (e.code === 'Space') {
+      e.preventDefault();
+      elPlay.click();
+    } else if (e.key === 'r' || e.key === 'R') {
+      elReplay.click();
+    }
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    lastTime = performance.now();
+  });
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+
+  applyLayout('reg-select');
+  setBeat(0, false);
+  updatePlayButton();
+
+  requestAnimationFrame(function () {
+    lastTime = performance.now();
+    requestAnimationFrame(tick);
+  });
+
+})();
+</script>
+</body>
+</html>
