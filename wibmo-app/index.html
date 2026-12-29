@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wibmo App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e1a1f;
+  --body:#26343c;
+  --muted:#5f6f79;
+  --line:#dfe7e9;
+  --paper:#fcfdfd;
+  --teal:#00a88a;
+  --teal-deep:#006b5a;
+  --teal-tint:#e6f6f2;
+  --blue:#2c5f8a;
+  --blue-tint:#eaf1f7;
+  --copper:#b26a2e;
+  --copper-tint:#fbf1e8;
+  --plum:#7a3f6b;
+  --plum-tint:#f5ecf2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--body);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:18px;
+  line-height:1.6;
+  font-weight:450;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 56px}
+
+/* COVER */
+.cover{
+  background:radial-gradient(140% 140% at 10% 0%,#0f3d37 0%,#0a2622 45%,#071a18 100%);
+  color:#fff;
+  padding:120px 0 96px;
+}
+.kicker{
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(0,168,138,.9);font-weight:700;margin-bottom:28px;
+}
+.cover h1{
+  font-size:clamp(48px,7vw,96px);line-height:.94;
+  letter-spacing:-.045em;font-weight:700;margin-bottom:28px;
+  max-width:11ch;color:#fff;
+}
+.cover-lead{
+  font-size:clamp(18px,2.1vw,23px);line-height:1.45;
+  color:rgba(255,255,255,.86);max-width:44ch;font-weight:450;
+}
+
+/* PARTS */
+.part{padding:72px 0;border-top:1px solid var(--line)}
+.part:first-of-type{border-top:0}
+.part[data-part="vision"]{--part:var(--teal);--part-deep:var(--teal-deep);--part-tint:var(--teal-tint)}
+.part[data-part="case"]{--part:var(--blue);--part-deep:var(--blue);--part-tint:var(--blue-tint)}
+.part[data-part="payment"]{--part:var(--copper);--part-deep:var(--copper);--part-tint:var(--copper-tint)}
+.part[data-part="build"]{--part:var(--plum);--part-deep:var(--plum);--part-tint:var(--plum-tint)}
+
+.part-head{margin-bottom:36px}
+.part-num{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:700;color:var(--part-deep);margin-bottom:10px;
+}
+.part-head h2{
+  font-size:clamp(26px,3vw,34px);line-height:1.15;
+  letter-spacing:-.02em;font-weight:650;color:var(--ink);
+  margin-bottom:10px;max-width:22ch;
+}
+.part-desc{
+  font-size:16px;line-height:1.55;color:var(--muted);max-width:60ch;
+}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{
+  display:block;
+  background:#fff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--part);
+  border-radius:0 0 12px 12px;
+  padding:26px 26px 24px;
+  transition:background .15s, border-color .15s;
+}
+.card:hover{background:var(--part-tint);border-color:var(--part)}
+.card .cn{
+  font-size:11px;letter-spacing:.14em;font-weight:700;
+  color:var(--part-deep);margin-bottom:12px;
+}
+.card h3{
+  font-size:18px;font-weight:650;line-height:1.35;
+  letter-spacing:-.01em;margin-bottom:8px;color:var(--ink);
+}
+.card p{font-size:15px;line-height:1.55;color:var(--muted)}
+
+/* PREVIEWS — Today / With the app / Gain */
+.previews{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-bottom:20px;
+}
+.preview{
+  background:#fff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--part);
+  border-radius:0 0 12px 12px;
+  padding:22px 22px 20px;
+}
+.pv-title{
+  font-size:15px;font-weight:650;letter-spacing:-.01em;
+  color:var(--ink);margin-bottom:16px;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+}
+.pv-rows{display:flex;flex-direction:column;gap:14px}
+.pv-row{display:flex;flex-direction:column;gap:3px}
+.pv-label{font-size:10px;letter-spacing:.14em;font-weight:700}
+.pv-text{font-size:14px;line-height:1.5;color:var(--body)}
+.pv-today .pv-label{color:var(--muted)}
+.pv-today .pv-text{color:var(--muted)}
+.pv-with .pv-label{color:var(--ink)}
+.pv-with .pv-text{color:var(--body)}
+.pv-gain .pv-label{color:var(--part-deep)}
+.pv-gain .pv-text{color:var(--part-deep);font-weight:600}
+
+/* MORE LINK */
+.more{margin-top:14px;font-size:15px}
+.more a{
+  color:var(--part-deep);font-weight:600;
+  border-bottom:1px solid var(--part);padding-bottom:2px;
+}
+.more a:hover{border-bottom-width:2px}
+
+@media (max-width:900px){
+  .wrap{padding:0 32px}
+  .cards,.cards.three,.previews{grid-template-columns:1fr}
+  .part{padding:56px 0}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .cover{padding:80px 0 64px}
+  .card{padding:22px 20px}
+  .preview{padding:20px 18px}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="kicker">Wibmo App · December 2026</div>
+    <h1>Wibmo App</h1>
+    <p class="cover-lead">One app for every card, every bank, every card control. Every payment authenticated with one fingerprint. The card number never leaves the phone.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- PART ONE: VISION -->
+    <section class="part" data-part="vision">
+      <div class="part-head">
+        <div class="part-num">Part One</div>
+        <h2>The customer's app</h2>
+        <p class="part-desc">What changes for the person holding the phone.</p>
+      </div>
+
+      <div class="cards three">
+        <a class="card" href="01-vision.html">
+          <div class="cn">01</div>
+          <h3>Every card, one place</h3>
+          <p>All cards from all banks. New cards and upgrades appear in the app when issued.</p>
+        </a>
+        <a class="card" href="01-vision.html">
+          <div class="cn">02</div>
+          <h3>One biometric, every approval</h3>
+          <p>Card payment, bank transfer, enterprise login. Same device, same fingerprint.</p>
+        </a>
+        <a class="card" href="01-vision.html">
+          <div class="cn">03</div>
+          <h3>Every control, one screen</h3>
+          <p>Freeze, limits, international usage. Every card control, in one place.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- PART TWO: THE CASE -->
+    <section class="part" data-part="case">
+      <div class="part-head">
+        <div class="part-num">Part Two</div>
+        <h2>What the bank gains</h2>
+        <p class="part-desc">Six cost lines the app removes from the bank's card business. Three of them below.</p>
+      </div>
+
+      <div class="previews">
+
+        <div class="preview">
+          <div class="pv-title">Card Activation</div>
+          <div class="pv-rows">
+            <div class="pv-row pv-today"><span class="pv-label">TODAY</span><span class="pv-text">25 to 40 percent of new cards never activate within 30 days.</span></div>
+            <div class="pv-row pv-with"><span class="pv-label">WITH THE APP</span><span class="pv-text">The card appears at issuance. One biometric activates it.</span></div>
+            <div class="pv-row pv-gain"><span class="pv-label">GAIN</span><span class="pv-text">The acquisition cost starts earning.</span></div>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="pv-title">SMS OTP Cost</div>
+          <div class="pv-rows">
+            <div class="pv-row pv-today"><span class="pv-label">TODAY</span><span class="pv-text">The bank pays for an SMS on every authentication.</span></div>
+            <div class="pv-row pv-with"><span class="pv-label">WITH THE APP</span><span class="pv-text">Device-bound authentication. No SMS sent.</span></div>
+            <div class="pv-row pv-gain"><span class="pv-label">GAIN</span><span class="pv-text">The cost per authentication falls.</span></div>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="pv-title">Card Controls</div>
+          <div class="pv-rows">
+            <div class="pv-row pv-today"><span class="pv-label">TODAY</span><span class="pv-text">One bank app per card. Four cards, four apps.</span></div>
+            <div class="pv-row pv-with"><span class="pv-label">WITH THE APP</span><span class="pv-text">All controls in one place. The bank's APIs do the work.</span></div>
+            <div class="pv-row pv-gain"><span class="pv-label">GAIN</span><span class="pv-text">The bank stops building the controls screen.</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="more">
+        <a href="02-case.html">The full case: all six cost lines, the numbers, and why only Wibmo holds the five capabilities &rarr;</a>
+      </div>
+    </section>
+
+    <!-- PART THREE: PAYMENT -->
+    <section class="part" data-part="payment">
+      <div class="part-head">
+        <div class="part-num">Part Three</div>
+        <h2>Wibmo Pay</h2>
+        <p class="part-desc">How a payment works when the card number never leaves the device.</p>
+      </div>
+
+      <div class="cards three">
+        <a class="card" href="03-payment.html">
+          <div class="cn">01</div>
+          <h3>The merchant does not choose the card</h3>
+          <p>The transaction arrives without a card. The app compares the cards the customer holds.</p>
+        </a>
+        <a class="card" href="03-payment.html">
+          <div class="cn">02</div>
+          <h3>Works at any merchant</h3>
+          <p>The device token is not tied to one merchant. It works anywhere tokenised credentials are accepted.</p>
+        </a>
+        <a class="card" href="03-payment.html">
+          <div class="cn">03</div>
+          <h3>One approval completes the payment</h3>
+          <p>The customer sees the amount, the merchant, the card and the benefit. One fingerprint confirms.</p>
+        </a>
+      </div>
+
+      <div class="more">
+        <a href="03-payment.html">The payment chapter: Wibmo Pay, plus what the payment aggregator and merchant gain &rarr;</a>
+      </div>
+    </section>
+
+    <!-- PART FOUR: BUILD -->
+    <section class="part" data-part="build">
+      <div class="part-head">
+        <div class="part-num">Part Four</div>
+        <h2>What happens next</h2>
+        <p class="part-desc">The regulatory shift, the pilot, and what follows cards.</p>
+      </div>
+
+      <div class="cards three">
+        <a class="card" href="04-build.html">
+          <div class="cn">01</div>
+          <h3>Why now</h3>
+          <p>RBI permitted device-bound authentication. Tokens reached national scale. Networks certified passkeys.</p>
+        </a>
+        <a class="card" href="04-build.html">
+          <div class="cn">02</div>
+          <h3>What we pilot</h3>
+          <p>One bank. One payment aggregator. One customer who comes back.</p>
+        </a>
+        <a class="card" href="04-build.html">
+          <div class="cn">03</div>
+          <h3>After cards</h3>
+          <p>Loans, insurance payouts, SIM replacements, enterprise login. Same token, same device.</p>
+        </a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+</body>
+</html>

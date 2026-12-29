@@ -1,0 +1,100 @@
+# What we have missed
+
+Stepping back from the six cost lines and looking at the whole page as a bank CFO, CTO or Chief Cards Officer would read it. There are gaps in framing and gaps in facts. Let me separate the two.
+
+---
+
+## The biggest miss: the P&L of one card
+
+We built the page to argue "six cost lines reduced" without ever showing what a card's P&L looks like. Every figure on the page — ₹29 to ₹73 crore per 10 million messages, 25 to 40 percent unactivated, DSA ₹2,800 to ₹4,000 — is abstract without this frame.
+
+Here is the arithmetic the page should open with, because it makes every subsequent number meaningful.
+
+| Line | Amount | Source |
+|---|---|---|
+| Annual spend per active card | ~₹2.32 lakh | ₹19,334/month × 12 |
+| Issuer interchange, 1.4 to 1.6 percent | ₹3,250 to ₹3,700 | Industry MDR split |
+| Acquisition cost, one card | ₹2,000 to ₹3,000 | Mint |
+| DSA cost, one activated card | ₹2,800 to ₹4,000 | Akiko NSE filing |
+| Year 1 P&L | Break-even at best, negative for most | ₹3,250 minus ₹2,800 |
+| Year 2 onward | Positive | ₹3,250 to ₹3,700 |
+| If the card never activates | Entire acquisition cost sunk | ₹2,000 to ₹4,000 lost |
+
+Every cost line in Section 1 now has context. The bank is not saving ₹29 to ₹73 crore because it feels nice. It is saving because every inactive card is a hole in the year 1 P&L that the bank has already filled with money. This frame should be Section 1, before the six cost lines.
+
+---
+
+## Ten insights missing from the page
+
+**1. The card is a door, not just a card.**
+A dormant card is not only a sunk acquisition cost. It is a lost customer relationship. An activated card customer has 5 to 15 times the lifetime value of a dormant one, because they become candidates for personal loans, auto loans, insurance, fixed deposits and revolving credit. The ₹2,000 to ₹4,000 acquisition cost is the entry ticket. The lifetime value is the prize. When we say "acquisition cost starts earning," we mean ₹3,250 in interchange. We should also mean the ₹15,000 to ₹30,000 annual banking relationship that the card opens the door to. The current page misses this entirely.
+
+**2. Which card gets saved at the merchant is a silent lever.**
+We have been focused on which card gets chosen at checkout. There is a second lever: which card gets saved by the merchant for future transactions. When a customer uses Wibmo App at merchant Y, the merchant may save that card. The customer's next visit to merchant Y has that card pre-filled. Over twelve months, the card that gets saved most often becomes the customer's default at that merchant. Wibmo App decides which card to show as best. The bank whose card is often best wins the save. This compounding effect is not on the page at all.
+
+**3. CRED is the counter-move we have not named.**
+Every CRED bill payment is a moment where the CRED brand is visible, the bank brand hidden. Every CRED notification is CRED top of mind. CRED's revenue is fees, ads and commerce the bank cannot capture. Wibmo App is the bank's counter: the bank's brand is visible at every transaction, the bank sees every card action, the customer relationship is not owned by a third party. This is the defensive argument the bank's Chief Cards Officer will make internally when justifying the spend. It should be on the page.
+
+**4. Chargeback economics, not just support cost.**
+Every OTP failure is a potential dispute. Every dispute costs the bank a customer service call (₹50 to ₹90), a network chargeback fee (₹200 to ₹500) and 30 to 60 minutes of analyst time. The current page says "more completed transactions on cards already issued." It should also say "fewer disputes, fewer chargeback fees." The gain is not just the recovered interchange. It is the avoided dispute cost.
+
+**5. Co-brand card reactivation at zero acquisition cost.**
+India has 100+ co-brand card programmes. Co-brand cards have higher dormant rates than general cards, often 30 to 40 percent. For a bank with 10 lakh co-brand cards, 3 to 4 lakh are dormant. Reactivating 30 percent of those through Wibmo App is 90,000 to 1.2 lakh reactivated cards at zero incremental acquisition cost. At ₹3,250 annual interchange per card, that is ₹29 to ₹39 crore per year for the bank. This is a specific, quantifiable, named opportunity. Not on the page.
+
+**6. Smaller banks get equal footing.**
+HDFC, ICICI, SBI and Axis can build card management into their own apps. IDFC First, Federal, Yes, RBL, AU Small Finance cannot, or cannot well. Wibmo App gives smaller banks the same card experience as the large banks. For smaller banks, this is a bigger commercial decision than for large banks. It also changes the sales pitch: the smaller banks are the ones who will say yes first, because they have the most to gain from a shared channel.
+
+**7. Data localisation is a differentiator, not a footnote.**
+Foreign IAM providers (Okta, Ping, Entra) present RBI data localisation concerns and RBI IT outsourcing (2023) compliance burden. Wibmo is India-based, already an approved bank vendor, already under the bank's vendor governance. Adding Wibmo App to the vendor stack is incremental governance on an approved vendor, not new vendor risk. For a bank's risk and compliance team, this is critical. It is not on the page.
+
+**8. Transaction context is a fraud signal the bank does not have today.**
+Wibmo App sees which merchant, which category, which amount, which time. The bank's fraud model sees transaction data through 3DS only. Merchant category is a strong fraud signal (high-value electronics purchase by a customer who shops in grocery). Wibmo App's context becomes an additional fraud detection asset. This is not just a fraud loss reduction claim — it is a specific new data asset.
+
+**9. The cost of not moving goes up over time.**
+RBI has signaled the direction: SMS OTP is being deprecated as the primary factor. Banks that delay pay SMS OTP now and pay more later when the direction is enforced. Wibmo App is a hedge against a cost that is going up. First movers save; laggards pay more. Not on the page.
+
+**10. Distribution as a moat.**
+Once the customer has four cards in Wibmo App, switching cost is high. The app becomes a moat for the banks that onboard first. The bank whose card is in the customer's daily channel wins the recurring moment. The bank that is not in Wibmo App is invisible at every transaction. This is the strategic argument for moving first, not waiting to see what other banks do.
+
+---
+
+## What to add, and where
+
+**Add as Section 1, before the six cost lines.**
+A new section titled "The P&L of one card" with the table above. This gives the reader the numbers first, so the six cost lines read as compounding improvements to specific P&L lines rather than a list of abstract savings.
+
+**Revise "Beyond the six cost lines" to six gains instead of four.**
+Current four: real estate, time to market, fraud reduction, data insights.
+Add two: door to full banking relationship (LTV expansion), which-card-gets-saved lever.
+This section becomes "Six gains the bank does not capture today," matching the six cost lines on the other side. Symmetric.
+
+**Add defensive framing as a short section after "What Wibmo holds."**
+Title: "The bank's counter-move against third-party card apps."
+This is where the CRED argument goes. It reframes Wibmo App as defensive strategy, not just cost optimisation. Banks making the decision are worried about fintechs eating their card business. This tells them Wibmo App is the answer.
+
+**Add chargeback savings as a line inside the "Authentication failure" cost line.**
+The table row already says "More completed transactions." Add "Fewer disputes, fewer chargeback fees." One extra phrase, real economic impact.
+
+**Add data localisation as a line in the "Why Wibmo holds" section.**
+Currently lists six capabilities. Add a seventh: "India-based, already under bank vendor governance." Or add as a callout after the capabilities table.
+
+**Add co-brand reactivation and small bank equal footing as one card each in "Beyond" section.**
+Co-brand reactivation is quantified. Small bank equal footing is strategic. Both fit as additional gains.
+
+---
+
+## What to skip
+
+- Corporate card programmes. Real but a different buyer (finance team, not card team). Belongs in Part Four, not Part Two.
+- Prepaid, gift and forex cards. Small segment, distracts from the main story.
+- Branding questions (whether the customer sees Wibmo or the bank). Interesting but a design decision, not a bank gain.
+- The "what if Wibmo App becomes a competitor to the bank" question. Philosophically important but the reader will ask it themselves and we have answered it in Part Three.
+- Detailed compliance narrative (RBI IT outsourcing 2023, DPDP Act). Right direction but too much for Part Two. Fits in a compliance section or a risk register.
+
+---
+
+## Two questions before I draft
+
+**One.** The P&L of one card table — do you want the exact rupee ranges shown, or should the page state "Year 1 is negative or break-even for most cards" and let the range sit in a footnote? The table is powerful but every figure needs a citation, which means more sources.
+
+**Two.** The six gains (current four plus LTV expansion and which-card-gets-saved) — is six the right number, or would you rather have four tightly named gains and skip the second-tier ones? Six matches the six cost lines symmetrically, which reads better. But it does add scroll weight.

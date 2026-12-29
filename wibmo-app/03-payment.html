@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Wibmo Pay — Wibmo App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body data-part="payment">
+
+<div class="backbar">
+  <div class="wrap">
+    <a href="index.html">&larr; Wibmo App</a>
+  </div>
+</div>
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="part-tag">Part Three</div>
+    <h1>Wibmo Pay</h1>
+    <p class="page-lead">How a payment works when the card number never leaves the phone. And what the payment aggregator and the merchant gain from it.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="section">
+      <div class="section-label">How a payment works</div>
+      <h2>Five steps, eight seconds.</h2>
+
+      <ol class="steps">
+        <li>
+          <strong>Customer reaches checkout</strong>
+          <p>The merchant app or website shows the Wibmo Pay option alongside UPI, cards and wallets.</p>
+        </li>
+        <li>
+          <strong>The merchant app hands off the context</strong>
+          <p>Amount, merchant name, merchant category and currency are passed through a link. No card is chosen yet.</p>
+        </li>
+        <li>
+          <strong>The Wibmo App opens and looks at every card</strong>
+          <p>For each eligible card, the app fetches live limits, controls, offers and reward value. The response comes back in under 500 milliseconds.</p>
+        </li>
+        <li>
+          <strong>The customer sees the best card</strong>
+          <p>The app compares the net benefit per card and shows the customer the recommendation with the actual saving.</p>
+        </li>
+        <li>
+          <strong>One fingerprint approves</strong>
+          <p>The device token is sent. The merchant and the network see a token, not a card number.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <div class="section-label">The two mechanics</div>
+      <h2>Device tokenisation, and a request that does not choose the card.</h2>
+
+      <div class="cards">
+        <div class="card">
+          <div class="cn">01</div>
+          <h3>Device tokenisation</h3>
+          <p>A token is created for the card on the device. It is not tied to one merchant. It works at any merchant that accepts tokenised credentials. The issuer-led card-on-file tokenisation that RBI permits asks the cardholder to select merchants from a list. A device token does not need that list.</p>
+        </div>
+        <div class="card">
+          <div class="cn">02</div>
+          <h3>The request does not choose the card</h3>
+          <p>The payment request carries the transaction. The app chooses which card to present, after the customer sees the amount and the merchant. The issuer app knows only its own card, so it cannot compare. The Wibmo App sees every card the customer holds, so it can.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">What the payment aggregator gains</div>
+      <h2>Integration once, benefit every merchant.</h2>
+
+      <div class="previews">
+        <div class="preview">
+          <div class="pv-title">Conversion</div>
+          <div class="pv-rows">
+            <div class="pv-row pv-today"><span class="pv-label">TODAY</span><span class="pv-text">OTP-based checkout fails for 5 to 10 percent of transactions at the authentication step.</span></div>
+            <div class="pv-row pv-with"><span class="pv-label">WITH WIBMO PAY</span><span class="pv-text">Biometric authentication succeeds at 95 percent. No SMS to delay.</span></div>
+            <div class="pv-row pv-gain"><span class="pv-label">GAIN</span><span class="pv-text">More completed transactions on the same merchant base.</span></div>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="pv-title">Integration</div>
+          <div class="pv-rows">
+            <div class="pv-row pv-today"><span class="pv-label">TODAY</span><span class="pv-text">Card selection and authentication are built per merchant or per flow.</span></div>
+            <div class="pv-row pv-with"><span class="pv-label">WITH WIBMO PAY</span><span class="pv-text">The aggregator integrates Wibmo Pay once. Every merchant on the platform gets it.</span></div>
+            <div class="pv-row pv-gain"><span class="pv-label">GAIN</span><span class="pv-text">One integration, entire merchant base.</span></div>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="pv-title">Support Cost</div>
+          <div class="pv-rows">
+            <div class="pv-row pv-today"><span class="pv-label">TODAY</span><span class="pv-text">Failed OTPs create support tickets for the aggregator and the merchant.</span></div>
+            <div class="pv-row pv-with"><span class="pv-label">WITH WIBMO PAY</span><span class="pv-text">The customer approves on the device. Fewer failures, fewer tickets.</span></div>
+            <div class="pv-row pv-gain"><span class="pv-label">GAIN</span><span class="pv-text">Lower failure handling cost on both sides.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">What the merchant gains</div>
+      <h2>No integration, no hardware, no cost.</h2>
+
+      <div class="cards">
+        <div class="card">
+          <div class="cn">01</div>
+          <h3>Zero integration effort</h3>
+          <p>The payment aggregator handles the Wibmo Pay integration. The merchant adds nothing. No NFC terminal, no new checkout flow, no code change on the merchant side.</p>
+        </div>
+        <div class="card">
+          <div class="cn">02</div>
+          <h3>Conversion gain at no cost</h3>
+          <p>The merchant sees the conversion improvement that comes from the aggregator's checkout. Faster authentication, fewer failures, more completed orders.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="label">What the customer sees at checkout</span>
+        <p><strong>HDFC Regalia:</strong> Save &#8377;500. 10 percent discount, max &#8377;500, on this merchant.</p>
+        <p><strong>SBI Cashback:</strong> Earn &#8377;100 cashback. 1 percent on &#8377;10,000.</p>
+        <p><strong>ICICI Coral:</strong> 80 reward points. Estimated value &#8377;20.</p>
+        <p><strong>Recommended:</strong> HDFC Regalia. Tap to approve.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Why Wibmo Pay works</div>
+      <h2>The token is not tied to one merchant.</h2>
+
+      <p style="max-width:64ch;margin-bottom:18px">RBI's issuer-led card-on-file tokenisation requires the cardholder to select merchants from a list provided by the issuer. That model works when the customer is on the issuer's app, looking at the issuer's card. It does not work for a channel that sees every card from every bank.</p>
+
+      <p style="max-width:64ch">A device token is created on the phone and is not bound to any single merchant. It is accepted wherever tokenised credentials are accepted. That is what makes the shared channel possible: the customer's device can hold tokens from multiple issuers and present any of them at any merchant.</p>
+    </section>
+
+    <nav class="pager">
+      <a href="02-case.html">
+        <span class="pn">&larr; Previous</span>
+        <span class="pt">Part Two · What the bank gains</span>
+      </a>
+      <a class="next" href="04-build.html">
+        <span class="pn">Next &rarr;</span>
+        <span class="pt">Part Four · What happens next</span>
+      </a>
+    </nav>
+
+  </div>
+</main>
+
+</body>
+</html>
