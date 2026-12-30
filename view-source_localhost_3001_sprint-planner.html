@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jan 2027 Sprint Planner</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  background: #1a1d23;
+  color: #e4e6eb;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.header {
+  background: #242830;
+  border-bottom: 2px solid #3a3f4b;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+}
+.header h1 {
+  font-size: 20px;
+  font-weight: 500;
+  color: #e4e6eb;
+}
+.save-indicator {
+  color: #57d9a3;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s;
+  margin-right: 12px;
+}
+.save-indicator.show { opacity: 1; }
+
+.stats {
+  background: #242830;
+  border-bottom: 1px solid #3a3f4b;
+  padding: 12px 24px;
+  display: flex;
+  gap: 40px;
+  position: sticky;
+  top: 56px;
+  z-index: 99;
+}
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.stat-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #e4e6eb;
+}
+.stat-label {
+  font-size: 11px;
+  color: #9ba1b0;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.tabs {
+  background: #242830;
+  border-bottom: 2px solid #3a3f4b;
+  display: flex;
+  padding: 0 24px;
+  position: sticky;
+  top: 100px;
+  z-index: 98;
+}
+.tab {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: #9ba1b0;
+  margin-bottom: -2px;
+}
+.tab.active {
+  color: #579dff;
+  border-bottom-color: #579dff;
+}
+.tab:hover {
+  color: #e4e6eb;
+}
+
+.section-header {
+  background: #242830;
+  border-bottom: 1px solid #3a3f4b;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 146px;
+  z-index: 97;
+}
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e4e6eb;
+}
+.btn {
+  background: #579dff;
+  color: #1a1d23;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.1s;
+}
+.btn:hover { background: #85b8ff; }
+.btn:active { background: #388bff; }
+
+.controls {
+  background: #1a1d23;
+  padding: 12px 24px;
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #3a3f4b;
+  position: sticky;
+  top: 186px;
+  z-index: 96;
+}
+.search {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #3a3f4b;
+  border-radius: 3px;
+  font-size: 14px;
+  background: #242830;
+  color: #e4e6eb;
+  transition: all 0.1s;
+}
+.search:focus {
+  outline: none;
+  background: #2c3139;
+  border-color: #579dff;
+}
+.search::placeholder {
+  color: #9ba1b0;
+}
+.filter {
+  padding: 8px 12px;
+  border: 2px solid #3a3f4b;
+  border-radius: 3px;
+  font-size: 14px;
+  min-width: 140px;
+  background: #242830;
+  color: #e4e6eb;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1a1d23;
+}
+thead {
+  background: #242830;
+  position: sticky;
+  top: 240px;
+  z-index: 95;
+}
+th {
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #9ba1b0;
+  border-bottom: 2px solid #3a3f4b;
+}
+td {
+  padding: 12px;
+  border-bottom: 1px solid #2c3139;
+  font-size: 14px;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 400px;
+}
+
+.row {
+  cursor: move;
+  transition: background 0.1s;
+}
+.row:hover { background: #242830; }
+.row.dragging { opacity: 0.5; }
+.row.child td:first-child { padding-left: 50px; }
+.row.overdue { background: #3d1f1f; }
+.row.blocked { background: #3d2f1f; }
+.row.critical { border-left: 3px solid #f87462; }
+
+.order-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #242830;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ba1b0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.chip:hover {
+  filter: brightness(1.15);
+}
+
+/* Status colors - Dark mode WCAG AA compliant */
+.chip.status-not-picked {
+  background: #44546f;
+  color: #e4e6eb;
+}
+.chip.status-blocked {
+  background: #ff991f;
+  color: #1a1d23;
+  font-weight: 600;
+}
+.chip.status-in-progress {
+  background: #579dff;
+  color: #1a1d23;
+  font-weight: 600;
+}
+.chip.status-on-hold {
+  background: #8590a2;
+  color: #1a1d23;
+  font-weight: 600;
+}
+.chip.status-done {
+  background: #4bce97;
+  color: #1a1d23;
+  font-weight: 600;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background: #2c3139;
+  border: 1px solid #3a3f4b;
+  border-radius: 3px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5), 0 0 1px rgba(0,0,0,0.6);
+  min-width: 160px;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 1000;
+  padding: 4px 0;
+}
+.dropdown.open .dropdown-menu { display: block; }
+.dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #e4e6eb;
+}
+.dropdown-item:hover {
+  background: #3a3f4b;
+}
+
+.expand-btn {
+  background: #3a3f4b;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  margin-right: 8px;
+  color: #9ba1b0;
+  font-weight: 600;
+}
+.expand-btn:hover {
+  background: #44546f;
+}
+.expand-btn.expanded {
+  background: #579dff;
+  color: #1a1d23;
+  font-weight: 700;
+}
+
+.action-btn {
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  margin-left: 4px;
+  font-weight: 600;
+  transition: all 0.1s;
+}
+.action-btn.add {
+  background: #4bce97;
+  color: #1a1d23;
+}
+.action-btn.add:hover {
+  background: #7ee2b8;
+}
+.action-btn.delete {
+  background: #f87462;
+  color: #1a1d23;
+}
+.action-btn.delete:hover {
+  background: #fd9891;
+}
+
+input[type="text"], input[type="date"], textarea, select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 2px solid #3a3f4b;
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #242830;
+  color: #e4e6eb;
+  transition: all 0.1s;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+input[type="text"]:focus, input[type="date"]:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #579dff;
+  background: #2c3139;
+}
+input[type="text"]::placeholder, textarea::placeholder {
+  color: #9ba1b0;
+}
+textarea {
+  min-height: 50px;
+  resize: vertical;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+select {
+  cursor: pointer;
+}
+select option {
+  background: #242830;
+  color: #e4e6eb;
+}
+
+.jira-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  background: #2c3f5a;
+  color: #85b8ff;
+  text-decoration: none;
+  font-size: 11px;
+  border-radius: 3px;
+  margin-right: 4px;
+  font-weight: 600;
+}
+.jira-link:hover {
+  background: #3a5272;
+  text-decoration: underline;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+  <h1>Jan 2027 Sprint Planner</h1>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span class="save-indicator" id="saveIndicator">✓ Saved</span>
+    <button class="btn" onclick="resetData()" style="background:#f87462;">Reset Data</button>
+    <button class="btn" onclick="exportJSON()">Export</button>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <span class="stat-value" id="statTotal">0</span>
+    <span class="stat-label">Total</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value" id="statBlocked" style="color:#ff991f;">0</span>
+    <span class="stat-label">Blocked</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value" id="statOverdue" style="color:#f87462;">0</span>
+    <span class="stat-label">Overdue</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value" id="statInProgress" style="color:#579dff;">0</span>
+    <span class="stat-label">In Progress</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value" id="statDone" style="color:#4bce97;">0</span>
+    <span class="stat-label">Done</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="sprint">Sprint Items</div>
+  <div class="tab" data-tab="banks">Banks & Onboarding</div>
+</div>
+
+<div id="sprintTab">
+  <div class="section-header">
+    <div class="section-title">Sprint Items</div>
+    <button class="btn" onclick="addRow()">+ Add Item</button>
+  </div>
+
+  <div class="controls">
+    <input type="text" class="search" id="searchBox" placeholder="Search items..." onkeyup="applyFilters()">
+    <select class="filter" id="filterProduct" onchange="applyFilters()">
+      <option value="">All Products</option>
+      <option value="Issuer MFA">Issuer MFA</option>
+      <option value="FlashPay">FlashPay</option>
+      <option value="Both">Both</option>
+    </select>
+    <select class="filter" id="filterStatus" onchange="applyFilters()">
+      <option value="">All Status</option>
+      <option value="Not Picked">Not Picked</option>
+      <option value="Blocked">Blocked</option>
+      <option value="In Progress">In Progress</option>
+      <option value="On Hold">On Hold</option>
+      <option value="Done">Done</option>
+    </select>
+    <select class="filter" id="filterSprint" onchange="applyFilters()">
+      <option value="">All Sprints</option>
+      <option value="Sprint 1">Sprint 1</option>
+      <option value="Sprint 2">Sprint 2</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:40px;">#</th>
+        <th style="width:300px;">Item</th>
+        <th style="width:100px;">Product</th>
+        <th style="width:120px;">Status</th>
+        <th style="width:120px;">Owner</th>
+        <th style="width:140px;">JIRA</th>
+        <th style="width:80px;">Sprint</th>
+        <th style="width:100px;">Target</th>
+        <th>Comments / Blocker</th>
+        <th style="width:100px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody id="sprintTableBody"></tbody>
+  </table>
+</div>
+
+<div id="banksTab" class="hidden">
+  <div class="section-header">
+    <div class="section-title">Banks & Onboarding</div>
+    <button class="btn" onclick="addBank()">+ Add Bank</button>
+  </div>
+
+  <div class="controls">
+    <input type="text" class="search" id="searchBanks" placeholder="Search banks..." onkeyup="filterBanks()">
+    <select class="filter" id="filterBankProduct" onchange="filterBanks()">
+      <option value="">All Products</option>
+      <option value="FlashPay">FlashPay</option>
+      <option value="Issuer MFA">Issuer MFA</option>
+      <option value="Both">Both</option>
+    </select>
+    <select class="filter" id="filterStage" onchange="filterBanks()">
+      <option value="">All Stages</option>
+      <option value="Integration">Integration</option>
+      <option value="UAT">UAT</option>
+      <option value="Prod">Prod</option>
+      <option value="Blocked">Blocked</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:200px;">Bank / Merchant</th>
+        <th style="width:100px;">Product</th>
+        <th style="width:100px;">Stage</th>
+        <th style="width:120px;">Owner</th>
+        <th style="width:100px;">Go-Live</th>
+        <th>Notes</th>
+        <th style="width:80px;">Actions</th>
+      </tr>
+    </thead>
+    <tbody id="banksTableBody"></tbody>
+  </table>
+</div>
+
+</div>
+
+<script>
+const USERS = ['Dev Team', 'Sourav', 'Shah Faizal', 'Lilesh', 'Riti', 'QA Team', 'Deevanshu', 'Abhishek', 'Rajvinder', 'Nagraj', 'Infra Team', 'SDK Team', 'PayU Team', 'Anand', 'Shubham'];
+const PRODUCTS = ['Issuer MFA', 'FlashPay', 'Both'];
+const STATUSES = ['Not Picked', 'Blocked', 'In Progress', 'On Hold', 'Done'];
+
+let sprintData = [
+  {
+    id: 1, order: 1, item: "SNA Phase 1 - Dev to UAT", product: "Issuer MFA", status: "In Progress", owner: "Dev Team",
+    jira: "TDY-5088", sprint: "Sprint 1", targetDate: "2027-01-15",
+    comments: "Dev testing → QA → UAT tested by Sprint 1 end. Backend integration pending with Sourav team.", critical: true,
+    children: [
+      { id: 1001, item: "Dev Testing Complete", status: "In Progress", owner: "Lilesh", targetDate: "2027-01-07", comments: "In progress on dev branch" },
+      { id: 1002, item: "QA Release", status: "Not Picked", owner: "QA Team", targetDate: "2027-01-10", comments: "Waiting for dev sign-off" },
+      { id: 1003, item: "UAT Environment Setup", status: "Not Picked", owner: "Abhishek", targetDate: "2027-01-13", comments: "Need infra access" }
+    ]
+  },
+  {
+    id: 2, order: 2, item: "Al Masraf Bank - Enterprise MFA Integration", product: "Issuer MFA", status: "Blocked", owner: "Shah Faizal",
+    jira: "TDY-4898,TDY-5077,TDY-5084,TDY-5085", sprint: "Sprint 1", targetDate: "2027-01-25",
+    comments: "BLOCKED: Waiting for backend estimates from Sourav. UAT date commitment needed from bank. Email thread with Dinesh K N active.", critical: true,
+    children: [
+      { id: 2001, item: "iOS Headless SDK Development", status: "In Progress", owner: "Rajvinder", targetDate: "2027-01-20", comments: "60% complete, API integration pending" },
+      { id: 2002, item: "UAT Environment Setup", status: "Not Picked", owner: "Abhishek", targetDate: "2027-01-18", comments: "Waiting for bank VPN access" },
+      { id: 2003, item: "Backend Decoupling from ACS", status: "Not Picked", owner: "Sourav", targetDate: "2027-01-22", comments: "Effort estimation in progress" }
+    ]
+  },
+  {
+    id: 3, order: 3, item: "Automatic Vendor Fallback - Prod Deployment", product: "Issuer MFA", status: "Blocked", owner: "Sourav",
+    jira: "TDY-5090", sprint: "Sprint 1", targetDate: "2027-01-08",
+    comments: "BLOCKED: Need prod deployment date from infra team. Code ready, waiting for release window.", critical: true, children: []
+  },
+  {
+    id: 4, order: 4, item: "NPA (Non-Payment Authentication) - EMVCO Protocol Implementation", product: "Issuer MFA", status: "In Progress", owner: "Shah Faizal",
+    jira: "TDY-5091", sprint: "Sprint 1", targetDate: "2027-01-20",
+    comments: "Information-only message as per EMVCO protocol NPA. SDK changes + backend webhook required.", critical: false,
+    children: [
+      { id: 4001, item: "SDK Protocol Implementation", status: "In Progress", owner: "SDK Team", targetDate: "2027-01-15", comments: "Android done, iOS in progress" },
+      { id: 4002, item: "Backend Webhook Support", status: "Not Picked", owner: "Sourav", targetDate: "2027-01-18", comments: "Waiting for SDK completion" }
+    ]
+  },
+  {
+    id: 5, order: 5, item: "HDFC FlashPay - Prod Go-Live Prep", product: "FlashPay", status: "In Progress", owner: "Deevanshu",
+    jira: "TDY-5092", sprint: "Sprint 1", targetDate: "2027-01-30",
+    comments: "Charter finalized. UAT sign-off pending from HDFC. Prod deployment checklist 70% complete.", critical: true,
+    children: [
+      { id: 5001, item: "UAT Sign-off from Bank", status: "In Progress", owner: "Deevanshu", targetDate: "2027-01-20", comments: "2 issues pending resolution" },
+      { id: 5002, item: "Prod Deployment Checklist", status: "In Progress", owner: "Infra Team", targetDate: "2027-01-25", comments: "7/10 items done" },
+      { id: 5003, item: "Monitoring Setup", status: "Not Picked", owner: "Nagraj", targetDate: "2027-01-28", comments: "Grafana dashboards to be configured" }
+    ]
+  },
+  {
+    id: 6, order: 6, item: "KVB Bank - Issuer MFA UAT", product: "Issuer MFA", status: "In Progress", owner: "Sourav",
+    jira: "TDY-5093", sprint: "Sprint 1", targetDate: "2027-01-30",
+    comments: "UAT in progress. 3 test cases failing, being investigated by QA team.", critical: false,
+    children: [
+      { id: 6001, item: "Fix UAT Test Failures", status: "In Progress", owner: "QA Team", targetDate: "2027-01-22", comments: "Root cause analysis ongoing" },
+      { id: 6002, item: "Bank UAT Sign-off", status: "Not Picked", owner: "Sourav", targetDate: "2027-01-28", comments: "Pending test fixes" }
+    ]
+  },
+  {
+    id: 7, order: 7, item: "SDK 2.5.0 Release - Android & iOS", product: "Both", status: "In Progress", owner: "SDK Team",
+    jira: "TDY-5094", sprint: "Sprint 2", targetDate: "2027-02-10",
+    comments: "Android 90% done. iOS 70% done. Release notes draft ready. Breaking changes documented.", critical: false,
+    children: [
+      { id: 7001, item: "Android SDK 2.5.0 Release", status: "In Progress", owner: "Anand", targetDate: "2027-02-05", comments: "Final testing in progress" },
+      { id: 7002, item: "iOS SDK 2.5.0 Release", status: "In Progress", owner: "Rajvinder", targetDate: "2027-02-08", comments: "Integration tests pending" },
+      { id: 7003, item: "Release Notes & Migration Guide", status: "In Progress", owner: "Deevanshu", targetDate: "2027-02-10", comments: "80% complete" }
+    ]
+  },
+  {
+    id: 8, order: 8, item: "Infra - Multi-DC Routing Enhancement", product: "Both", status: "Not Picked", owner: "Infra Team",
+    jira: "TDY-5095", sprint: "Sprint 2", targetDate: "2027-02-15",
+    comments: "Design review scheduled for Feb 1. Effort estimation pending from infra team.", critical: false, children: []
+  },
+  {
+    id: 9, order: 9, item: "PayU API Integration - Customer Registration Status", product: "FlashPay", status: "Blocked", owner: "Sourav",
+    jira: "TDY-4921", sprint: "Sprint 2", targetDate: "2027-02-20",
+    comments: "BLOCKED: Waiting for PayU team to finalize API contract. Acknack approach to be used.", critical: false,
+    children: [
+      { id: 9001, item: "API Contract Finalization", status: "Blocked", owner: "PayU Team", targetDate: "2027-02-10", comments: "Waiting on PayU backend team" },
+      { id: 9002, item: "TDY Backend Implementation", status: "Not Picked", owner: "Sourav", targetDate: "2027-02-18", comments: "Starts after API contract ready" }
+    ]
+  }
+];
+
+let banksData = [
+  { id: 101, bank: "HDFC Bank", product: "FlashPay", stage: "UAT", owner: "Deevanshu", goLive: "2027-01-30", notes: "Charter finalized. UAT sign-off pending, 2 issues to resolve before prod go-live." },
+  { id: 102, bank: "KVB Bank", product: "Issuer MFA", stage: "UAT", owner: "Sourav", goLive: "2027-01-30", notes: "UAT in progress. 3 test cases failing, QA investigating root cause." },
+  { id: 103, bank: "Al Masraf Bank", product: "Issuer MFA", stage: "Integration", owner: "Shah Faizal", goLive: "2027-01-25", notes: "Enterprise MFA solution. iOS SDK + backend integration. Waiting for UAT environment access and backend estimates." },
+  { id: 104, bank: "ICICI Bank", product: "FlashPay", stage: "Prod", owner: "Riti", goLive: "2026-12-15", notes: "Live in production. Monitoring for 30 days post go-live." },
+  { id: 105, bank: "Axis Bank", product: "Issuer MFA", stage: "Integration", owner: "Abhishek", goLive: "2027-02-28", notes: "Kick-off call scheduled for Jan 15. Requirements gathering phase." },
+  { id: 106, bank: "Yes Bank", product: "Both", stage: "Blocked", owner: "Lilesh", goLive: "2027-03-15", notes: "BLOCKED: Waiting for bank's internal security approval. Email follow-up sent Dec 28." },
+  { id: 107, bank: "Kotak Mahindra", product: "FlashPay", stage: "Integration", owner: "Shah Faizal", goLive: "2027-02-10", notes: "Integration started. API credentials shared. First test transaction successful." },
+  { id: 108, bank: "IndusInd Bank", product: "Issuer MFA", stage: "UAT", owner: "Nagraj", goLive: "2027-02-05", notes: "UAT environment ready. Test plan review scheduled for Jan 10." }
+];
+
+let expandedRows = new Set();
+let activeTab = 'sprint';
+let nextId = 10;
+let draggedRow = null;
+
+function showSave() {
+  const el = document.getElementById('saveIndicator');
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1200);
+}
+
+function statusClass(status) {
+  return 'status-' + status.toLowerCase().replace(/ /g, '-');
+}
+
+function renderTable() {
+  const tbody = document.getElementById('sprintTableBody');
+  tbody.innerHTML = '';
+  const filtered = getFiltered();
+  filtered.forEach((row, idx) => {
+    const tr = createRow(row, idx + 1);
+    tbody.appendChild(tr);
+    if (row.children && expandedRows.has(row.id)) {
+      row.children.forEach(child => tbody.appendChild(createChildRow(child, row)));
+    }
+  });
+  updateStats();
+}
+
+function createRow(d, orderNum) {
+  const tr = document.createElement('tr');
+  tr.className = 'row parent';
+  if (d.critical) tr.classList.add('critical');
+  if (d.status === 'Blocked') tr.classList.add('blocked');
+  if (isOverdue(d.targetDate)) tr.classList.add('overdue');
+  tr.draggable = true;
+  tr.dataset.id = d.id;
+  tr.addEventListener('dragstart', e => {
+    draggedRow = d.id;
+    tr.classList.add('dragging');
+  });
+  tr.addEventListener('dragover', e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  });
+  tr.addEventListener('drop', e => {
+    e.preventDefault();
+    if (draggedRow && !draggedRow.isChild && draggedRow !== d.id) {
+      const dragIdx = sprintData.findIndex(r => r.id === draggedRow);
+      const dropIdx = sprintData.findIndex(r => r.id === d.id);
+      const [item] = sprintData.splice(dragIdx, 1);
+      sprintData.splice(dropIdx, 0, item);
+      reorderItems();
+      saveData();
+      renderTable();
+    }
+  });
+  tr.addEventListener('dragend', () => {
+    tr.classList.remove('dragging');
+    draggedRow = null;
+  });
+
+  const hasChildren = d.children && d.children.length > 0;
+  const expanded = expandedRows.has(d.id);
+
+  tr.innerHTML = `
+    <td><span class="order-num">${orderNum}</span></td>
+    <td style="white-space: normal; word-wrap: break-word;">
+      ${hasChildren ? `<button class="expand-btn ${expanded?'expanded':''}" onclick="toggleExpand(${d.id})">${expanded?'▼':'▶'}</button>` : ''}
+      <textarea onblur="updateField(${d.id},'item',this.value)" style="border:none;background:none;width:calc(100% - 50px);min-height:28px;resize:none;overflow:hidden;" onInput="this.style.height='28px';this.style.height=this.scrollHeight+'px'">${d.item}</textarea>
+    </td>
+    <td>${renderChipDropdown(d.id, 'product', d.product, PRODUCTS)}</td>
+    <td>${renderChipDropdown(d.id, 'status', d.status, STATUSES, true)}</td>
+    <td>${renderChipDropdown(d.id, 'owner', d.owner, USERS)}</td>
+    <td>${renderJira(d.jira)}<br><input type="text" value="${d.jira}" onblur="updateField(${d.id},'jira',this.value)" placeholder="TDY-XXX" style="font-size:11px;margin-top:4px;"></td>
+    <td>${renderChipDropdown(d.id, 'sprint', d.sprint, ['Sprint 1', 'Sprint 2'])}</td>
+    <td><input type="date" value="${d.targetDate}" onblur="updateField(${d.id},'targetDate',this.value)"></td>
+    <td><textarea onblur="updateField(${d.id},'comments',this.value)">${d.comments||''}</textarea></td>
+    <td>
+      <button class="action-btn add" onclick="addSubItem(${d.id})">+</button>
+      <button class="action-btn delete" onclick="deleteRow(${d.id})">×</button>
+    </td>
+  `;
+  return tr;
+}
+
+function createChildRow(c, p) {
+  const tr = document.createElement('tr');
+  tr.className = 'row child';
+  tr.draggable = true;
+  tr.dataset.id = c.id;
+  tr.dataset.parentId = p.id;
+
+  tr.addEventListener('dragstart', e => {
+    draggedRow = { id: c.id, parentId: p.id, isChild: true };
+    tr.classList.add('dragging');
+  });
+  tr.addEventListener('dragover', e => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  });
+  tr.addEventListener('drop', e => {
+    e.preventDefault();
+    if (draggedRow && draggedRow.isChild && draggedRow.parentId === p.id && draggedRow.id !== c.id) {
+      const parent = sprintData.find(r => r.id === p.id);
+      if (parent && parent.children) {
+        const dragIdx = parent.children.findIndex(ch => ch.id === draggedRow.id);
+        const dropIdx = parent.children.findIndex(ch => ch.id === c.id);
+        const [item] = parent.children.splice(dragIdx, 1);
+        parent.children.splice(dropIdx, 0, item);
+        saveData();
+        renderTable();
+      }
+    }
+  });
+  tr.addEventListener('dragend', () => {
+    tr.classList.remove('dragging');
+    draggedRow = null;
+  });
+
+  tr.innerHTML = `
+    <td></td>
+    <td style="padding-left:50px;white-space:normal;word-wrap:break-word;"><textarea onblur="updateChild(${p.id},${c.id},'item',this.value)" style="border:none;background:none;width:100%;min-height:28px;resize:none;overflow:hidden;" onInput="this.style.height='28px';this.style.height=this.scrollHeight+'px'">${c.item}</textarea></td>
+    <td>${p.product}</td>
+    <td>${renderChipDropdown(c.id, 'status', c.status, STATUSES, true, true, p.id)}</td>
+    <td>${renderChipDropdown(c.id, 'owner', c.owner, USERS, false, true, p.id)}</td>
+    <td></td>
+    <td>${p.sprint}</td>
+    <td><input type="date" value="${c.targetDate||''}" onblur="updateChild(${p.id},${c.id},'targetDate',this.value)"></td>
+    <td><textarea onblur="updateChild(${p.id},${c.id},'comments',this.value)">${c.comments||''}</textarea></td>
+    <td><button class="action-btn delete" onclick="deleteChild(${p.id},${c.id})">×</button></td>
+  `;
+  return tr;
+}
+
+function renderChipDropdown(id, field, value, options, isStatus, isChild, parentId) {
+  const uid = `dd-${id}-${field}`;
+  const displayValue = value || (field === 'owner' ? 'Dev Team' : options[0]);
+  const chipClass = isStatus ? `chip ${statusClass(displayValue)}` : 'chip';
+  setTimeout(() => {
+    const chip = document.getElementById(uid);
+    if (chip) {
+      chip.onclick = e => {
+        e.stopPropagation();
+        const dd = chip.closest('.dropdown');
+        document.querySelectorAll('.dropdown').forEach(d => d !== dd && d.classList.remove('open'));
+        dd.classList.toggle('open');
+      };
+      const items = chip.closest('.dropdown').querySelectorAll('.dropdown-item');
+      items.forEach(item => {
+        item.onclick = e => {
+          e.stopPropagation();
+          const val = item.textContent;
+          if (isChild) updateChild(parentId, id, field, val);
+          else updateField(id, field, val);
+          chip.closest('.dropdown').classList.remove('open');
+        };
+      });
+    }
+  }, 0);
+  return `
+    <div class="dropdown">
+      <span class="${chipClass}" id="${uid}">${displayValue}</span>
+      <div class="dropdown-menu">${options.map(o => `<div class="dropdown-item">${o}</div>`).join('')}</div>
+    </div>
+  `;
+}
+
+function renderJira(str) {
+  if (!str) return '';
+  return str.split(',').map(t => t.trim()).filter(Boolean).map(t =>
+    `<a href="https://wibmo-collaboration.atlassian.net/browse/${t}" target="_blank" class="jira-link">${t}</a>`
+  ).join(' ');
+}
+
+function toggleExpand(id) {
+  expandedRows.has(id) ? expandedRows.delete(id) : expandedRows.add(id);
+  renderTable();
+}
+
+function updateField(id, field, val) {
+  const item = sprintData.find(r => r.id === id);
+  if (item) {
+    item[field] = val;
+    saveData();
+    showSave();
+    renderTable();
+  }
+}
+
+function updateChild(pid, cid, field, val) {
+  const parent = sprintData.find(r => r.id === pid);
+  if (parent && parent.children) {
+    const child = parent.children.find(c => c.id === cid);
+    if (child) {
+      child[field] = val;
+      // Fix any undefined owners
+      if (!child.owner) child.owner = parent.owner || 'Dev Team';
+      saveData();
+      showSave();
+      renderTable();
+    }
+  }
+}
+
+function addRow() {
+  sprintData.push({
+    id: nextId++, order: sprintData.length + 1, item: "New Item", product: "Issuer MFA",
+    status: "Not Picked", owner: "Dev Team", jira: "", sprint: "Sprint 1", targetDate: "", comments: "", children: []
+  });
+  saveData();
+  renderTable();
+}
+
+function deleteRow(id) {
+  if (confirm('Delete this item?')) {
+    sprintData = sprintData.filter(r => r.id !== id);
+    reorderItems();
+    saveData();
+    renderTable();
+  }
+}
+
+function addSubItem(pid) {
+  const p = sprintData.find(r => r.id === pid);
+  if (p) {
+    if (!p.children) p.children = [];
+    p.children.push({ id: pid * 1000 + p.children.length + 1, item: "New Sub-Item", status: "Not Picked", owner: p.owner, targetDate: p.targetDate, comments: "" });
+    expandedRows.add(pid);
+    saveData();
+    renderTable();
+  }
+}
+
+function deleteChild(pid, cid) {
+  const p = sprintData.find(r => r.id === pid);
+  if (p && p.children) {
+    p.children = p.children.filter(c => c.id !== cid);
+    saveData();
+    renderTable();
+  }
+}
+
+function renderBanks() {
+  const tbody = document.getElementById('banksTableBody');
+  tbody.innerHTML = '';
+  getFilteredBanks().forEach(b => {
+    const tr = document.createElement('tr');
+    tr.className = 'row';
+    tr.innerHTML = `
+      <td><input type="text" value="${b.bank}" onblur="updateBank(${b.id},'bank',this.value)"></td>
+      <td>${renderBankChip(b.id, 'product', b.product, PRODUCTS)}</td>
+      <td>${renderBankChip(b.id, 'stage', b.stage, ['Integration','UAT','Prod','Blocked'])}</td>
+      <td>${renderBankChip(b.id, 'owner', b.owner, USERS)}</td>
+      <td><input type="date" value="${b.goLive}" onblur="updateBank(${b.id},'goLive',this.value)"></td>
+      <td><textarea onblur="updateBank(${b.id},'notes',this.value)">${b.notes||''}</textarea></td>
+      <td><button class="action-btn delete" onclick="deleteBank(${b.id})">×</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderBankChip(id, field, value, options) {
+  const uid = `bdd-${id}-${field}`;
+  setTimeout(() => {
+    const chip = document.getElementById(uid);
+    if (chip) {
+      chip.onclick = e => {
+        e.stopPropagation();
+        const dd = chip.closest('.dropdown');
+        document.querySelectorAll('.dropdown').forEach(d => d !== dd && d.classList.remove('open'));
+        dd.classList.toggle('open');
+      };
+      const items = chip.closest('.dropdown').querySelectorAll('.dropdown-item');
+      items.forEach(item => {
+        item.onclick = e => {
+          e.stopPropagation();
+          updateBank(id, field, item.textContent);
+          chip.closest('.dropdown').classList.remove('open');
+        };
+      });
+    }
+  }, 0);
+  return `
+    <div class="dropdown">
+      <span class="chip" id="${uid}">${value}</span>
+      <div class="dropdown-menu">${options.map(o => `<div class="dropdown-item">${o}</div>`).join('')}</div>
+    </div>
+  `;
+}
+
+function updateBank(id, field, val) {
+  const bank = banksData.find(b => b.id === id);
+  if (bank) {
+    bank[field] = val;
+    saveData();
+    showSave();
+    renderBanks();
+  }
+}
+
+function addBank() {
+  banksData.push({ id: Date.now(), bank: "New Bank", product: "Issuer MFA", stage: "Integration", owner: "Dev Team", goLive: "", notes: "" });
+  saveData();
+  renderBanks();
+}
+
+function deleteBank(id) {
+  if (confirm('Delete this bank?')) {
+    banksData = banksData.filter(b => b.id !== id);
+    saveData();
+    renderBanks();
+  }
+}
+
+function reorderItems() {
+  sprintData.forEach((item, idx) => item.order = idx + 1);
+}
+
+function getFiltered() {
+  const search = document.getElementById('searchBox').value.toLowerCase();
+  const product = document.getElementById('filterProduct').value;
+  const status = document.getElementById('filterStatus').value;
+  const sprint = document.getElementById('filterSprint').value;
+  return sprintData.filter(r => {
+    return (!search || r.item.toLowerCase().includes(search) || (r.comments && r.comments.toLowerCase().includes(search))) &&
+           (!product || r.product === product) &&
+           (!status || r.status === status) &&
+           (!sprint || r.sprint === sprint);
+  });
+}
+
+function getFilteredBanks() {
+  const search = document.getElementById('searchBanks').value.toLowerCase();
+  const product = document.getElementById('filterBankProduct').value;
+  const stage = document.getElementById('filterStage').value;
+  return banksData.filter(b => {
+    return (!search || b.bank.toLowerCase().includes(search)) &&
+           (!product || b.product === product) &&
+           (!stage || b.stage === stage);
+  });
+}
+
+function applyFilters() { renderTable(); }
+function filterBanks() { renderBanks(); }
+
+function isOverdue(d) {
+  if (!d) return false;
+  return new Date(d) < new Date();
+}
+
+function updateStats() {
+  let total = 0, blocked = 0, overdue = 0, inProgress = 0, done = 0;
+  sprintData.forEach(r => {
+    total++;
+    if (r.status === 'Blocked') blocked++;
+    if (isOverdue(r.targetDate)) overdue++;
+    if (r.status === 'In Progress') inProgress++;
+    if (r.status === 'Done') done++;
+    if (r.children) {
+      r.children.forEach(c => {
+        total++;
+        if (c.status === 'Blocked') blocked++;
+        if (isOverdue(c.targetDate)) overdue++;
+        if (c.status === 'In Progress') inProgress++;
+        if (c.status === 'Done') done++;
+      });
+    }
+  });
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statBlocked').textContent = blocked;
+  document.getElementById('statOverdue').textContent = overdue;
+  document.getElementById('statInProgress').textContent = inProgress;
+  document.getElementById('statDone').textContent = done;
+}
+
+function switchTab(e) {
+  activeTab = e.currentTarget.dataset.tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  if (activeTab === 'sprint') {
+    document.getElementById('sprintTab').classList.remove('hidden');
+    document.getElementById('banksTab').classList.add('hidden');
+  } else {
+    document.getElementById('sprintTab').classList.add('hidden');
+    document.getElementById('banksTab').classList.remove('hidden');
+    renderBanks();
+  }
+}
+
+function saveData() {
+  try {
+    localStorage.setItem('sprintData', JSON.stringify(sprintData));
+    localStorage.setItem('banksData', JSON.stringify(banksData));
+  } catch (e) {
+    alert('Storage full');
+  }
+}
+
+function loadData() {
+  const s = localStorage.getItem('sprintData');
+  const b = localStorage.getItem('banksData');
+  if (s) {
+    sprintData = JSON.parse(s);
+    // Fix any undefined owners in loaded data
+    sprintData.forEach(item => {
+      if (item.children) {
+        item.children.forEach(child => {
+          if (!child.owner) child.owner = item.owner || 'Dev Team';
+          if (!child.comments) child.comments = '';
+        });
+      }
+    });
+  }
+  if (b) banksData = JSON.parse(b);
+}
+
+function resetData() {
+  if (confirm('Load default Jan 2027 sprint template? This will REPLACE your current data.')) {
+    localStorage.clear();
+    location.reload();
+  }
+}
+
+function exportJSON() {
+  const ts = new Date().toISOString().split('T')[0].replace(/-/g, '');
+  const blob = new Blob([JSON.stringify({ sprint: sprintData, banks: banksData }, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `sprint-${ts}.json`;
+  a.click();
+}
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', switchTab));
+document.addEventListener('click', () => document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open')));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName) && e.target.contentEditable !== 'true') {
+    if (activeTab === 'sprint') addRow();
+    else addBank();
+  }
+});
+
+loadData();
+renderTable();
+</script>
+
+</body>
+</html>
