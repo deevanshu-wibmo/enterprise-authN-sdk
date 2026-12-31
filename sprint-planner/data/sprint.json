@@ -7,20 +7,38 @@
       "product": "Issuer MFA",
       "status": "Blocked",
       "owner": "Shah Faizal",
-      "jira": "TDY-4898,TDY-5077,TDY-5084,TDY-5085",
+      "jira": "TDY-5083",
       "sprint": "Sprint 1",
       "targetDate": "2027-01-25",
-      "comments": "BLOCKED: Waiting for backend estimates from Sourav. UAT date commitment needed from bank. Email thread with Dinesh K N active.",
+      "comments": "BLOCKED: Waiting for backend estimates from Sourav. \nUAT date commitment to be shared with bank. \nEmail thread with Dinesh K N active.",
       "critical": true,
       "children": [
         {
           "id": 2001,
-          "item": "iOS Headless SDK Development",
+          "item": "Seamless SDK Release to QA",
           "status": "In Progress",
-          "owner": "Rajvinder",
+          "owner": "Shah Faizal",
           "targetDate": "2027-01-20",
-          "comments": "60% complete, API integration pending",
-          "jira": ""
+          "comments": "Need date from Shah by when he can release to QA",
+          "jira": "TDY-5077"
+        },
+        {
+          "id": 1798617993261,
+          "item": "Wibmo Tech Doc Updated for Seamless SDK",
+          "status": "Not Picked",
+          "owner": "Shah Faizal",
+          "targetDate": "2027-01-25",
+          "comments": "",
+          "jira": "TDY-5076"
+        },
+        {
+          "id": 1798611635667,
+          "item": "Headless SDK Release to Bank",
+          "status": "Not Picked",
+          "owner": "Lilesh",
+          "targetDate": "2027-01-25",
+          "comments": "QA Efforts needed",
+          "jira": "TDY-5077"
         },
         {
           "id": 2002,
@@ -28,15 +46,17 @@
           "status": "Not Picked",
           "owner": "Abhishek",
           "targetDate": "2027-01-18",
-          "comments": "Waiting for bank VPN access"
+          "comments": "Sourav confirmed 2-3 days of work",
+          "jira": "TDY-5084"
         },
         {
           "id": 2003,
           "item": "Backend Decoupling from ACS",
-          "status": "Not Picked",
+          "status": "In Solutioning",
           "owner": "Sourav",
           "targetDate": "2027-01-22",
-          "comments": "Effort estimation in progress"
+          "comments": "Expecting date from Sourav",
+          "jira": "TDY-5085"
         }
       ]
     },
@@ -55,11 +75,20 @@
       "children": [
         {
           "id": 1001,
-          "item": "Dev Testing",
+          "item": "Dev Testing BE",
           "status": "In Progress",
           "owner": "Dev Team",
           "targetDate": "2026-12-31",
-          "comments": "In progress on dev branch, delayed due to lower env were not available"
+          "comments": "In progress on dev branch, delayed due to lower env were not available",
+          "jira": "TDY-4990, TDY-5040"
+        },
+        {
+          "id": 1798625023043,
+          "item": "Dev Testing SDK",
+          "status": "Blocked",
+          "owner": "Shah Faizal",
+          "targetDate": "2027-01-15",
+          "comments": "Blocked due to test cards not available on Dev Env"
         },
         {
           "id": 1002,
@@ -67,13 +96,14 @@
           "status": "Not Picked",
           "owner": "QA Team",
           "targetDate": "2027-01-10",
-          "comments": "Waiting for dev sign-off"
+          "comments": "Waiting for dev sign-off",
+          "jira": ""
         },
         {
           "id": 1003,
           "item": "UAT Environment Setup",
           "status": "Not Picked",
-          "owner": "Abhishek",
+          "owner": "Sourav",
           "targetDate": "2027-01-13",
           "comments": "Waiting for QA Sign"
         }
@@ -95,20 +125,87 @@
           "id": 10001,
           "item": "QA Testing of released Wibmo Wrapper",
           "status": "Not Picked",
-          "owner": "QA Team",
+          "owner": "Lilesh",
           "targetDate": "",
-          "comments": "pending"
+          "comments": "Shah released last month to QA but due to unavailability of ",
+          "jira": "TDY-4943"
         },
         {
           "id": 10002,
           "item": "Supporting Standard and Premium offering",
-          "status": "Not Picked",
-          "owner": "SDK Team",
+          "status": "In Solutioning",
+          "owner": "Shah Faizal",
           "targetDate": "",
-          "comments": "SDK team to close solutioning on how we can support both Standard and Premium offering"
+          "comments": "SDK team to close solutioning on how we can support both Standard and Premium offering",
+          "jira": ""
         }
       ],
       "order": 3
+    },
+    {
+      "id": 22,
+      "item": "SIB Encryption Task",
+      "product": "Issuer MFA",
+      "status": "In Solutioning",
+      "owner": "Dev Team",
+      "jira": "TDY-5096",
+      "sprint": "Sprint 1",
+      "targetDate": "",
+      "comments": "Shubham Garg and Himanshu are working on it, need date by when we can have this in UAT",
+      "critical": false,
+      "children": [],
+      "order": 15
+    },
+    {
+      "id": 17,
+      "item": "Bandhan Bank - Mandatory TnC Acceptance Before Registration (configurable)",
+      "product": "Issuer MFA",
+      "status": "Not Picked",
+      "owner": "SDK Team",
+      "jira": "TDY-5081",
+      "sprint": "Sprint 1",
+      "targetDate": "",
+      "comments": "Bank needs it to take SDK Live",
+      "critical": false,
+      "children": [],
+      "order": 10
+    },
+    {
+      "id": 13,
+      "item": "3DS SDK Certification",
+      "product": "FlashPay",
+      "status": "In Progress",
+      "owner": "Shah Faizal",
+      "jira": "TDY-4930",
+      "sprint": "Sprint 2",
+      "targetDate": "",
+      "comments": "Mail - \n\"Fime subscription renewal & EMVCo certification fee\", \"EMVCo 3DS2 certification Clarity\"\nShah to share date by when we can have this completed",
+      "critical": false,
+      "children": [
+        {
+          "id": 1798618185234,
+          "item": "New Release to be done post testcases updates",
+          "status": "Blocked",
+          "owner": "Shah Faizal",
+          "targetDate": "",
+          "comments": "Due to FIME to update on EMVCo"
+        }
+      ],
+      "order": 8
+    },
+    {
+      "id": 25,
+      "item": "Billing Dashboard",
+      "product": "Both",
+      "status": "In Progress",
+      "owner": "Nagraj",
+      "jira": "TDY-4968, AI-19865",
+      "sprint": "Sprint 1",
+      "targetDate": "",
+      "comments": "Nagraj to showcase on 30 Dec, we have to get it live asap so that Dec can be billed",
+      "critical": false,
+      "children": [],
+      "order": 18
     },
     {
       "id": 3,
@@ -125,102 +222,18 @@
       "children": []
     },
     {
-      "id": 10,
-      "item": "Dark Mode Support on Flashpay",
-      "product": "FlashPay",
-      "status": "In Solutioning",
-      "owner": "PayU Team",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "PayU to share Bank ACS Screens, and then Wibmo to get banks alignment on going with those screens",
-      "critical": false,
-      "children": [],
-      "order": 5
-    },
-    {
-      "id": 11,
-      "item": "NPA Support on Flashpay",
-      "product": "FlashPay",
-      "status": "In Solutioning",
-      "owner": "PayU Team",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "PayU to share screens and response on my mail",
-      "critical": false,
-      "children": [],
-      "order": 6
-    },
-    {
-      "id": 12,
-      "item": "SBIC In-App Passkey on Issuer MFA",
-      "product": "Issuer MFA",
-      "status": "In Solutioning",
-      "owner": "Deevanshu",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "Not yet concluded scope with Bank",
-      "critical": false,
-      "children": [],
-      "order": 7
-    },
-    {
-      "id": 13,
-      "item": "3DS Certification",
-      "product": "FlashPay",
-      "status": "In Progress",
-      "owner": "Shah Faizal",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "",
-      "critical": false,
-      "children": [],
-      "order": 8
-    },
-    {
-      "id": 15,
-      "item": "SNA Phase 2",
-      "product": "FlashPay",
+      "id": 20,
+      "item": "TDY Tables on Metabase",
+      "product": "Both",
       "status": "Not Picked",
-      "owner": "Dev Team",
+      "owner": "Abhishek",
       "jira": "",
-      "sprint": "Sprint 1",
+      "sprint": "Sprint 2",
       "targetDate": "",
-      "comments": "Need date by when we can conclude on solutioning",
+      "comments": "This will help get any banks data and create views, since on Grafana long range data fetch mostly runs timeout and there are multiple clusters",
       "critical": false,
       "children": [],
-      "order": 9
-    },
-    {
-      "id": 17,
-      "item": "Bandhan Bank - Mandatory TnC Acceptance Before Registration (configurable)",
-      "product": "Issuer MFA",
-      "status": "Not Picked",
-      "owner": "SDK Team",
-      "jira": "TDY-5081",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "",
-      "critical": false,
-      "children": [],
-      "order": 10
-    },
-    {
-      "id": 18,
-      "item": "App Agnostic Biometric Registration",
-      "product": "FlashPay",
-      "status": "In Solutioning",
-      "owner": "Deevanshu",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "We have to explore how we can leverage passkey and do SNA in runtime; explore how we can solve for FlashPay registration without the user going through the long registration flow.",
-      "critical": false,
-      "children": [],
-      "order": 11
+      "order": 13
     },
     {
       "id": 19,
@@ -237,62 +250,6 @@
       "order": 12
     },
     {
-      "id": 20,
-      "item": "TDY Tables on Metabase",
-      "product": "Both",
-      "status": "Not Picked",
-      "owner": "Abhishek",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "This will help get any banks data and create views, since on Grafana long range data fetch mostly runs timeout and there are multiple clusters",
-      "critical": false,
-      "children": [],
-      "order": 13
-    },
-    {
-      "id": 21,
-      "item": "New TDY Report/Analytics Portal",
-      "product": "Issuer MFA",
-      "status": "In Solutioning",
-      "owner": "Deevanshu",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "Since EMFA Banks may not be using our ACS, and hence we need to figure out how to offer reports to Bank, and IVS Portal is coupled with ACS. By mid Jan, we should conclude with solutioning on how new portal should be, and then in Sprint 2 we should pick the development",
-      "critical": false,
-      "children": [],
-      "order": 14
-    },
-    {
-      "id": 22,
-      "item": "SIB Encryption Task",
-      "product": "Issuer MFA",
-      "status": "In Solutioning",
-      "owner": "Dev Team",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "",
-      "critical": false,
-      "children": [],
-      "order": 15
-    },
-    {
-      "id": 23,
-      "item": "ACS Screen Revamp",
-      "product": "ACS",
-      "status": "In Solutioning",
-      "owner": "Deevanshu",
-      "jira": "",
-      "sprint": "Sprint 1",
-      "targetDate": "",
-      "comments": "Rajvinder/Shashi to come up with estimates on designs shared i.e. impact on latency etc.. and then Wibmo to pitch this to all banks, and once we have buy in we will pick development",
-      "critical": false,
-      "children": [],
-      "order": 16
-    },
-    {
       "id": 24,
       "item": "Sim Binding Vendor Payload Encryption",
       "product": "Both",
@@ -307,18 +264,147 @@
       "order": 17
     },
     {
-      "id": 25,
-      "item": "Billing Dashboard",
-      "product": "Both",
-      "status": "In Progress",
-      "owner": "Nagraj",
+      "id": 15,
+      "item": "SNA Phase 2",
+      "product": "FlashPay",
+      "status": "Not Picked",
+      "owner": "Dev Team",
       "jira": "",
-      "sprint": "Sprint 1",
+      "sprint": "Sprint 2",
       "targetDate": "",
       "comments": "",
       "critical": false,
+      "children": [
+        {
+          "id": 1798611916492,
+          "item": "End To End Solutioning",
+          "status": "Not Picked",
+          "owner": "Dev Team",
+          "targetDate": "",
+          "comments": "Need date by when we can conclude on solutioning"
+        }
+      ],
+      "order": 9
+    },
+    {
+      "id": 12,
+      "item": "SBIC In-App Passkey on Issuer MFA",
+      "product": "Issuer MFA",
+      "status": "In Solutioning",
+      "owner": "Deevanshu",
+      "jira": "",
+      "sprint": "Sprint 1",
+      "targetDate": "",
+      "comments": "Not yet concluded scope with Bank",
+      "critical": false,
+      "children": [
+        {
+          "id": 1798611944193,
+          "item": "SDK Development to support Passkey Generation using Custom Chrome Tab",
+          "status": "Not Picked",
+          "owner": "Deevanshu",
+          "targetDate": "",
+          "comments": ""
+        }
+      ],
+      "order": 7
+    },
+    {
+      "id": 21,
+      "item": "New TDY Report/Analytics Portal",
+      "product": "Issuer MFA",
+      "status": "In Solutioning",
+      "owner": "Deevanshu",
+      "jira": "",
+      "sprint": "Sprint 2",
+      "targetDate": "",
+      "comments": "Since EMFA Banks may not be using our ACS, and hence we need to figure out how to offer reports to Bank, and IVS Portal is coupled with ACS. By mid Jan, we should conclude with solutioning on how new portal should be, and then in Sprint 2 we should pick the development",
+      "critical": false,
       "children": [],
-      "order": 18
+      "order": 14
+    },
+    {
+      "id": 10,
+      "item": "Dark Mode Support on Flashpay",
+      "product": "FlashPay",
+      "status": "In Solutioning",
+      "owner": "PayU Team",
+      "jira": "",
+      "sprint": "Sprint 2",
+      "targetDate": "",
+      "comments": "PayU to share Bank ACS Screens, and then Wibmo to get banks alignment on going with those screens",
+      "critical": false,
+      "children": [],
+      "order": 5
+    },
+    {
+      "id": 11,
+      "item": "NPA Support on Flashpay",
+      "product": "FlashPay",
+      "status": "In Solutioning",
+      "owner": "PayU Team",
+      "jira": "",
+      "sprint": "Sprint 2",
+      "targetDate": "",
+      "comments": "PayU to share screens and response on my mail",
+      "critical": false,
+      "children": [],
+      "order": 6
+    },
+    {
+      "id": 18,
+      "item": "App Agnostic Biometric Registration",
+      "product": "FlashPay",
+      "status": "In Solutioning",
+      "owner": "Deevanshu",
+      "jira": "",
+      "sprint": "Sprint 1",
+      "targetDate": "",
+      "comments": "We have to explore how we can leverage passkey and do SNA in runtime; explore how we can solve for FlashPay registration without the user going through the long registration flow.",
+      "critical": false,
+      "children": [
+        {
+          "id": 1798611989825,
+          "item": "We should conclude on solution/approach in Jan First Half",
+          "status": "Not Picked",
+          "owner": "Shah Faizal",
+          "targetDate": "",
+          "comments": ""
+        }
+      ],
+      "order": 11
+    },
+    {
+      "id": 23,
+      "item": "ACS Screen Revamp",
+      "product": "ACS",
+      "status": "In Solutioning",
+      "owner": "Deevanshu",
+      "jira": "",
+      "sprint": "Sprint 1",
+      "targetDate": "",
+      "comments": "Rajvinder/Shashi to come up with estimates on designs shared i.e. impact on latency etc.. and then Wibmo to pitch this to all banks, and once we have buy in we will pick development",
+      "critical": false,
+      "children": [
+        {
+          "id": 1798617671888,
+          "item": "Frontend Team to share estimates",
+          "status": "In Progress",
+          "owner": "Dev Team",
+          "targetDate": "",
+          "comments": "Shashi to commit on timeline by when we can get the grid expected",
+          "jira": "TDY-5091"
+        },
+        {
+          "id": 1798617834829,
+          "item": "Update comments on ACS Figma",
+          "status": "Not Picked",
+          "owner": "Deevanshu",
+          "targetDate": "",
+          "comments": ""
+        }
+      ],
+      "order": 16
     },
     {
       "id": 26,
@@ -385,7 +471,7 @@
       "jira": "",
       "sprint": "Sprint 1",
       "targetDate": "",
-      "comments": "Integration going - Issuer SDK",
+      "comments": "Integration going - Issuer SDK\nMail - \"KVB: Implementation of MFA & RBA Solutions || Internal\"",
       "critical": false,
       "children": [],
       "order": 23
